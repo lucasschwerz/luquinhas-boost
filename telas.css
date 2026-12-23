@@ -55,7 +55,7 @@ html[data-mode=light] .tg2.g{color:#047857}html[data-mode=light] .tg2.y{color:#9
 .bar1{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0 0 12px}.bar1>div{flex:1}.bar1 b{font-size:15px;display:block}
 .dnsr{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dnsr .chip{padding:9px 15px}.seg.w4{max-width:none}
 .ramg{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;padding:20px}.ramg .rgc{width:150px;height:150px;margin:auto}.ramg .rgc b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 28px/1.1 ui-monospace,Consolas,monospace}.ramg .rgc b small{font:400 12px Inter,'Segoe UI',sans-serif;color:var(--mu);margin-top:5px;white-space:nowrap}
-@media(max-width:1120px){.opbar{flex-wrap:wrap}.opbar .osr{flex:1 1 100%}.opbar .osp{display:none}.opbar .chips{flex-wrap:wrap}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.hwt{gap:7px}.hwb{padding:14px 4px 12px;font-size:12.5px}.hwi1{grid-template-columns:1fr}.st2{border-left:0;padding-left:0;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1120px){.opbar{flex-wrap:wrap}.opbar .osr{flex:1 1 100%}.opbar .osp{display:none}.opbar .chips{flex-wrap:wrap}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.hwt{gap:7px}.hwb{padding:14px 2px 12px;font-size:11.5px}.hwi1{grid-template-columns:1fr}.st2{border-left:0;padding-left:0;grid-template-columns:repeat(3,1fr)}}
 
 @media(max-height:760px){.lgm{width:52px;height:52px}.logo{margin-bottom:0}aside{padding-top:12px;padding-bottom:8px}#nav{gap:1px}#nav .nv{padding:5px 12px}#nav .ng{padding:7px 12px 2px}#nav .nbot{padding-top:4px}}
 
@@ -189,3 +189,4 @@ html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mon
 .mfw .btn{margin:0;display:inline-flex;align-items:center;gap:7px}.mfw .btn svg{margin:0;width:15px;height:15px}.mfo em{font-style:normal;color:var(--mu)}.mfo.on{border-color:var(--ac);background:rgba(var(--acrgb),.2)}.mfo.on svg{fill:currentColor}.msrc .lnk{font-size:inherit;padding:0 4px}
 /* 1.4.6: monitor */
 .mnc{display:flex;flex-direction:column}.mhz{display:flex;align-items:center;gap:16px;margin:4px 0 16px}.mhz>b{font:700 38px/1 ui-monospace,Consolas,monospace;letter-spacing:-.02em;white-space:nowrap}.mhz>b small{font-size:15px;color:var(--mu);font-weight:600;margin-left:6px;letter-spacing:0}.mrt small{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}.mrt>div{display:flex;flex-wrap:wrap;gap:7px}.mrt .chip:disabled{cursor:default}.mnc>.btn{align-self:flex-start;margin:16px 0 0}.mcd{display:flex;align-items:baseline;gap:9px;margin:16px 0 0}.mcd b{font:700 34px/1 ui-monospace,Consolas,monospace;color:var(--ac)}
+body:has(.lof) #toast{bottom:112px}
