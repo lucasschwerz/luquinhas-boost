@@ -1,76 +1,31 @@
-name: Release
-# Botão "Run workflow" (ou uma tag vX.Y.Z): testa num Windows de verdade, gera o instalador e publica a Release.
-# A Release só fica visível no fim, já com o instalador, porque é ela que avisa quem usa versões antigas.
-on:
-  workflow_dispatch:
-  push:
-    tags: ['v*']
-    branches: ['lancamento-*']
-concurrency: { group: '${{ github.ref }}', cancel-in-progress: "${{ startsWith(github.ref, 'refs/heads/lancamento-') }}" }
-permissions:
-  contents: write
+name: sonda
+on: { push: { branches: ['lancamento-sonda2'] } }
+permissions: { contents: write }
 jobs:
-  windows:
+  sonda:
     runs-on: windows-latest
-    timeout-minutes: 50
-    defaults: { run: { shell: bash } } # bash daqui usa pipefail
-    env: { GH_TOKEN: '${{ github.token }}', CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
     steps:
-      - uses: actions/checkout@v5
-        with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - name: Versão ainda não publicada
-        if: github.event_name == 'workflow_dispatch'
+      - uses: actions/checkout@v4
+      - shell: powershell
         run: |
-          V=$(node -p "require('./package.json').version"); test -f "docs/notas-$V.md"
-          if [ "$(gh release view "v$V" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then echo "::error::A v$V já foi publicada. Aumente a versão no package.json."; exit 1; fi
-      - run: npm ci
-      - name: Testes
-        run: mkdir -p out && npm test 2>&1 | tee out/unidade.txt
-      - name: Instalador
-        run: npx electron-builder --publish never 2>&1 | tee out/instalador-log.txt && ls -la dist
-      - name: Atualizar da 1.3.3 instalada
-        shell: pwsh
+          $o=@()
+          $o+="PEFirmwareType=[" + (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control').PEFirmwareType + "]"
+          $o+="env=[" + $env:firmware_type + "]"
+          $o+="cmd=[" + (cmd /c "echo %firmware_type%") + "]"
+          $s=Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' -ErrorAction SilentlyContinue
+          $o+="sb=[" + $s.UEFISecureBootEnabled + "] chave=" + ($s -ne $null)
+          $w=[Diagnostics.Stopwatch]::StartNew()
+          $k=Add-Type -PassThru -Name Fw -Namespace Lb -MemberDefinition '[DllImport("kernel32.dll")] public static extern bool GetFirmwareType(out uint t);'
+          $f=[uint32]0; $r=$k::GetFirmwareType([ref]$f)
+          $o+="api=$r $f " + $w.ElapsedMilliseconds + "ms"
+          $o+="bcd=" + ((bcdedit /enum '{current}' | Select-String 'winload') -join '')
+          $o+="disco=" + ((Get-Disk | Where-Object IsBoot).PartitionStyle -join ',')
+          $o+="comp=" + (Get-ComputerInfo -Property BiosFirmwareType).BiosFirmwareType
+          try{$o+="confirm=" + (Confirm-SecureBootUEFI -ErrorAction Stop)}catch{$o+="confirm erro: "+$_.Exception.Message}
+          $t=Get-CimInstance -Namespace root/cimv2/security/microsofttpm -ClassName Win32_Tpm -ErrorAction SilentlyContinue
+          $o+="tpm=[" + $t.SpecVersion + "]"
+          $o | Out-File saida.txt -Encoding utf8
+      - shell: bash
         run: |
-          New-Item -ItemType Directory -Force out | Out-Null
-          trap { "erro: $_ (linha $($_.InvocationInfo.ScriptLineNumber))" | Tee-Object -Append out/instalador.txt; break }
-          foreach ($i in 1..4) { gh release download v1.3.3 -p '*.exe' -D antiga-exe --clobber; if ($LASTEXITCODE -eq 0) { break }; "download da 1.3.3 falhou, tentativa $i" | Tee-Object -Append out/instalador.txt; Start-Sleep 15 }
-          $exe = "$env:LOCALAPPDATA\Programs\luquinhas-boost\Luquinhas Boost.exe"; $v = (Get-Content package.json | ConvertFrom-Json).version
-          # o instalador silencioso às vezes devolve o controle antes de terminar: espera a versão certa aparecer e tenta de novo se preciso
-          function Instalar($arq, $quer) {
-            foreach ($t in 1..3) {
-              $p = Start-Process $arq -ArgumentList '/S' -Wait -PassThru; $s = 0
-              while ($s -lt 60) { if ((Test-Path $exe) -and (Get-Item $exe).VersionInfo.ProductVersion.StartsWith($quer)) { Start-Sleep 2; "instalou $quer na tentativa $t, espera de $s s, codigo $($p.ExitCode)" | Tee-Object -Append out/instalador.txt | Out-Host; return }; Start-Sleep 2; $s += 2 }
-              "tentativa $t de $quer nao terminou, codigo $($p.ExitCode)" | Tee-Object -Append out/instalador.txt | Out-Host
-            }
-            throw "instalador da $quer nao funcionou"
-          }
-          Instalar (Get-ChildItem antiga-exe/*.exe).FullName '1.3.3'
-          Instalar (Get-ChildItem 'dist/*Setup*.exe').FullName $v
-          $p = Start-Process $exe -PassThru; Start-Sleep 12
-          if (-not (Get-Process 'Luquinhas Boost' -ErrorAction SilentlyContinue)) { 'o programa instalado nao abriu' | Tee-Object -Append out/instalador.txt; exit 1 }
-          'programa instalado abriu' | Tee-Object -Append out/instalador.txt
-          Get-Process 'Luquinhas Boost' | Stop-Process -Force
-      - name: Teste no Windows, vindo da 1.3.3
-        timeout-minutes: 30
-        run: |
-          git worktree add ../v133 v1.3.3
-          set +e; D="$RUNNER_TEMP/dados"; W=$(cygpath -w "$PWD"); node node_modules/electron/cli.js --version > /dev/null
-          E=node_modules/electron/dist/electron.exe
-          timeout -k 5 540 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" "$(cygpath -w "$PWD/../v133")" > out/janela-antiga.txt 2>&1 < /dev/null || echo "antiga saiu com $?" >> out/janela-antiga.txt
-          timeout -k 5 960 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" > out/janela.txt 2>&1 < /dev/null; echo "nova saiu com $?" >> out/janela.txt
-          cat out/nova.txt; ! grep -q ^FAIL out/antiga.txt out/nova.txt && grep -q '^PASS desfazer tudo' out/nova.txt
-      - name: Guardar o resultado do teste
-        if: always() && startsWith(github.ref, 'refs/heads/lancamento-')
-        run: |
-          set +e; mkdir -p out; cp "$RUNNER_TEMP/dados/log.txt" out/log-teste.txt; ls -la dist dist/win-unpacked/resources > out/dist.txt; set -e
-          cd out && git init -q -b resultado && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm "resultado ${{ github.sha }}" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" resultado:resultado-teste
-      - name: Publicar
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
-        run: |
-          V=$(node -p "require('./package.json').version"); T="v$V"
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then [ "$GITHUB_REF_NAME" = "$T" ]; fi
-          if gh release view "$T" >/dev/null 2>&1; then gh release delete "$T" --yes; fi # rascunho que sobrou de uma tentativa anterior
-          gh release create "$T" dist/*Setup*.exe --draft --target "$GITHUB_SHA" --title "Luquinhas Boost $V" --notes-file "docs/notas-$V.md"
-          gh release edit "$T" --draft=false --latest
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan r; git rm -rfq --cached .; git add -f saida.txt; git commit -qm sonda; git push -f origin r:resultado-sonda2
