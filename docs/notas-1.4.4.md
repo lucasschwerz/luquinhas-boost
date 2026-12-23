@@ -4,5 +4,6 @@
 - **Conexão:** estima também o ping até São Paulo para o VALORANT
 - **Isolamento de Núcleo:** o aviso agora diz que o Vanguard pode exigir essa proteção
 - **Início:** medidor da nota redesenhado e brilho do anel sem corte
+- **Inglês:** textos revisados em todas as telas
 
 Joga VALORANT? Não use o ajuste "Desativar Isolamento de Núcleo": o jogo pode não abrir.
