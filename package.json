@@ -1,14 +1,15 @@
 {
   "name": "luquinhas-boost",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder"
+    "build": "electron-builder",
+    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js"
   },
   "devDependencies": {
-    "electron": "^31.0.0",
-    "electron-builder": "^24.13.3"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "productName": "Luquinhas Boost",
@@ -29,7 +30,17 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Luquinhas Boost",
       "runAfterFinish": true
-    }
+    },
+    "files": [
+      "**/*",
+      "!test",
+      "!docs",
+      "!.github",
+      "!out",
+      "!antiga-exe",
+      "!*.bat"
+    ],
+    "publish": null
   },
   "description": "Otimizador e limpeza do Windows para CS2",
   "author": "Luquinhas",

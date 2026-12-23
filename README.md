@@ -4,21 +4,30 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 
 ## O que ele faz
 
-- **Painel:** mostra processador, placa de vídeo, memória, disco e Windows, com o nível de otimização e o botão *Aplicar Recomendados*.
-- **Otimizações:** ajustes de desempenho, jogos e privacidade com interruptor. Os que afetam o FPS aparecem coloridos; os que não afetam ficam sem cor. Todos podem ser desfeitos.
-- **Saúde do PC:** verifica se o XMP/EXPO da memória está ativo, se o PC usa canal duplo e se o Resizable BAR está ligado (detecção automática só em placas NVIDIA).
-- **CS2:** comando de inicialização, código de mira e duas configs (principal e de treino) com nome, sensibilidade e teclas editáveis, instaladas direto na pasta do jogo.
-- **Limpeza:** arquivos temporários, Prefetch, Lixeira, cache do Windows Update e miniaturas, com explicação de cada uma e botão *Limpar Tudo*.
-- **Restauração:** cria ponto de restauração, reverte os ajustes do programa ou abre a Restauração do Sistema do Windows.
-- **Apps:** lista os programas instalados (busca, desinstalação em lote, exportação) e remove **bloatware** pré-instalado do Windows.
-- **Configurações:** modo claro ou escuro e cor do programa em um círculo cromático.
-- **Aviso de atualização:** avisa quando existe uma versão nova aqui no GitHub.
+- **Início:** atalhos para otimizar, limpar e analisar o PC, uso ao vivo das peças e o Modo Jogo.
+- **Análise do PC:** só lê. Dá uma nota e mostra o que ainda vale melhorar.
+- **CS2:** comando de inicialização, miras de jogadores e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
+- **Ajustes:** 56 ajustes do Windows com selo Seguro, Cuidado ou Arriscado, estrela nos recomendados e presets prontos ou seus. O botão de informação mostra o que você ganha e o que perde. Os mais delicados ficam bloqueados até você pedir.
+- **Hardware:** placa de vídeo (inclusive o perfil global da NVIDIA), processador, memória, mouse e teclado, discos e timer.
+- **BIOS:** análise, verificador FACEIT e Gamers Club e passo a passo para a sua placa. O programa não altera a BIOS.
+- **Limpeza:** um clique, ou separada em Rápida, Avançada, RAM e Registro. Senhas, cookies, histórico do navegador e downloads nunca entram. O registro tem cópia para voltar.
+- **Jogos:** biblioteca com ajustes por jogo e Modo Jogo, que muda o PC só enquanto o jogo está aberto.
+- **Drivers:** compara com o Windows Update e com o site da NVIDIA. Só baixa ou instala quando você clica.
+- **Restaurar:** histórico de 30 dias, desfazer de cada item e pontos de restauração do Windows.
+- **Utilitários:** consertos do Windows, plano de energia e DNS.
+- **Aplicativos:** instala programas pelo winget e desinstala os que você tem.
+- **Configurações:** nome, idioma, cor, bandeja, atualizações e limpeza dos arquivos do próprio programa.
+
+As telas novas da 1.4.0 estão só em português; o resto continua em português, inglês e espanhol.
 
 ## Segurança
 
-- O código é aberto: tudo o que o programa faz está no `main.js`.
-- Antes de aplicar ajustes, ele cria um **ponto de restauração** do Windows.
-- A única conexão com a internet é a consulta de versão nova na API do GitHub.
+- O código é aberto: os ajustes do Windows estão no `main.js` e no `extras.js` (nomes e presets no `catalogo.js`), os riscos de cada um no `risk.js` e o desfazer no `engine.js` e `undo.js`.
+- Antes de mudar um ajuste, ele guarda o **valor original** do seu PC. Também tenta criar um **ponto de restauração**; se o Windows não deixar, ele avisa e pergunta se você quer continuar.
+- Ajustes **Arriscados** (antivírus, OneDrive, Isolamento de Núcleo e ticking dinâmico) nunca entram em presets nem nos recomendados. Eles só ativam um por vez. Enquanto uma proteção estiver desligada pelo programa, um aviso fica no topo.
+- É gratuito, sem chave, login ou venda.
+- Não há telemetria: erros ficam em um arquivo no seu PC, e só saem dele se você salvar o relatório e mandar para alguém.
+- Conexões com a internet: GitHub (versão nova e atualização), NVIDIA (versão do driver), sites dos fabricantes, Google e DuckDuckGo (só para buscar os ícones dos apps) e, quando você pede, winget e Windows Update. Seus arquivos e configurações não são enviados.
 - Ele abre normalmente. Quando um ajuste ou limpeza precisa de permissão de **administrador**, aparece um botão *Reiniciar como administrador* no topo.
 
 ## Como baixar
@@ -31,12 +40,14 @@ Como o programa ainda não tem assinatura digital paga, o Windows SmartScreen po
 
 ## Como rodar pelo código
 
-1. Instale o [Node.js](https://nodejs.org) (versão LTS).
+1. Instale o [Node.js](https://nodejs.org) (versão LTS, 22.12 ou mais nova).
 2. Dê dois cliques em `INICIAR.bat` (ou rode `npm install` e `npm start`).
 
 ## Como gerar o instalador
 
 Dê dois cliques em `GERAR-INSTALADOR.bat`. O instalador aparece na pasta `dist`.
+
+Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/notas-X.Y.Z.md` e envie a tag `vX.Y.Z`. O GitHub testa no Windows, gera o instalador e cria a Release sozinho.
 
 ## Aviso
 

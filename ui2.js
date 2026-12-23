@@ -62,75 +62,12 @@ function ovl(html, btns) {
   o.addEventListener('click', e => { const b = e.target.closest('[data-mb]'); if (b) { const f = o._b[+b.dataset.mb]; if (f && f.f) f.f(m); } });
   m.set(html, btns); return m;
 }
-function modal({ title, html, ok = 'Confirmar', cancel = 'Cancelar', danger = false, single = false }) {
-  return new Promise(res => { const m = ovl('', []), b = []; if (!single) b.push({ t: cancel, cls: 'alt', f: () => { m.close(); res(false); } }); b.push({ t: ok, cls: danger ? 'red' : '', f: () => { m.close(); res(true); } }); m.set(`<h3>${esc(title)}</h3>${html}`, b); });
-}
-const dgHtml = t => `<p>${esc(t.danger)}</p><p class="mu sm">Você pode reverter desligando o ajuste${t.reboot ? ' (exige reinício)' : ''}. Um ponto de restauração é criado antes de aplicar.</p>`;
-
-// ---------- estado real dos ajustes ----------
-async function refreshState() {
-  const r = await api.tweaksState(); S.tst = r.st; S.tcp = r.cp;
-  S.applied = new Set(Object.entries(r.st).filter(([, v]) => v === true).map(([k]) => k));
-  if (page === 'opt' && $('#grid')) { grid(); const ac = $('#ac'); if (ac) ac.textContent = S.applied.size; } else if (page === 'home') go('home');
-}
-async function toggleTweak(el) {
-  if (S.twBusy) return toast('Aguarde o ajuste atual terminar.', 'err');
-  const id = el.dataset.id, t = S.tweaks.find(x => x.id === id), cur = S.tst ? S.tst[id] : S.applied.has(id), en = cur !== true;
-  if (S.tcp && S.tcp[id]) return toast(S.tcp[id], 'err');
-  if (t.admin && !S.admin) return toast('Este ajuste precisa de permissão de administrador. Use o botão "Reiniciar como administrador" no topo.', 'err');
-  if (en && t.danger && !(await modal({ title: t.n, html: dgHtml(t), ok: 'Aplicar mesmo assim', danger: true }))) return;
-  const k = el.closest('.tw'), stl = k.querySelector('.state');
-  S.twBusy = true; el.classList.add('ld'); k.classList.add('busy'); stl.className = 'state wait'; stl.textContent = tr(en ? 'Ativando...' : 'Desativando...');
-  if (en && !S.rp) toast('Criando ponto de restauração antes de aplicar. Pode levar alguns segundos...');
-  let r = { r: {}, e: {}, s: {} }; try { r = await api.tweaks([id], en); } catch {}
-  S.twBusy = false; el.classList.remove('ld'); k.classList.remove('busy');
-  if (r.r[id]) {
-    S.rp = true; const real = r.s[id], on = real === null || real === undefined ? en : real; S.tst = S.tst || {}; S.tst[id] = on; on ? S.applied.add(id) : S.applied.delete(id);
-    el.classList.toggle('on', on); k.classList.toggle('on', on); stl.className = 'state' + (on ? '' : ' mutd'); stl.textContent = tr(on ? '● Ativo' : '○ Inativo');
-    const ac = $('#ac'); if (ac) ac.textContent = S.applied.size;
-    if (on === en) { toast(en ? 'Ajuste ativado' : 'Ajuste desativado'); if (t.reboot) toast('Reinicie o PC para o ajuste valer.'); } else toast('O comando rodou, mas o estado não mudou. Pode precisar de reinício.', 'err');
-  } else { const on = S.tst && S.tst[id] === true; stl.className = 'state' + (on ? '' : ' mutd'); stl.textContent = tr(on ? '● Ativo' : '○ Inativo'); toast((r.e && r.e[id]) || 'Não foi possível aplicar.', 'err'); }
-}
-async function applyRecommended(el) {
-  if (!S.tst) await refreshState();
-  const skipA = S.tweaks.filter(t => t.star && t.admin && !S.admin).length;
-  const list = S.tweaks.filter(t => t.star && !t.danger && S.tst[t.id] !== true && !(S.tcp && S.tcp[t.id]) && !(t.admin && !S.admin));
-  if (!list.length) return toast(skipA ? 'Os recomendados restantes precisam de administrador.' : 'Recomendados já estão ativos!', skipA ? 'err' : '');
-  const html = `<p>Estes ajustes serão aplicados:</p><ul>${list.map(t => `<li><b>${esc(t.n)}</b><small>${esc(t.d)}${t.warn ? ' ⚠ ' + esc(t.warn) : ''}</small></li>`).join('')}</ul><p class="inc">Um ponto de restauração é criado antes, e cada ajuste pode ser desfeito em Otimizações. O ganho de FPS varia por PC.</p>`;
-  if (!(await modal({ title: 'Aplicar recomendados', html, ok: 'Aplicar' }))) return;
-  return busy(el, async () => {
-    const ids = list.map(t => t.id);
-    toast('Criando ponto de restauração e aplicando...');
-    const r = await api.tweaks(ids, true); S.rp = true; const ok = ids.filter(i => r.r[i]).length;
-    toast(ok === ids.length ? 'Pronto! Reinicie o PC para finalizar.' : 'Alguns ajustes falharam. Veja os detalhes em Otimizações.', ok === ids.length ? '' : 'err');
-    await refreshState(); go('home');
-  });
-}
-
-// ---------- presets ----------
-const CS2_IDS = ['power', 'gamemode', 'dvr', 'bgapps', 'gamesgen', 'network', 'mouse', 'sticky', 'visualfx', 'winmode'];
-const PRESETS = {
-  luquinhas: { n: 'Configs do Luquinhas', d: 'Tudo do preset CS2 + limpeza e ajustes extras do Windows, Steam, Discord e OneDrive.', ids: [...CS2_IDS, 'transp', 'ntfs', 'services', 'privacy', 'ads', 'showfiles', 'ctxmenu', 'taskbar', 'hibernate', 'steam', 'discord', 'onedrive'], note: 'Este preset inclui ajustes críticos (Steam, Discord e OneDrive). Leia os avisos antes de aplicar.', lq: 1 },
-  cs2: { n: 'Otimização para CS2', d: 'FPS estável e baixa latência para o CS2.', ids: CS2_IDS, note: '', ic: 'game_cs2', ab: 'CS2' },
-};
-async function runPreset(k, el) {
-  if (!S.tst) await refreshState();
-  const P = PRESETS[k], todo = [], skip = [];
-  for (const id of P.ids) {
-    const t = S.tweaks.find(x => x.id === id); if (!t) continue;
-    if (S.tcp && S.tcp[id]) skip.push([t, S.tcp[id]]); else if (S.tst[id] === true) skip.push([t, 'já está ativo']); else if (t.admin && !S.admin) skip.push([t, 'precisa de administrador']); else todo.push(t);
-  }
-  if (!todo.length) return toast('Nada para aplicar: tudo já está ativo ou não é compatível.', 'err');
-  const crit = todo.filter(t => t.danger);
-  const html = `<p>Estes ajustes serão aplicados:</p><ul>${todo.map(t => `<li><b>${esc(t.n)}</b><small>${esc(t.d)}${t.warn ? ' ⚠ ' + esc(t.warn) : ''}${t.reboot ? ' (exige reinício)' : ''}</small></li>`).join('')}</ul>`
-    + (crit.length ? `<p class="inc"><b>⚠ Ajustes críticos neste preset:</b></p><ul>${crit.map(t => `<li><b>${esc(t.n)}</b><small>${esc(t.danger)}</small></li>`).join('')}</ul>` : '')
-    + (skip.length ? `<p>Ignorados:</p><ul>${skip.map(([t, w]) => `<li>${esc(t.n)}<small>${esc(w)}</small></li>`).join('')}</ul>` : '')
-    + `<p class="inc">Alertas: os ajustes alteram o registro e as configurações do Windows. Um ponto de restauração é criado antes, e cada ajuste pode ser desfeito em Otimizações. O ganho de FPS varia por PC e pode ser pequeno. ${esc(P.note)}</p>`;
-  if (!(await modal({ title: P.n, html, ok: 'Aplicar preset', danger: crit.length > 0 }))) return;
-  return busy(el, async () => {
-    toast('Criando ponto de restauração e aplicando...');
-    const r = await api.tweaks(todo.map(t => t.id), true); S.rp = true; const ok = todo.filter(t => r.r[t.id]).length;
-    toast(tf('{0} de {1} ajustes aplicados', ok, todo.length), ok < todo.length ? 'err' : ''); await refreshState();
+function modal({ title, html, ok = 'Confirmar', cancel = 'Cancelar', danger = false, single = false, get }) {
+  return new Promise(res => {
+    const m = ovl('', []), b = [];
+    if (!single) b.push({ t: cancel, cls: 'alt', f: () => { m.close(); res(false); } });
+    b.push({ t: ok, cls: danger ? 'red' : '', f: () => { const v = get ? get(m.el) : true; if (v === null) return; m.close(); res(v); } }); // get: lê o que foi marcado; null mantém a janela aberta
+    m.set(`<h3>${esc(title)}</h3>${html}`, b);
   });
 }
 
@@ -159,7 +96,7 @@ function hubMarks() { // coloca o selo "Instalado" sem redesenhar a tela (evita 
 }
 function hubRender() {
   if (page !== 'apps' || S.appTab !== 'hub' || !$('#hubbox')) return;
-  const cats = ['Essenciais', 'Utilitários', 'Comunicação', 'Jogos e launchers']; S.hcat = S.hcat || 'Essenciais';
+  const cats = ['Essenciais', ...new Set(S.hub.map(h => h.cat))]; S.hcat = S.hcat || 'Essenciais';
   const l = S.hub.filter(h => S.hcat === 'Essenciais' ? h.ess : h.cat === S.hcat);
   $('#ap-sub').textContent = tr('Instalação pelo winget (fonte da Microsoft) ou link para o site oficial do fabricante');
   $('#hubbox').innerHTML = `<div class="seg st">${cats.map(c => `<button class="sg ${c === S.hcat ? 'on' : ''}" data-hc="${c}">${c}</button>`).join('')}</div><div class="hgrid">${l.map((h, i) => {
@@ -281,7 +218,7 @@ html[data-mode=light] .hban,html[data-mode=light] .hdual>.card,html[data-mode=li
 (function () {
   const s = document.createElement('style');
   s.textContent = `
-#nav #ind{left:0!important;top:7px;width:3px;height:22px!important;z-index:2;border-radius:0 3px 3px 0;background:var(--ac);box-shadow:0 0 10px rgba(var(--acrgb),.65)}
+#nav #ind{left:0!important;width:3px;z-index:2;border-radius:0 3px 3px 0;background:var(--ac);box-shadow:0 0 10px rgba(var(--acrgb),.65)}
 #nav .nv{border:1px solid transparent}
 html:not([data-mode=light]) #nav .nv.on{background:#1B1B1B!important;border-color:rgba(255,255,255,.08)!important;color:#fff!important;font-weight:600}
 html:not([data-mode=light]) #nav .nv.on svg,html:not([data-mode=light]) #nav .nv.on .cs2i{color:#fff!important}
@@ -315,7 +252,7 @@ function hRender() {
 
 // ---------- atualizador integrado ----------
 const _cfg0 = PG.cfg;
-const startCard = () => `<div class="card st" style="margin-top:12px"><h3>Inicialização</h3><div class="list"><div class="row"><div><b>Iniciar com o Windows</b><small>Abre o programa escondido na bandeja quando você entra no Windows. Como administrador, usa uma tarefa agendada e não pede confirmação.</small></div><div class="sw ${S.auto && S.auto.startup ? 'on' : ''}" id="sstart"></div></div><div class="row"><div><b>Executar em segundo plano</b><small>Ao fechar a janela, o programa continua na bandeja (perto do relógio) para a limpeza automática funcionar. Desligado, fechar a janela encerra o programa.</small></div><div class="sw ${!S.auto || S.auto.background !== false ? 'on' : ''}" id="sbg"></div></div><div class="row"><div><b>Sempre abrir como administrador</b><small>Pede a permissão do Windows (UAC) ao abrir, para os ajustes e limpezas que exigem administrador funcionarem sempre.</small></div><div class="sw ${S.alwaysAdmin ? 'on' : ''}" id="sadm"></div></div></div></div>`;
+const startCard = () => `<div class="card st" style="margin-top:12px"><h3>Inicialização</h3><div class="list"><div class="row"><div><b>Iniciar com o Windows</b><small>Abre o programa escondido na bandeja quando você entra no Windows. Abre sem permissão de administrador: a limpeza automática de Prefetch e do Windows Update só roda se você abrir como administrador.</small></div><div class="sw ${S.auto && S.auto.startup ? 'on' : ''}" id="sstart"></div></div><div class="row"><div><b>Executar em segundo plano</b><small>Ao fechar a janela, o programa continua na bandeja (perto do relógio) para a limpeza automática funcionar. Desligado, fechar a janela encerra o programa.</small></div><div class="sw ${!S.auto || S.auto.background !== false ? 'on' : ''}" id="sbg"></div></div><div class="row"><div><b>Sempre abrir como administrador</b><small>Pede a permissão do Windows (UAC) quando você abre o programa, para os ajustes e limpezas que exigem administrador funcionarem sempre.</small></div><div class="sw ${S.alwaysAdmin ? 'on' : ''}" id="sadm"></div></div></div></div>`;
 PG.cfg = () => { const h = _cfg0(), k = '<div class="card st" style="margin-top:12px"><h3>Cor do programa</h3>', i = h.indexOf(k); return (i < 0 ? h : h.slice(0, i) + startCard() + h.slice(i)) + `<div class="card st" style="margin-top:12px"><h3>Atualizações</h3><p class="mu sm">Versão atual: v${S.ver}. O programa baixa o instalador da Release do GitHub, confere o checksum SHA-256 e só então instala. Suas configurações são mantidas.</p><button class="btn" id="updchk">Verificar atualizações</button></div>`; };
 async function openUpdater() {
   const m = ovl('<h3>Atualização</h3><p>Verificando...</p>', []), close = { t: 'Fechar', cls: 'alt', f: () => m.close() };
@@ -383,7 +320,7 @@ Object.assign(IC, {
 // ---- Otimizações ----
 const OPT_ORDER = ['Desempenho', 'Privacidade', 'Aparência', 'Crítico'], OPT_ICO = { Desempenho: 'bolt', Privacidade: 'shield', 'Aparência': 'img', 'Crítico': 'warn' };
 const optSec = t => ['Crítico', 'Privacidade', 'Desempenho', 'Aparência'].find(k => t.c.includes(k)) || t.c[0] || 'Desempenho';
-const profMenu = () => `<div class="omh">PERFIS DE OTIMIZAÇÃO</div><button class="oit lqi" data-preset="luquinhas"><div class="lqbg"></div><div class="lqfx"></div><span class="lqav sm"><img src="preset-luquinhas.jpg" alt=""></span><span><b class="gr">Configs do Luquinhas</b><small>Preset do criador: tudo do CS2 + ajustes extras do Windows</small></span></button><button class="oit" data-preset="cs2"><span class="ico" data-ic="game_cs2"><b>CS2</b></span><span><b>Otimização para CS2</b><small>Ajustes recomendados de FPS e latência para o CS2</small></span></button>`;
+const profMenu = () => `<div class="omh">PERFIS DE OTIMIZAÇÃO</div><button class="oit lqi" data-preset="luquinhas"><div class="lqbg"></div><div class="lqfx"></div><span class="lqav sm"><img src="preset-luquinhas.jpg" alt=""></span><span><b class="gr">Configs do Luquinhas</b><small>Preset do criador: CS2 + ajustes extras do Windows. Você confere cada um antes</small></span></button><button class="oit" data-preset="cs2"><span class="ico" data-ic="game_cs2"><b>CS2</b></span><span><b>Otimização para CS2</b><small>Ajustes recomendados de FPS e latência para o CS2</small></span></button>`;
 PG.opt = () => {
   const cats = ['Todos', ...new Set(S.tweaks.flatMap(t => t.c))];
   return `<div class="opH st"><div class="opT"><span class="ptile">${ico('bolt')}</span><div><h1>Otimizações</h1><p class="mu">${tf('Otimize seu sistema com {0} ajustes disponíveis', S.tweaks.length)}</p></div></div><span class="spill"><b>${S.tweaks.length}</b> disponíveis · <b id="ac">${S.applied.size}</b> ativos</span></div>
@@ -505,7 +442,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.omw')) documen
 document.addEventListener('change', e => { if (e.target.id === 'arep') setAuto({ freq: e.target.value }); });
 document.addEventListener('click', async e => {
   const c = s => e.target.closest(s); let el;
-  if (el = c('[data-dg]')) { const t = S.tweaks.find(x => x.id === el.dataset.dg); return modal({ title: t.n, html: dgHtml(t), ok: 'Entendi', single: true, danger: true }); }
+  if (el = c('[data-dg]')) { const t = S.tweaks.find(x => x.id === el.dataset.dg); return modal({ title: t.n, html: riskHtml(t), ok: 'Entendi', single: true }); }
   if (el = c('[data-go]')) return go(el.dataset.go);
   if (el = c('#gopt')) return go('opt');
   if (el = c('#gohealth')) { go('health'); return setTimeout(() => { const b = $('#hscan'); if (b && !S.hscan) b.click(); }, 80); }
@@ -573,7 +510,7 @@ PG.home = () => {
     ['disk', 'disk', 'DISCO', s.size ? s.size + ' GB' : (s.disk || '—'), (s.dtype || '').toUpperCase()],
   ];
   const r = S.hres, on = r ? r.items.filter(x => x.state === 'on').length : 0, tot = r ? r.items.length : 0, hp = tot ? Math.round(on / tot * 100) : 0;
-  return `<div class="hban st"><span class="ptile">${ico('bolt')}</span><div class="hbx"><b>Otimize seu PC</b><span>Aplique os ajustes recomendados e ganhe FPS em segundos.</span></div><button class="btn" id="gopt">Abrir Ajustes</button></div>
+  return `<div class="hban st"><span class="ptile">${ico('bolt')}</span><div class="hbx"><b>Otimize seu PC</b><span>Veja o que cada ajuste ganha e perde antes de ativar.</span></div><button class="btn" id="gopt">Abrir Ajustes</button></div>
 <div class="mgrid">${cards.map(([k, ic, t, name, tag]) => `<div class="card st mc" style="--mc:${LV_COL[k]}"><div class="mh"><span class="mk">${ico(ic)}${t}</span><b class="mv" data-lv="${k}">${la[k] != null ? la[k] : 0}%</b></div><div class="mrow"><div class="mnm" title="${esc(name)}">${esc(name)}</div>${tag ? `<span class="mt">${esc(tag)}</span>` : ''}</div><svg class="spk" viewBox="0 0 240 40" preserveAspectRatio="none"><path data-sp="${k}" d="${sparkD(L[k])}"/></svg></div>`).join('')}</div>
 <div class="hdual"><div class="card st"><div class="mk2">${ico('gauge')}STATUS DE OTIMIZAÇÃO</div><div class="rgw"><div class="rgc"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ring" cx="50" cy="50" r="42"/></svg><b><span id="nl">0</span>%</b></div><div class="rgr"><div class="rrow">Ajustes disponíveis<span class="nb">${S.tweaks.length}</span></div><div class="rrow">Ajustes ativos<span class="nb ok" id="na">0</span></div></div></div></div>
 <div class="card st"><div class="mk2">${ico('pulse')}SAÚDE DO SISTEMA</div><div class="rgw"><div class="rgc"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" style="stroke-dashoffset:${264 * (1 - hp / 100)}"/></svg><b>${hp}%</b></div><div class="rgr"><b class="hs-t">${r ? 'Análise concluída' : 'Análise ainda não realizada'}</b><p class="mu sm">${r ? tf('{0} de {1} recursos ativados.', on, tot) : 'Execute a análise para ver o resultado.'}</p><button class="btn" id="gohealth">${r ? 'Analisar novamente' : 'Executar análise'}</button></div></div></div></div>

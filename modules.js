@@ -1,14 +1,14 @@
 // modules.js - limpeza automática + bandeja, central de apps, drivers, análise de hardware e atualizador
-const { app, ipcMain, shell, Tray, Menu, nativeImage, Notification } = require('electron');
+const { app, ipcMain, shell, Tray, Menu, nativeImage, Notification, dialog } = require('electron');
 const path = require('path'), fs = require('fs'), os = require('os'), https = require('https'), crypto = require('crypto');
 const { spawn, execFile } = require('child_process');
 
 module.exports = function (X) {
-  const { runx, ps, out, load, save, log, clean, regGet, showWindow, getJSON, newer, GITHUB_REPO } = X;
+  const { runx, ps, out, load, save, log, clean, regGet, showWindow, getJSON, newer, GITHUB_REPO, act, restorePoint } = X;
   const psT = (c, ms) => new Promise(r => execFile('powershell', ['-NoProfile', '-Command', c], { windowsHide: true, maxBuffer: 1 << 26, timeout: ms }, (e, o) => r({ ok: !e, out: (o || '').trim() })));
 
   // ---------- Limpeza automática + bandeja ----------
-  const ITEMS = ['temp', 'prefetch', 'wu', 'thumbs', 'bin'], DAYS = { daily: 1, weekly: 7, monthly: 30 };
+  const ITEMS = ['temp', 'prefetch', 'wu', 'thumbs', 'wer', 'dopt', 'bin'], DAYS = { daily: 1, d3: 3, weekly: 7, d15: 15, monthly: 30 };
   const autoGet = () => ({ freq: 'never', items: ['temp', 'thumbs'], binAuth: false, startup: false, background: true, last: 0, ...(load().auto || {}) });
   let tray = null, timer = null;
   const monitorOn = () => autoGet().freq !== 'never';
@@ -16,6 +16,7 @@ module.exports = function (X) {
     const a = autoGet(), items = a.items.filter(i => ITEMS.includes(i) && (i !== 'bin' || a.binAuth)), res = {};
     for (const i of items) { try { res[i] = await clean[i](); } catch { res[i] = false; } }
     const ok = Object.values(res).filter(Boolean).length, c = load(); c.auto = { ...autoGet(), last: Date.now() }; save(c);
+    c.lastClean = Date.now(); save(c); act('clean', `Limpeza rápida: ${ok} ${ok === 1 ? 'item' : 'itens'}`, true);
     log(`limpeza automática: ${ok}/${items.length} ${JSON.stringify(res)}`);
     try { new Notification({ title: 'Luquinhas Boost', body: `Limpeza automática: ${ok} de ${items.length} itens concluídos.` }).show(); } catch {}
     return { ok, total: items.length };
@@ -28,7 +29,10 @@ module.exports = function (X) {
     if (await gameRunning()) { try { log('limpeza automática adiada: jogo em execução'); } catch {} return; }
     runAuto();
   }
+  const trayOn = () => load().tray !== false; // escolha em Configurações; vale ao abrir de novo
+  const trayAtStart = trayOn();
   function ensureTray() {
+    if (!trayAtStart) return;
     if (tray && !tray.isDestroyed()) return;
     let img = nativeImage.createFromPath(path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png'));
     if (img.isEmpty()) img = nativeImage.createFromPath(path.join(__dirname, 'icon.png')).resize({ width: 32, height: 32 });
@@ -37,6 +41,7 @@ module.exports = function (X) {
     tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Abrir Luquinhas Boost', click: showWindow }, { type: 'separator' }, { label: 'Encerrar', click: () => app.quit() }]));
     tray.on('click', showWindow); tray.on('double-click', showWindow);
   }
+  const trayTip = on => { if (tray && !tray.isDestroyed()) tray.setToolTip(on ? 'Luquinhas Boost: Modo Jogo ligado' : 'Luquinhas Boost'); };
   function setupMonitor() {
     const a = autoGet(), on = a.freq !== 'never';
     ensureTray(); // a bandeja existe sempre; so o agendamento da limpeza depende da frequencia
@@ -49,29 +54,20 @@ module.exports = function (X) {
     try { new Notification({ title: 'Luquinhas Boost', body: 'O programa continua em segundo plano na bandeja (perto do relógio). Para fechar de vez: botão direito no ícone → Encerrar.' }).show(); } catch {}
   }
   // ---------- Iniciar com o Windows ----------
-  // Como administrador usa uma tarefa agendada (abre elevado no logon, sem pedir UAC); sem admin usa o item de inicialização comum.
-  const TASK = 'LuquinhasBoost', qps = x => "'" + String(x).replace(/'/g, "''") + "'", selfExe = () => process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
+  // Abre sempre SEM administrador. Até a 1.3.3 usava uma tarefa agendada com privilégio máximo; como o .exe fica numa pasta
+  // que qualquer programa do usuário pode alterar, um vírus poderia trocar o arquivo e virar administrador. A tarefa antiga é removida aqui.
+  const TASK = 'LuquinhasBoost';
   const hasTask = async () => (await ps(`if(Get-ScheduledTask -TaskName '${TASK}' -ErrorAction SilentlyContinue){'1'}`)).out.trim() === '1';
   async function applyStartup() {
-    const want = !!autoGet().startup, adm = X.isAdmin ? !!X.isAdmin() : false, canTask = app.isPackaged && process.platform === 'win32';
-    let task = canTask ? await hasTask() : false, note = '';
-    if (canTask) {
-      const c = load();
-      if (want && adm && (!task || c.startupExe !== selfExe())) {
-        const r = await ps(`$u="$env:USERDOMAIN\\$env:USERNAME";$a=New-ScheduledTaskAction -Execute ${qps(selfExe())} -Argument '--hidden';$t=New-ScheduledTaskTrigger -AtLogOn -User $u;$t.Delay='PT20S';$p=New-ScheduledTaskPrincipal -UserId $u -LogonType Interactive -RunLevel Highest;$s=New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::Zero);Register-ScheduledTask -TaskName '${TASK}' -Action $a -Trigger $t -Principal $p -Settings $s -Force -ErrorAction Stop | Out-Null`);
-        task = r.ok && await hasTask(); if (task) { c.startupExe = selfExe(); save(c); }
-      } else if (!want && task) {
-        if (adm) { await ps(`Unregister-ScheduledTask -TaskName '${TASK}' -Confirm:$false -ErrorAction SilentlyContinue`); task = await hasTask(); }
-        if (task) note = 'Para desativar por completo, abra o programa como administrador e desligue de novo.';
-      }
-    }
+    const want = !!autoGet().startup; let task = app.isPackaged && process.platform === 'win32' ? await hasTask() : false;
+    if (task && X.isAdmin && X.isAdmin()) { await ps(`Unregister-ScheduledTask -TaskName '${TASK}' -Confirm:$false -ErrorAction SilentlyContinue`); task = await hasTask(); }
     try { app.setLoginItemSettings({ openAtLogin: want && !task, args: ['--hidden'] }); } catch {}
-    return { task, note };
+    return { note: task ? 'Abra o programa como administrador uma vez para remover a inicialização da versão antiga.' : '' };
   }
   ipcMain.handle('auto:get', () => autoGet());
   ipcMain.handle('auto:set', async (_e, p) => {
     const prev = autoGet(), n = { ...prev };
-    if (p && ['never', 'daily', 'weekly', 'monthly'].includes(p.freq)) n.freq = p.freq;
+    if (p && (p.freq === 'never' || DAYS[p.freq])) n.freq = p.freq;
     if (p && Array.isArray(p.items)) n.items = p.items.filter(i => ITEMS.includes(i) && i !== 'bin');
     if (p && typeof p.binAuth === 'boolean') n.binAuth = p.binAuth;
     if (p && typeof p.startup === 'boolean') n.startup = p.startup;
@@ -85,24 +81,14 @@ module.exports = function (X) {
   ipcMain.handle('auto:run', () => runAuto());
 
   // ---------- Central de aplicativos ----------
-  const HUB = [
-    { id: '7zip', cat: 'Utilitários', ess: 1, n: '7-Zip', pub: 'Igor Pavlov', d: 'Compactador gratuito e de código aberto.', w: ['7zip.7zip'], url: 'https://www.7-zip.org/download.html', m: '^7-Zip' },
-    { id: 'vcredist', cat: 'Utilitários', ess: 1, n: 'Visual C++ Redistributable', pub: 'Microsoft', d: 'Bibliotecas que muitos jogos e programas exigem (x64 e x86).', w: ['Microsoft.VCRedist.2015+.x64', 'Microsoft.VCRedist.2015+.x86'], url: 'https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist', m: 'Visual C\\+\\+ .*Redistributable' },
-    { id: 'directx', cat: 'Utilitários', ess: 1, n: 'DirectX (Runtime)', pub: 'Microsoft', d: 'Componentes de DirectX que alguns jogos mais antigos usam.', w: ['Microsoft.DirectX'], url: 'https://www.microsoft.com/download/details.aspx?id=35', m: null },
-    { id: 'winrar', cat: 'Utilitários', n: 'WinRAR', pub: 'RARLAB', d: 'Compactador de arquivos (versão de avaliação).', w: ['RARLab.WinRAR'], url: 'https://www.rarlab.com/download.htm', m: '^WinRAR' },
-    { id: 'whatsapp', cat: 'Comunicação', n: 'WhatsApp', pub: 'WhatsApp (Meta)', d: 'Mensagens e chamadas no computador.', w: ['WhatsApp.WhatsApp'], url: 'https://www.whatsapp.com/download', m: '^WhatsApp' },
-    { id: 'discord', cat: 'Comunicação', ess: 1, n: 'Discord', pub: 'Discord Inc.', d: 'Voz e chat para jogar em equipe.', w: ['Discord.Discord'], url: 'https://discord.com/download', m: '^Discord' },
-    { id: 'teamspeak', cat: 'Comunicação', n: 'TeamSpeak', pub: 'TeamSpeak Systems', d: 'Comunicação por voz de baixa latência.', w: ['TeamSpeakSystems.TeamSpeakClient'], url: 'https://www.teamspeak.com/en/downloads/', m: 'TeamSpeak' },
-    { id: 'telegram', cat: 'Comunicação', n: 'Telegram', pub: 'Telegram FZ-LLC', d: 'Mensagens com versão para desktop.', w: ['Telegram.TelegramDesktop'], url: 'https://desktop.telegram.org/', m: 'Telegram' },
-    { id: 'steam', cat: 'Jogos e launchers', ess: 1, n: 'Steam', pub: 'Valve', d: 'Loja e launcher oficial do CS2.', w: ['Valve.Steam'], url: 'https://store.steampowered.com/about/', m: '^Steam$' },
-    { id: 'epic', cat: 'Jogos e launchers', n: 'Epic Games Launcher', pub: 'Epic Games', d: 'Loja e launcher da Epic Games.', w: ['EpicGames.EpicGamesLauncher'], url: 'https://store.epicgames.com/download', m: 'Epic Games Launcher' },
-    { id: 'riot', cat: 'Jogos e launchers', n: 'Riot Games (VALORANT / LoL)', pub: 'Riot Games', d: 'O download é feito pelo site oficial da Riot.', w: [], url: 'https://www.riotgames.com/', m: 'Riot Client' },
-    { id: 'ea', cat: 'Jogos e launchers', n: 'EA app', pub: 'Electronic Arts', d: 'Launcher dos jogos da EA.', w: ['ElectronicArts.EADesktop'], url: 'https://www.ea.com/ea-app', m: '^EA$|Electronic Arts' },
-    { id: 'battlenet', cat: 'Jogos e launchers', n: 'Battle.net', pub: 'Blizzard', d: 'Launcher dos jogos da Blizzard.', w: ['Blizzard.BattleNet'], url: 'https://www.battle.net/download', m: 'Battle\\.net' },
-  ];
+  const HUB = require('./apps');
   ipcMain.handle('hub:list', () => HUB.map(({ id, cat, ess, n, pub, d, w, m }) => ({ id, cat, ess, n, pub, d, w: w.length > 0, m })));
   ipcMain.handle('hub:open', (_e, id) => { const h = HUB.find(x => x.id === id); if (h) shell.openExternal(h.url); return !!h; });
   ipcMain.handle('hub:install', async (_e, id) => {
+    const r = await hubInstall(id); if (r.ok && !r.opened) act('apps', `Instalou "${(HUB.find(h => h.id === id) || {}).n}"`); return r;
+  });
+  ipcMain.handle('hub:winget', async () => (await runx('winget --version')).ok);
+  const hubInstall = async id => {
     const h = HUB.find(x => x.id === id); if (!h) return { ok: false, err: 'Aplicativo desconhecido.' };
     const site = note => { shell.openExternal(h.url); return { ok: true, opened: true, note }; };
     if (!h.w.length) return site('');
@@ -113,13 +99,14 @@ module.exports = function (X) {
       if (!r.ok && !/already|instalad/i.test(r.err)) { log(`hub ${id}: ${r.err}`); return { ok: false, err: r.err || 'A instalação falhou.' }; }
     }
     return { ok: true };
-  });
+  };
 
 
   // ---------- Ícones (pacote local > executável instalado > site oficial) ----------
   // Tudo vai para um cache em disco e é pré-carregado quando o programa abre, então a
   // Central de aplicativos mostra os ícones na hora (a busca na internet só acontece 1 vez).
-  const ICON_WEB = { game_cs2: 'https://www.counter-strike.net', game_valorant: 'https://playvalorant.com', vcredist: 'https://www.microsoft.com', directx: 'https://www.microsoft.com', riot: 'https://www.riotgames.com' };
+  const ICON_WEB = { game_cs2: 'https://www.counter-strike.net', game_valorant: 'https://playvalorant.com', vcredist: 'https://www.microsoft.com', directx: 'https://www.microsoft.com', riot: 'https://www.riotgames.com'};
+  const ICON_OWN = { logo_faceit: 'logo_faceit', logo_gclub: 'logo_gclub', faceit: 'logo_faceit', gclub: 'logo_gclub' }; // logos que vêm com o programa
   const iconDir = () => path.join(app.getPath('userData'), 'icons');
   const sniff = b => b.length > 8 && (b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0 ? 'image/x-icon' : b.slice(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ? 'image/png' : b[0] === 0xFF && b[1] === 0xD8 ? 'image/jpeg' : b.slice(0, 4).toString() === 'RIFF' ? 'image/webp' : /^\s*(<\?xml|<svg)/.test(b.slice(0, 64).toString()) ? 'image/svg+xml' : null);
   const site = h => h.split('.').slice(-2).join('.');
@@ -183,9 +170,9 @@ module.exports = function (X) {
     }
     return null;
   }
-  const knownIcon = id => id === 'game_cs2' || id === 'game_valorant' || HUB.some(x => x.id === id);
+  const knownIcon = id => id in ICON_OWN || id === 'game_cs2' || id === 'game_valorant' || HUB.some(x => x.id === id);
   async function resolveIcon(id) {
-    const b = bundledIcon(id); if (b) return { u: b, src: 'local' };
+    const b = bundledIcon(ICON_OWN[id] || id); if (b) return { u: b, src: 'local' };
     let u = null;
     if (id === 'game_cs2') u = await cs2Icon();
     else if (id === 'game_valorant') u = await valIcon();
@@ -200,7 +187,7 @@ module.exports = function (X) {
   const iconMem = new Map(), iconJobs = new Map(), WEB_TTL = 7 * 86400000;
   const iconFile = id => path.join(iconDir(), id.replace(/[^\w-]/g, '') + '.json');
   function loadIconCache() {
-    try { for (const f of fs.readdirSync(iconDir())) { if (!f.endsWith('.json')) continue; try { const c = JSON.parse(fs.readFileSync(path.join(iconDir(), f), 'utf8')); if (c && c.u) iconMem.set(f.slice(0, -5), { u: c.u, t: c.t || 0, src: c.src || 'web' }); } catch {} } } catch {}
+    try { for (const f of fs.readdirSync(iconDir())) { if (!f.endsWith('.json')) continue; try { const c = JSON.parse(fs.readFileSync(path.join(iconDir(), f), 'utf8')); if (c && c.u && !(f.slice(0, -5) in ICON_OWN)) iconMem.set(f.slice(0, -5), { u: c.u, t: c.t || 0, src: c.src || 'web' }); } catch {} } } catch {}
   }
   function refreshIcon(id) {
     if (iconJobs.has(id)) return iconJobs.get(id);
@@ -225,31 +212,41 @@ module.exports = function (X) {
     await Promise.all((Array.isArray(ids) ? ids : []).map(async id => { o[id] = await iconFor(id); }));
     return o;
   });
-  function warmIcons() { for (const id of ['game_cs2', 'game_valorant', ...HUB.map(h => h.id)]) iconFor(id); } // pré-carrega tudo em segundo plano
+  async function warmIcons() { const l = ['logo_faceit', 'logo_gclub', 'game_cs2', 'game_valorant', ...HUB.map(h => h.id)]; for (let i = 0; i < l.length; i += 4) await Promise.all(l.slice(i, i + 4).map(iconFor)).catch(() => {}); } // pré-carrega tudo em segundo plano
+
+  ipcMain.handle('hub:export', async (_e, ids) => { const l = HUB.filter(h => (ids || []).includes(h.id)).map(h => h.id); if (!l.length) return { ok: false }; const { filePath } = await dialog.showSaveDialog({ defaultPath: 'meus-aplicativos.json', filters: [{ name: 'Lista', extensions: ['json'] }] }); if (!filePath) return { ok: false, cancel: true }; fs.writeFileSync(filePath, JSON.stringify({ luquinhasBoost: 1, apps: l }, null, 1)); return { ok: true }; });
+  ipcMain.handle('hub:import', async () => { const r = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Lista', extensions: ['json'] }] }); if (r.canceled) return { ok: false, cancel: true }; try { const j = JSON.parse(fs.readFileSync(r.filePaths[0], 'utf8')); return { ok: true, ids: HUB.filter(h => (j.apps || []).includes(h.id)).map(h => h.id) }; } catch { return { ok: false, err: 'Esse arquivo não é uma lista de aplicativos.' }; } });
 
   // ---------- Drivers ----------
   const LINKS = { nvidia: 'https://www.nvidia.com/Download/index.aspx', amd: 'https://www.amd.com/en/support/download/drivers.html', intel: 'https://www.intel.com/content/www/us/en/download-center/home.html', intelDSA: 'https://www.intel.com/content/www/us/en/support/detect.html', wu: 'ms-settings:windowsupdate' };
   ipcMain.handle('drivers:open', (_e, k) => { if (LINKS[k]) shell.openExternal(LINKS[k]); return !!LINKS[k]; });
-  ipcMain.handle('drivers:scan', async () => {
-    const r = await psT("[Console]::OutputEncoding=[Text.Encoding]::UTF8;$c=Get-CimInstance Win32_Processor|Select-Object -First 1 Name,Manufacturer;$g=@(Get-CimInstance Win32_VideoController|Select-Object Name,AdapterCompatibility,DriverVersion,DriverDate);$d=@(Get-CimInstance Win32_PnPSignedDriver|Where-Object{$_.DeviceName -and $_.DriverVersion -and ($_.DeviceClass -in 'SYSTEM','NET','MEDIA')}|Select-Object DeviceName,DeviceClass,Manufacturer,DriverVersion,DriverDate);@{cpu=$c;gpu=$g;drv=$d}|ConvertTo-Json -Depth 4 -Compress", 180000);
-    let j = {}; try { j = JSON.parse(r.out); } catch {}
-    const arr = x => Array.isArray(x) ? x : x ? [x] : [], day = s => { const m = String(s || '').match(/\/Date\((\d+)\)\//); return m ? new Date(+m[1]).toISOString().slice(0, 10) : String(s || '').slice(0, 10); };
-    const cpu = j.cpu || {}, vendor = n => /nvidia|geforce|rtx|gtx/i.test(n) ? 'nvidia' : /radeon|amd/i.test(n) ? 'amd' : /intel/i.test(n) ? 'intel' : '';
-    const gpus = arr(j.gpu).map(g => {
-      const v = vendor((g.Name || '') + ' ' + (g.AdapterCompatibility || '')); let friendly = '';
-      if (v === 'nvidia') { const s = String(g.DriverVersion || '').split('.').slice(-2).join(''); if (s.length >= 5) friendly = s.slice(-5, -2) + '.' + s.slice(-2); }
-      return { name: g.Name || '', vendor: v, version: g.DriverVersion || '', friendly, date: day(g.DriverDate) };
-    });
-    const drv = arr(j.drv), pick = (cls, re, n) => drv.filter(d => d.DeviceClass === cls && re.test((d.DeviceName || '') + ' ' + (d.Manufacturer || ''))).slice(0, n).map(d => ({ name: d.DeviceName, vendor: d.Manufacturer || '', version: d.DriverVersion, date: day(d.DriverDate) }));
-    return { ok: r.ok && !!j.cpu, cpu: { name: cpu.Name || '', vendor: /amd/i.test(cpu.Manufacturer || cpu.Name || '') ? 'amd' : /intel/i.test(cpu.Manufacturer || cpu.Name || '') ? 'intel' : '' }, gpus,
-      chipset: pick('SYSTEM', /(AMD|Advanced Micro|Intel).*(chipset|SMBus|PCI|LPC|Management Engine|GPIO|Serial IO|PSP|SATA|Platform|I2C)|(chipset|SMBus|LPC|PSP|Management Engine)/i, 8),
-      net: pick('NET', /wi-?fi|wireless|ethernet|gigabit|realtek|intel|killer|qualcomm|mediatek/i, 3), audio: pick('MEDIA', /audio|realtek|nvidia|amd|intel/i, 3) };
+  const Drv = require('./drivers');
+  const nvText = (url, d = 0) => new Promise((res, rej) => { // só os dois endereços oficiais da NVIDIA
+    const u = new URL(url); if (u.protocol !== 'https:' || !/(^|\.)(nvidia|geforce)\.com$/.test(u.hostname)) return rej(new Error('origem não permitida'));
+    const rq = https.get(u, { headers: { 'User-Agent': 'luquinhas-boost' }, timeout: 15000 }, r => {
+      if ([301, 302, 303, 307, 308].includes(r.statusCode) && r.headers.location && d < 3) { r.resume(); return res(nvText(new URL(r.headers.location, u).href, d + 1)); }
+      if (r.statusCode !== 200) { r.resume(); return rej(new Error('HTTP ' + r.statusCode)); }
+      const ch = []; let n = 0; r.on('data', c => { n += c.length; if (n > 4e6) return r.destroy(new Error('resposta grande demais')); ch.push(c); }); r.on('end', () => res(Buffer.concat(ch).toString('utf8'))); r.on('error', rej);
+    }); rq.on('timeout', () => rq.destroy(new Error('tempo esgotado'))); rq.on('error', rej);
   });
-  ipcMain.handle('drivers:wu', async () => {
-    const r = await psT("$ErrorActionPreference='Stop';try{$s=New-Object -ComObject Microsoft.Update.Session;$u=$s.CreateUpdateSearcher();$q=$u.Search(\"IsInstalled=0 and Type='Driver'\");ConvertTo-Json -InputObject @($q.Updates|ForEach-Object{[pscustomobject]@{t=$_.Title;p=$_.DriverProvider;d=([string]$_.DriverVerDate);c=$_.DriverClass}}) -Compress}catch{'ERR:'+$_.Exception.Message}", 600000);
-    if (!r.ok || /^ERR:/.test(r.out)) return { ok: false, err: (r.out || 'A busca falhou.').replace(/^ERR:/, '').slice(0, 200) };
-    let j = []; try { j = JSON.parse(r.out || '[]'); } catch {} return { ok: true, list: Array.isArray(j) ? j : [j] };
+  ipcMain.handle('drivers:scan', async () => { const r = await psT(Drv.SCAN, 180000), l = Drv.parseScan(r.out); return l ? { ok: true, list: l, last: load().drv || null, freq: load().drvFreq || 'never' } : { ok: false }; });
+  async function drvCheck(list) { // Windows Update e site da NVIDIA. Uma fonte que falha vira aviso, não "em dia"
+    const r = await psT(Drv.SEARCH, 600000), wu = Drv.parseSearch(r.out), nv = list.find(d => d.cls === 'video' && /nvidia|geforce/i.test(d.n)); let n = null;
+    if (nv) { try { const pid = Drv.nvProduct(await nvText('https://www.nvidia.com/Download/API/lookupValueSearch.aspx?TypeID=3'), nv.n); if (pid) n = Drv.nvLatest(JSON.parse(await nvText(`https://gfwsl.geforce.com/services_toolkit/services/com/nvidia/services/AjaxDriverService.php?func=DriverManualLookup&psfid=${pid[0]}&pfid=${pid[1]}&osID=${parseInt(os.release().split('.')[2]) >= 22000 ? 135 : 57}&languageCode=1033&isWHQL=1&dch=1&sort1=0&numberOfResults=1`))); } catch (e) { log('driver NVIDIA: ' + e.message); } }
+    const upd = Drv.match(list, wu || [], n), c = load(); c.drv = { t: Date.now(), upd, wu: !!wu, nv: nv ? !!n : null }; save(c); return c.drv;
+  }
+  ipcMain.handle('drivers:check', async () => { const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return { ok: false, err: 'Não consegui ler os drivers instalados.' }; const d = await drvCheck(l); act('drivers', `Verificou os drivers: ${Object.keys(d.upd).length} com versão nova`); return { ok: true, list: l, last: d, freq: load().drvFreq || 'never' }; });
+  ipcMain.handle('drivers:freq', (_e, f) => { const c = load(); c.drvFreq = ['weekly', 'd15'].includes(f) ? f : 'never'; save(c); return c.drvFreq; });
+  ipcMain.handle('drivers:install', async (_e, key) => {
+    const c = load(), u = c.drv && c.drv.upd[key]; if (!u) return { ok: false };
+    if (u.url) { if (!/^https:\/\/([a-z-]+\.)*nvidia\.com\//i.test(u.url)) return { ok: false }; shell.openExternal(u.url); return { ok: true, opened: true }; }
+    if (!X.isAdmin()) return { ok: false, err: 'Abra o programa como administrador para usar isto.' }; if (!/^[0-9a-f-]{36}$/i.test(u.id)) return { ok: false };
+    const rp = await restorePoint('Antes de atualizar drivers'), r = await psT(Drv.install(u.id), 1800000), m = r.out.match(/^(\d+)\|(True|False)$/m);
+    if (!m || m[1] !== '2') { log('driver: ' + r.out.slice(0, 300)); const n = load(); if (n.drv && n.drv.upd[key]) { n.drv.upd[key].bad = 1; save(n); } return { ok: false, bad: true, err: 'O Windows Update recusou esse driver e nada mudou. Tente pelo próprio Windows Update.' }; }
+    const n = load(); if (n.drv) { delete n.drv.upd[key]; save(n); } act('drivers', `Atualizou o driver "${u.n}"`); return { ok: true, reboot: m[2] === 'True', rp };
   });
+  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).length; if (k) try { new Notification({ title: 'Luquinhas Boost', body: k === 1 ? '1 driver tem versão nova. Nada foi instalado.' : `${k} drivers têm versão nova. Nada foi instalado.` }).show(); } catch {} }
+  setInterval(() => drvDue().catch(() => {}), 60 * 60 * 1000); setTimeout(() => drvDue().catch(() => {}), 3 * 60 * 1000);
 
   // ---------- Análise de BIOS / hardware ----------
   ipcMain.handle('health:full', async e => {
@@ -364,11 +361,14 @@ module.exports = function (X) {
       if (r.sha.toLowerCase() !== i.asset.sha256.toLowerCase() || (i.asset.size && r.size !== i.asset.size)) { fs.rmSync(dir, { recursive: true, force: true }); return { ok: false, err: 'O arquivo baixado não confere com o checksum publicado. Download descartado.' }; }
       const sig = (await ps(`(Get-AuthenticodeSignature -LiteralPath '${dest.replace(/'/g, "''")}').Status`)).out || 'Unknown';
       if (!['Valid', 'NotSigned'].includes(sig)) { fs.rmSync(dir, { recursive: true, force: true }); return { ok: false, err: 'A assinatura digital do instalador é inválida (' + sig + '). Download descartado.' }; }
-      pending = { dest, dir }; return { ok: true, sig, sha: r.sha, v: i.v };
+      pending = { dest, dir, sha: r.sha }; return { ok: true, sig, sha: r.sha, v: i.v };
     } catch (er) { log('update: ' + er.message); return { ok: false, err: 'Falha no download: ' + er.message }; }
   });
-  ipcMain.handle('update:apply', () => { if (!pending || !fs.existsSync(pending.dest)) return false; spawn(pending.dest, [], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => app.quit(), 600); return true; });
+  ipcMain.handle('update:apply', () => {
+    // confere de novo: entre o download e o clique, outro programa poderia trocar o arquivo
+    let sha = ''; try { sha = crypto.createHash('sha256').update(fs.readFileSync(pending.dest)).digest('hex'); } catch {}
+    if (!pending || sha !== pending.sha) return false; spawn(pending.dest, [], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => app.quit(), 600); return true; });
   ipcMain.handle('update:cancel', () => { if (pending) { try { fs.rmSync(pending.dir, { recursive: true, force: true }); } catch {} pending = null; } return true; });
 
-  return { monitorOn, bgOn: () => autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
+  return { trayTip, monitorOn, bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
 };
