@@ -51,9 +51,11 @@ module.exports = function ({ T, psx, load, save, log, act, engine, stateOf, isAd
     try {
       send('net:tick', { st: 'find' }); const all = await getPops(); let near = [];
       if (all.length) { const q = await ping(all, 3, 100); if (q.stopped) return { ok: false, cancel: true }; near = all.map(p => ({ ...p, ms: Math.min(...(q.d[p.id] || []).filter(v => v >= 0), Infinity) })).filter(p => p.ms < Infinity).sort((a, b) => a.ms - b.ms); }
+      const nt = require('net'), vip = await require('dns').promises.lookup(Con.TCP.h, { family: 4 }).then(x => x.address).catch(() => null), val = [], wait = [];
+      const probe = () => { if (!vip) return; const at = val.push(null) - 1, t0 = process.hrtime.bigint(); wait.push(new Promise(ok => { const s = nt.connect({ host: vip, port: Con.TCP.p }), end = v => { if (val[at] === null) val[at] = v; s.destroy(); ok(); }; s.setTimeout(1000, () => end(-1)); s.once('error', () => end(-1)); s.once('connect', () => end(Math.round(Number(process.hrtime.bigint() - t0) / 1e6))); })); };
       const list = [...Con.FIXED, ...near.slice(0, 1)], rounds = long ? 480 : 75;
-      const r = await ping(list, rounds, 200, (i, d) => { if (i % 2 === 0 || i === rounds) send('net:tick', { st: 'run', i, rounds, last: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.slice(-2)])) }); });
-      if (r.stopped) return { ok: false, cancel: true }; if (!Object.keys(r.d).length) return { ok: false, err: 'O Windows não deixou rodar o teste.' };
+      const r = await ping(list, rounds, 200, (i, d) => { if (i % 2) probe(); if (i % 2 === 0 || i === rounds) send('net:tick', { st: 'run', i, rounds, last: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.slice(-2)]).concat(vip && val.length > 1 ? [['val', val.slice(-2, -1).map(v => v === null ? -1 : v)]] : [])) }); });
+      if (r.stopped) return { ok: false, cancel: true }; await Promise.all(wait); if (val.length) r.d.val = val; if (!Object.keys(r.d).length) return { ok: false, err: 'O Windows não deixou rodar o teste.' };
       const s = Object.fromEntries(Object.entries(r.d).map(([k, v]) => [k, Con.stats(v)])), o = { t: Date.now(), long: !!long, s, code: Con.diag(s, r.g.wifi), gw: r.g, near: near.slice(0, 5).map(({ id, n, ms }) => ({ id, n, ms })), pop: near[0] ? near[0].n : '' };
       if (['off', 'nonet'].includes(o.code) && await online()) o.code = 'noping';
       upd(c => { c.net = (c.net || []).concat(o).slice(-12); }); act('utils', 'Testou a conexão'); return { ok: true, res: o, d: r.d };

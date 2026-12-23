@@ -234,26 +234,6 @@ const SP={Backquote:'`',Space:'space',Tab:'tab',CapsLock:'capslock',Enter:'enter
 function keyFromEvent(e){const c=e.code;if(/^Key[A-Z]$/.test(c))return c[3].toLowerCase();if(/^Digit\d$/.test(c))return c[5];if(/^F\d{1,2}$/.test(c))return c.toLowerCase();return SP[c]||null}
 function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('lb')||'{}');S.nick=p.nick||'';S.cfgName=p.cfgName||'';S.sens=p.sens||'1.272727';S.binds={...DEF_B,...(p.binds||{})};S.tName=p.tName==null?'treino':p.tName;S.tbinds={...DEF_T,...(p.tbinds||{})};S.opts={...DEF_O,...(p.opts||{})};S.mira=p.mira||'donk';S.theme=p.theme||{...DEF_THEME};S.lang=p.lang||defLang()}catch{S.cfgName='';S.sens='1.272727';S.binds={...DEF_B};S.tName='treino';S.tbinds={...DEF_T};S.opts={...DEF_O};S.mira='donk';S.theme={...DEF_THEME};S.lang=defLang()}}
 const savePrefs=()=>{try{localStorage.setItem('lb',JSON.stringify({nick:S.nick||'',cfgName:S.cfgName,sens:S.sens,binds:S.binds,tName:S.tName,tbinds:S.tbinds,opts:S.opts,mira:S.mira,theme:S.theme,lang:S.lang}))}catch{}};
-const MIRAS=[['donk','donk','CSHMaMsuZ4tkuSMkpx6ajXU9XyuWcjcxMG5nKQKj8STPGH',6],
-['zywoo','ZywOo','CSH2Rx7cGRU5apQ4VSnZwjsr9RyLEiOrCAaVYWYvW6dz7H',11],
-['s1mple','s1mple','CSGO-xmhFf-OsHJc-KZnPO-Kb6h6-bSC6Q',6],
-['m0nesy','m0NESY','CSHZJowmcXaUVz57pSOTSCRPU5x887Wq65OuOGCVi9JDAA',6],
-['niko','NiKo','CS7y6nxCz8ivDjMczcJLnjXWPNowD2Dpa6dfPFK5QhC3ze',7],
-['xantares','XANTARES','CSbTEaGDR5GhNAifhXfx8dnavVdRCvsLSCeTDvSS8ndJQE',27],
-['ropz','ropz','CSUxjvBKxbaTKG5sfdufqzDvzeAiaTuveQmT6XFOvWmvAc',11],
-['kyousuke','kyousuke','CSHZJowmcXaUVz57pSOTSCRPU5x887Wq65OuOGCVi9JDAA',6],
-['flamez','flameZ','CSCTWJSVydL9ecJ292AFNuNd7tj4qfJTDzV34iQqryCjhj',9],
-['jl','jL','CSGO-5FucJ-BdfTD-bDnZ3-NquxH-8HA9F',7],
-['molodoy','molodoy','CSikVAyUW5jWMvoSsVELW4Ca5mhz2G4WBYPAv75NDjhRfJ',8],
-['tn1r','tN1R','CSsCoPC6G5Rf28vk8rbfXCsDOmR4RUMhWawq7rWNQqXJ8G',4],
-['dem0n','dem0n','CSGO-XXzd3-yssJB-TESDi-CLqdV-6cGVF',4]];
-const MSORT=[...MIRAS].sort((a,b)=>a[1].toLowerCase()<b[1].toLowerCase()?-1:1);
-const miraCur=()=>MIRAS.find(m=>m[0]===S.mira)||MIRAS[0];
-// escala par (4x, 6x, 8x...) para a mira sempre cair em pixel inteiro no centro do painel
-const mScale=n=>{let k=Math.min(8,Math.floor(72/n));if(k%2)k--;return Math.max(2,k)};
-const mThumb=x=>{const T=x[3]%2?29:28,o=(T-x[3])/2;return `<span class="mt" style="width:${T}px;height:${T}px"><img src="miras/${x[0]}.png" alt="" width="${x[3]}" height="${x[3]}" style="left:${o}px;top:${o}px"></span>`};
-function mirasHtml(){const m=miraCur(),k=mScale(m[3]);return `<div class="mdd" id="mdd"><button type="button" class="mtrig" id="mtrig">${mThumb(m)}<span class="mtn">${esc(m[1])}</span><span class="mhint">${MIRAS.length} pro players</span>${ico('chev')}</button><div class="mmenu">${MSORT.map(x=>`<button type="button" class="mopt ${x[0]===m[0]?'on':''}" data-mira="${x[0]}">${mThumb(x)}<span>${esc(x[1])}</span></button>`).join('')}</div></div>
-<div class="mprev"><div class="mstage"><img class="mimg" src="miras/${m[0]}.png" alt="Mira de ${esc(m[1])}" style="width:${m[3]*k}px;height:${m[3]*k}px"></div><div class="mtx"><b>${esc(m[1])}</b><code class="cd">${esc(m[2])}</code><p class="mu sm">No CS2: Configurações → Jogo → Mira → Importar</p><button class="btn" data-copy="cross">Copiar código da mira</button></div></div>`}
 function toast(m,t){const e=document.createElement('div');e.className='tt '+(t||'');e.textContent=tr(m);$('#toast').append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),300)},2600)}
 function count(el,to){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 async function busy(b,fn){b.classList.add('ld');b.disabled=true;try{return await fn()}finally{b.classList.remove('ld');b.disabled=false}}
@@ -270,8 +250,9 @@ home(){const s=S.sys||{},ram=s.memType?`${s.ram} GB ${s.memType}`:`${s.ram} GB`,
 <div class="card st"><h3>Status de Otimização</h3><div class="rg"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ring" cx="50" cy="50" r="42"/></svg><div><div class="rw" style="border:0">Ajustes disponíveis<b>${S.tweaks.length}</b></div><div class="rw">Ajustes ativos<b id="na">0</b></div><div class="rw">Nível de otimização<b><span id="nl">0</span>%</b></div></div></div></div>
 <div class="card st"><h3>Atalhos</h3>${[['opt','bolt','Otimizações'],['clean','trash','Limpeza'],['health','pulse','Saúde do PC'],['drivers','chip','Drivers']].map(([p,i,l])=>`<button class="qa" data-go="${p}">${ico(i)}${l}</button>`).join('')}</div></div>`},
 cs2(){return `<div class="opH st"><div class="opT"><span class="ptile"><span class="cs2i" style="width:22px;height:22px"></span></span><div><h1>CS2</h1><p class="mu">Tudo pronto para o seu jogo: inicialização, mira e configs</p></div></div></div>
-<div class="two cs2g"><div class="card cs2c cl1 st"><div class="cs2h"><span class="mi2">${ico('play')}</span><h3>Opções de inicialização</h3></div><div class="fld"><label>Nome da cfg</label><input id="lcfg" class="inp" maxlength="30" placeholder="ex: minhacfg" value="${esc(S.cfgName)}"><span class="mu">.cfg</span></div><code class="cd" id="cmd">${launchHtml()}</code><p class="mu sm">O nome depois de +exec é o que você escrever em "Nome da cfg" (o campo da config principal acompanha este). Steam → Biblioteca → CS2 → Propriedades → Geral → Opções de inicialização</p><button class="btn" data-copy="launch">Copiar comando</button></div>
-<div class="card cs2c cl2 st"><div class="cs2h"><span class="mi2">${ico('star')}</span><h3>Miras</h3></div><div id="miras">${mirasHtml()}</div></div></div>
+<div class="cs2g"><div class="card cs2c cl1 st"><div class="cs2h"><span class="mi2">${ico('play')}</span><h3>Opções de inicialização</h3></div><div class="fld"><label>Nome da cfg</label><input id="lcfg" class="inp" maxlength="30" placeholder="ex: minhacfg" value="${esc(S.cfgName)}"><span class="mu">.cfg</span></div><code class="cd" id="cmd">${launchHtml()}</code><p class="mu sm">O nome depois de +exec é o que você escrever em "Nome da cfg" (o campo da config principal acompanha este). Steam → Biblioteca → CS2 → Propriedades → Geral → Opções de inicialização</p><button class="btn" data-copy="launch">Copiar comando</button></div>
+</div>
+${miraBox('cs2')}
 <div class="cs2sec st"><div><h3>Configs</h3><p class="mu sm" style="margin:4px 0 0">Instaladas direto na pasta do CS2 (game\\csgo\\cfg)</p></div><button class="btn" id="cfgall">Instalar as duas</button></div>
 <div class="card cs2c cl3 st"><div class="cs2h"><span class="mi2">${ico('sliders')}</span><h3>Config principal</h3></div><p class="mu sm">Escreva o nome da sua cfg, ajuste a sensibilidade e as teclas, e instale direto na pasta do jogo.</p>
 <div class="fld"><label>Nome da cfg</label><input id="cfgname" class="inp" maxlength="30" placeholder="ex: minhacfg" value="${esc(S.cfgName)}"><span class="mu">.cfg</span></div>
@@ -375,7 +356,6 @@ document.addEventListener('click',async e=>{const c=s=>e.target.closest(s);let e
  if(el=c('#langbtn')){$('#langmenu').classList.toggle('on');return}
  if(el=c('[data-lang]')){S.lang=el.dataset.lang;savePrefs();renderLang();renderNav();renderWarn();go(page);return}
  if(!c('.lang'))$('#langmenu').classList.remove('on');
- if(!c('.mdd')){const d=$('#mdd');if(d)d.classList.remove('open')}
  if(el=c('.nv'))return go(el.dataset.p);
  if(el=c('.chip')){S.cat=el.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===el));return grid()}
  if(el=c('.sw[data-id]'))return toggleTweak(el);
@@ -384,11 +364,9 @@ document.addEventListener('click',async e=>{const c=s=>e.target.closest(s);let e
  if(el=c('#rec'))return applyRecommended(el);
  if(el=c('[data-r]'))return restoreClick(el);
  if(el=c('.sw[data-opt]')){stopCap();const k=el.dataset.opt;S.opts[k]=S.opts[k]===false;savePrefs();$('#xopts').innerHTML=xoptsHtml();i18n($('#xopts'));return prev()}
- if(el=c('#mtrig')){$('#mdd').classList.toggle('open');return}
- if(el=c('[data-mira]')){S.mira=el.dataset.mira;savePrefs();$('#miras').innerHTML=mirasHtml();return i18n($('#miras'))}
  if(el=c('.kc'))return startCap(el);
  if(el=c('#bdef')){S.binds={...DEF_B};S.opts={...DEF_O};S.sens='1.272727';savePrefs();return go('cs2')}
- if(el=c('[data-copy]')){const k=el.dataset.copy;let t;if(k==='launch')t=launch();else if(k==='cross')t=miraCur()[2];else{await cfgData();t=k==='cfg:principal'?buildCfg():buildTreino()}await api.copy(t);return toast('Copiado!')}
+ if(el=c('[data-copy]')){const k=el.dataset.copy;let t;if(k==='launch')t=launch();else{await cfgData();t=k==='cfg:principal'?buildCfg():buildTreino()}await api.copy(t);return toast('Copiado!')}
  if(el=c('#tdef')){S.tbinds={...DEF_T};S.tName='treino';savePrefs();return go('cs2')}
  if(el=c('#thr')){S.theme={...DEF_THEME,mode:S.theme.mode};applyTheme(S.theme);savePrefs();syncBar();return go('cfg')}
  if(el=c('[data-ci]')||c('#cfgall')){await cfgData();const ids=el.id==='cfgall'?['principal','treino']:[el.dataset.ci],files=[];
@@ -415,4 +393,4 @@ window.addEventListener('DOMContentLoaded',async()=>{S=await api.init();S.applie
  renderNav();renderLang();
  renderWarn();ui2Init();
  S.upAt=Date.now();$('#ver').textContent='V.'+S.ver;go('home');setTimeout(()=>{const s=$('#splash');s.classList.add('out');setTimeout(()=>s.remove(),700)},Math.max(500,2500-(Date.now()-(window.__t0||0))));api.update().then(u=>{if(u){S.upd=u;renderWarn()}})});
-</script><script src="ui2.js"></script><script src="ui3.js"></script><script src="idiomas.js"></script><link rel="stylesheet" href="telas.css"><script src="catalogo.js"></script><script src="telas.js"></script><script src="telas2.js"></script><script src="telas3.js"></script><script src="telas4.js"></script></body></html>
+</script><script src="ui2.js"></script><script src="ui3.js"></script><script src="idiomas.js"></script><link rel="stylesheet" href="telas.css"><script src="catalogo.js"></script><script src="telas.js"></script><script src="telas2.js"></script><script src="telas3.js"></script><script src="telas4.js"></script><script src="miras.js"></script><script src="telas5.js"></script></body></html>

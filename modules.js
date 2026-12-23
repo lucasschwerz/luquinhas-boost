@@ -108,7 +108,7 @@ module.exports = function (X) {
   // Tudo vai para um cache em disco e é pré-carregado quando o programa abre, então a
   // Central de aplicativos mostra os ícones na hora (a busca na internet só acontece 1 vez).
   const ICON_WEB = { game_cs2: 'https://www.counter-strike.net', game_valorant: 'https://playvalorant.com', vcredist: 'https://www.microsoft.com', directx: 'https://www.microsoft.com', riot: 'https://www.riotgames.com'};
-  const ICON_OWN = { logo_faceit: 'logo_faceit', logo_gclub: 'logo_gclub', faceit: 'logo_faceit', gclub: 'logo_gclub' }; // logos que vêm com o programa
+  const ICON_OWN = { logo_faceit: 'logo_faceit', logo_gclub: 'logo_gclub', logo_vanguard: 'logo_vanguard', faceit: 'logo_faceit', gclub: 'logo_gclub' }; // logos que vêm com o programa
   const iconDir = () => path.join(app.getPath('userData'), 'icons');
   const sniff = b => b.length > 8 && (b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0 ? 'image/x-icon' : b.slice(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ? 'image/png' : b[0] === 0xFF && b[1] === 0xD8 ? 'image/jpeg' : b.slice(0, 4).toString() === 'RIFF' ? 'image/webp' : /^\s*(<\?xml|<svg)/.test(b.slice(0, 64).toString()) ? 'image/svg+xml' : null);
   const site = h => h.split('.').slice(-2).join('.');
@@ -214,7 +214,7 @@ module.exports = function (X) {
     await Promise.all((Array.isArray(ids) ? ids : []).map(async id => { o[id] = await iconFor(id); }));
     return o;
   });
-  async function warmIcons() { const l = ['logo_faceit', 'logo_gclub', 'game_cs2', 'game_valorant', ...HUB.map(h => h.id)]; for (let i = 0; i < l.length; i += 4) await Promise.all(l.slice(i, i + 4).map(iconFor)).catch(() => {}); } // pré-carrega tudo em segundo plano
+  async function warmIcons() { const l = ['logo_faceit', 'logo_gclub', 'logo_vanguard', 'game_cs2', 'game_valorant', ...HUB.map(h => h.id)]; for (let i = 0; i < l.length; i += 4) await Promise.all(l.slice(i, i + 4).map(iconFor)).catch(() => {}); } // pré-carrega tudo em segundo plano
 
   ipcMain.handle('hub:export', async (_e, ids) => { const l = HUB.filter(h => (ids || []).includes(h.id)).map(h => h.id); if (!l.length) return { ok: false }; const { filePath } = await dialog.showSaveDialog({ defaultPath: 'meus-aplicativos.json', filters: [{ name: 'Lista', extensions: ['json'] }] }); if (!filePath) return { ok: false, cancel: true }; fs.writeFileSync(filePath, JSON.stringify({ luquinhasBoost: 1, apps: l }, null, 1)); return { ok: true }; });
   ipcMain.handle('hub:import', async () => { const r = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Lista', extensions: ['json'] }] }); if (r.canceled) return { ok: false, cancel: true }; try { const j = JSON.parse(fs.readFileSync(r.filePaths[0], 'utf8')); return { ok: true, ids: HUB.filter(h => (j.apps || []).includes(h.id)).map(h => h.id) }; } catch { return { ok: false, err: 'Esse arquivo não é uma lista de aplicativos.' }; } });

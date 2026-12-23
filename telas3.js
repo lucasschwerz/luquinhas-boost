@@ -141,7 +141,7 @@ const _go3 = go; go = function (p) {
   if (p !== page) { if (p !== 'bios') S.bv = null; if (p !== 'clean') S.clv = null; if (p !== 'games') S.gv = null; } // ao trocar de aba, volta para a primeira tela dela
   const r = _go3(p); if (p === 'hw') hwLoad(); if (p === 'clean') cleanLoad(); if (p === 'cfg') { thumbPos(); cfgLoad().catch(() => {}); }
   if (p === 'utils') { if (!S.pln) api.planGet().then(x => { S.pln = x; redraw('utils'); }).catch(() => {}); if (!S.tst) refreshState(); }
-  if (p === 'apps' && S.wg == null) api.hubWinget().then(v => { S.wg = !!v; redraw('apps'); }).catch(() => {}); if (p === 'apps' || p === 'bios') loadIcons(p === 'bios' ? ['logo_faceit', 'logo_gclub'] : []);
+  if (p === 'apps' && S.wg == null) api.hubWinget().then(v => { S.wg = !!v; redraw('apps'); }).catch(() => {}); if (p === 'apps' || p === 'bios') loadIcons(p === 'bios' ? ['logo_faceit', 'logo_gclub', 'logo_vanguard'] : []);
   const a = vk, b = viewK(); vk = b; if (!a) moveInd(false); else if (a[0] !== b[0]) { moveInd(true); slideIn(0, ORD.indexOf(b[0]) >= ORD.indexOf(a[0]) ? 64 : -64); } else if (a[1] !== b[1]) { slideIn(b[1] ? 64 : -64, 0); $('#main').scrollTop = 0; } else moveInd(false);
   return r;
 };

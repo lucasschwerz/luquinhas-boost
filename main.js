@@ -422,7 +422,7 @@ ipcMain.handle('update', async () => {
   const j = await getJSON(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
   return j && j.tag_name && newer(j.tag_name, app.getVersion()) ? { v: j.tag_name, url: j.html_url } : null;
 });
-ipcMain.handle('open', (_e, u) => /^https:\/\/github\.com\//.test(u) && shell.openExternal(u));
+ipcMain.handle('open', (_e, u) => /^https:\/\/(github\.com|support\.riotgames\.com)\//.test(u) && shell.openExternal(u));
 // ---------- monitor ao vivo do Painel (só roda enquanto o Painel está aberto) ----------
 let liveT = null, livePS = null, liveCpu = null, liveGD = { gpu: 0, disk: 0 }, liveWanted = false, liveWC = null;
 const cpuTimes = () => { let idle = 0, total = 0; for (const c of os.cpus()) { for (const k in c.times) total += c.times[k]; idle += c.times.idle; } return { idle, total }; };

@@ -18,7 +18,7 @@ function stats(l) {
 }
 // onde está o problema: a primeira parte do caminho que falha explica as seguintes
 function diag(s, wifi) {
-  const bad = (x, j) => x && !x.dead && (x.loss >= 2 || x.jit > j), gw = s.gw, net = [s.cf, s.gg].filter(x => x && !x.dead), game = Object.entries(s).filter(([k, x]) => /^(cs2|fn)/.test(k) && !x.dead).map(x => x[1]);
+  const bad = (x, j) => x && !x.dead && (x.loss >= 2 || x.jit > j), gw = s.gw, net = [s.cf, s.gg].filter(x => x && !x.dead), game = Object.entries(s).filter(([k, x]) => /^(cs2|fn|val)/.test(k) && !x.dead).map(x => x[1]);
   if (!net.length && !game.length) return !gw || gw.dead ? 'off' : 'nonet';
   if (gw && !gw.dead && (bad(gw, 6) || gw.avg > 12)) return wifi ? 'wifi' : 'local';
   if (net.length && net.every(x => bad(x, 12))) return 'isp';
@@ -26,4 +26,4 @@ function diag(s, wifi) {
   if (net.some(x => bad(x, 12)) || game.some(x => bad(x, 15))) return 'mixed';
   return 'ok';
 }
-module.exports = { SDR, POPS, pops, script, stats, diag, FIXED: [{ id: 'cf', h: '1.1.1.1' }, { id: 'gg', h: '8.8.8.8' }, { id: 'fn', h: 'ping-br.ds.on.epicgames.com' }] };
+module.exports = { SDR, POPS, pops, script, stats, diag, FIXED: [{ id: 'cf', h: '1.1.1.1' }, { id: 'gg', h: '8.8.8.8' }, { id: 'fn', h: 'ping-br.ds.on.epicgames.com' }], TCP: { id: 'val', h: 'ec2.sa-east-1.amazonaws.com', p: 443 } }; // a Riot não responde a ping e o que ela publica passa pela Cloudflare: mede a Amazon de São Paulo, onde ela hospeda partidas
