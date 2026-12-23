@@ -13,7 +13,7 @@
     dark: ['Ativar Modo Escuro', 'Aplica o tema escuro no Windows e nos apps.', [G, A]],
     endtask: ['Encerrar Tarefa com Botão Direito', 'Botão direito em um app travado na barra mostra "Finalizar tarefa".', [G]],
     startrec: ['Ocultar Recomendações do Menu Iniciar', 'Esvazia a parte de apps sugeridos e arquivos recentes do menu Iniciar.', [A, G]],
-    visualfx: ['Otimizar Efeitos Visuais para Desempenho', 'Desliga todos os efeitos do Windows e deixa só a suavização das letras.', [D, A]],
+    visualfx: ['Otimizar Efeitos Visuais para Desempenho', 'Desliga os efeitos do Windows e deixa só as letras suaves e as miniaturas de fotos.', [D, A]],
     ctxmenu: ['Restaurar Menu de Contexto', 'Volta o menu completo do botão direito, como no Windows 10. A barra pisca.', [G, A]],
     svcmanual: ['Serviços para Inicialização Manual', 'Serviços pouco usados deixam de abrir com o Windows e só ligam quando algo pede.', [D, J]],
     showext: ['Mostrar Extensões de Arquivo', 'Mostra o final do nome dos arquivos. Ajuda a notar um .exe disfarçado de .pdf. Abra as pastas de novo para valer.', [G, A]],

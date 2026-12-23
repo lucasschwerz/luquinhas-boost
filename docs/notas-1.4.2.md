@@ -1,5 +1,5 @@
 - O plano de energia "Desempenho Máximo" agora se chama **Luquinhas Boost** e não desliga mais o monitor sozinho quando o PC está na tomada. Quem já usava o plano recebe a mudança ao abrir o app como administrador. Tem monitor OLED? Desligue ao sair, para não marcar a tela.
-- "Otimizar Efeitos Visuais para Desempenho" desliga todos os efeitos do Windows e deixa só as letras suaves. Quem já usava recupera as letras ao abrir o app.
+- "Otimizar Efeitos Visuais para Desempenho" desliga os efeitos do Windows e deixa só as letras suaves e as miniaturas de fotos. Quem já usava recupera as letras ao abrir o app.
 - A Análise do PC reconhece esse plano como certo.
 - O ajuste Multiplane Overlay (MPO) saiu. Se você tinha ligado, dá para desfazer em Restaurar.
 

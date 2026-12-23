@@ -10,6 +10,7 @@ const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', BAL = '381b4222-f694-41f0-96
 const plano = n => { const l = pc('/list').split(/\r?\n/).find(x => x.toLowerCase().includes(LBP)) || '', q = pc('/query', LBP, 'SUB_VIDEO', 'VIDEOIDLE').match(/0x[0-9a-f]{8}/gi) || []; chk('plano ' + n, /Luquinhas Boost/.test(l) && l.includes('*') && +q.at(-2) === 0 && +q.at(-1) > 0, l.trim() + ' | monitor ' + q.slice(-2).join(' ')); };
 if (!old) { // como estava o PC de quem ativou o plano antes da 1.4.2: nome do Windows e monitor desligando em 15 minutos
   execFileSync('reg', ['add', 'HKCU\\Control Panel\\Desktop', '/v', 'FontSmoothing', '/t', 'REG_SZ', '/d', '0', '/f']); // letras serrilhadas
+  execFileSync('reg', ['add', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', '/v', 'IconsOnly', '/t', 'REG_DWORD', '/d', '1', '/f']); // miniaturas desligadas: ligar o ajuste precisa trazer de volta
   pc('-duplicatescheme', 'e9a42b02-d5df-448d-aa00-03f14749eb61', LBP); pc('/setacvalueindex', LBP, 'SUB_VIDEO', 'VIDEOIDLE', '900'); pc('/setactive', LBP); say('plano antigo', pc('/getactivescheme').trim());
   const f = path.join(data, 'cfg.json'), c = JSON.parse(fs.readFileSync(f, 'utf8')); c.applied.push('ultimate'); c.orig = { ...(c.orig || {}), ultimate: { reg: [], x: BAL } }; fs.writeFileSync(f, JSON.stringify(c));
 }
@@ -33,7 +34,7 @@ require(path.join(A, 'main.js'));
   say('ligaram', ok, 'de', ids.length); chk('maioria ligou', ok >= ids.length * .85);
   await js(`(go('rest'),0)`); await wait(1500); await shot('restaurar');
   const r = await js(`api.restore('revert')`); chk('desfazer tudo', r.ok, JSON.stringify(r.failed)); chk('nada ficou marcado', !cfg().applied.length && !Object.keys(cfg().orig || {}).length, JSON.stringify(cfg().applied));
-  { const a = fx(), x = await tw(['visualfx'], true), b = fx(); chk('efeitos: so as letras ficam', x.r.visualfx && /^2 0x2 0 /.test(b) && / 0 0x1 0x0 0x3$/.test(b), JSON.stringify(x.e) + ' ' + a + ' => ' + b); const y = await tw(['visualfx'], false), c = fx(); chk('efeitos voltam', y.r.visualfx && a === c, JSON.stringify(y.e) + ' ' + c); }
+  { const a = fx(), x = await tw(['visualfx'], true), b = fx(); chk('efeitos: so as letras ficam', x.r.visualfx && /^2 0x2 0 /.test(b) && / 0 0x0 0x0 0x3$/.test(b), JSON.stringify(x.e) + ' ' + a + ' => ' + b); const y = await tw(['visualfx'], false), c = fx(); chk('efeitos voltam', y.r.visualfx && a === c, JSON.stringify(y.e) + ' ' + c); }
   chk('plano de antes voltou e o nosso saiu', pc('/getactivescheme').toLowerCase().includes(BAL) && !pc('/list').toLowerCase().includes(LBP), pc('/getactivescheme').trim());
   { const x = await tw(['ultimate'], true); chk('plano novo ligou', x.r.ultimate, JSON.stringify(x.e)); plano('novo'); const y = await tw(['ultimate'], false); chk('plano novo desligou', y.r.ultimate, JSON.stringify(y.e)); }
   say('DiagTrack', Q('HKLM\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack', 'Start'), 'AllowTelemetry', Q('HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection', 'AllowTelemetry'));
