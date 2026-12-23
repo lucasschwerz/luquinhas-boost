@@ -5,5 +5,6 @@
 - **Cores:** branco, prata e qualquer cor que você quiser
 - **Idiomas:** inglês e espanhol completos em todas as telas
 - **Perfil NVIDIA:** sem limite de quadros, maior taxa de atualização e latência baixa desligada. Quem já usa recebe ao abrir como administrador; desfazer devolve o que você tinha
+- **Correção:** telas que ficavam vazias quando a janela perdia o foco
 
 Vindo da 1.3.3? Seus ajustes continuam, e há abas novas de Análise, Hardware, BIOS, Restaurar e Utilitários.
