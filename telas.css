@@ -117,7 +117,6 @@ button:focus-visible,.sw:focus-visible,.adr:focus-visible,input:focus-visible{ou
 /* configurações */
 .sgr{padding:4px 20px}.srw{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 0;border-top:1px solid var(--line)}.srw:first-child{border-top:0}.srw>div:first-child{flex:1;min-width:0}.srw b{font-size:14px}.srw small{display:block;margin-top:3px;color:var(--mu);font-size:12.5px;line-height:1.5;max-width:74ch}.srw small b{font-size:inherit;color:var(--tx)}.src{display:flex;align-items:center;gap:12px;flex:none}.srw.col{display:block}.srw.col .thm{margin-top:14px}.seg.mini{width:auto;margin:0;max-width:none}.seg.mini .sg{padding:7px 16px}.yl{color:#e8a30b}
 @media(max-width:1120px){.stcs{grid-template-columns:repeat(2,minmax(0,1fr))}.hpl{grid-template-columns:1fr}.hpl .hpi:nth-child(2){border-top:1px solid var(--line)}.gbig .big2{min-height:250px;padding:22px}.srw{gap:16px}}
-@media(prefers-reduced-motion:reduce){.st,.accb,.ddm,.big2,.ibk{animation:none;transition:none}}
 #nav .nbot .nv{width:100%}
 /* janelas: a lista rola e os botões ficam sempre à vista */
 .mbox{display:flex;flex-direction:column;overflow:hidden}.mb{overflow:auto;min-height:0;padding-right:8px;margin-right:-8px}.mbt{flex:none;padding-top:14px}.rkp .rsel{flex:none}

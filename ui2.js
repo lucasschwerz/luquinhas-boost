@@ -210,8 +210,7 @@ const DV = { nvidia: 'NVIDIA', amd: 'AMD', intel: 'Intel' };
 .ccard:hover{border-color:rgba(var(--acrgb),.5);box-shadow:inset 0 0 30px -12px rgba(var(--acrgb),.4)}
 .ccard.on{border-color:var(--ac);background:radial-gradient(240px 150px at 0% 0%,rgba(var(--acrgb),.18),transparent 70%),rgba(var(--acrgb),.07);box-shadow:inset 0 0 34px -12px rgba(var(--acrgb),.5)}
 /* tema claro */
-html[data-mode=light] .hban,html[data-mode=light] .hdual>.card,html[data-mode=light] .bhero,html[data-mode=light] .csum,html[data-mode=light] .dcard.dsys,html[data-mode=light] .dcard.dwu{background:radial-gradient(480px 220px at 100% 0%,rgba(var(--acrgb),.10),transparent 70%),var(--card)}
-@media(prefers-reduced-motion:reduce){.orb i{animation:none}}`;
+html[data-mode=light] .hban,html[data-mode=light] .hdual>.card,html[data-mode=light] .bhero,html[data-mode=light] .csum,html[data-mode=light] .dcard.dsys,html[data-mode=light] .dcard.dwu{background:radial-gradient(480px 220px at 100% 0%,rgba(var(--acrgb),.10),transparent 70%),var(--card)}`;
   document.head.append(s);
 })();
 // ---------- aba ativa do menu: pílula #1B1B1B com barra de destaque colada na esquerda ----------
@@ -692,7 +691,7 @@ ${sel('::before')}{content:'';position:absolute;inset:0;border-radius:inherit;z-
 ${sel(':hover::before')}{opacity:1}
 ${sel(':hover')}{transform:translateY(-2px)!important;box-shadow:0 12px 30px -12px rgba(var(--ac2rgb),.55)!important;border-color:rgba(var(--vcrgb,var(--acrgb)),.55)}
 ${L}{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s,background .25s}
-@media(prefers-reduced-motion:reduce){${sel('::before')}{transition:none}${sel(':hover')}{transform:none!important}}`;
+${sel(':hover').split(',').map(x => 'html.calm ' + x.trim()).join(',')}{transform:none!important}`;
   document.head.append(s);
 })();
 

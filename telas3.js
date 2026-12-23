@@ -95,6 +95,7 @@ PG.cfg = () => {
       + srow('Idioma', 'Parte das telas novas ainda está só em português.', dd('lang', S.lang, LANGS.map(([k, n]) => [k, n])))
       + srow('Tema', 'Fundo escuro ou claro.', `<div class="seg mini"><button class="sg ${m === 'dark' ? 'on' : ''}" data-tm="dark">Escuro</button><button class="sg ${m === 'light' ? 'on' : ''}" data-tm="light">Claro</button></div>`)
       + `<div class="srw col"><div><b>Cor do programa</b><small>Perto da borda do círculo a cor fica forte; no centro, suave.</small></div><div class="thm"><div class="wheel" id="wheel"><div class="thumb" id="thumb"></div></div><div><div class="sws">${SWS.map(([n, hh, ss]) => `<button class="swc" title="${n}" data-th="${hh},${ss}" style="background:hsl(${hh} ${ss}% ${LT(hh, false)}%)"></button>`).join('')}</div><button class="btn alt sm" id="thr" style="margin-top:14px">Voltar para o roxo</button></div></div></div>`
+      + srow('Animações do app', 'Movimento ao trocar de aba, no menu e nos cartões. Não depende das animações do Windows.', on(!calm0(), 'data-calm'))
       + srow('Mostrar ícone na bandeja', 'O ícone perto do relógio. Sem ele, fechar a janela encerra o programa, e o Modo Jogo automático para. <span class="yl">Vale ao abrir de novo.</span>', on(i ? i.tray : true, 'data-cft'))
       + srow('Iniciar com o Windows', 'Abre escondido na bandeja quando você entra no Windows, sem permissão de administrador.', on(!!a.startup, 'id="sstart"'))
       + srow('Continuar aberto em segundo plano', 'Fechar a janela deixa o programa na bandeja. O Modo Jogo automático e a limpeza agendada precisam disso.', on(a.background !== false, 'id="sbg"'))
@@ -112,7 +113,11 @@ const cfgLoad = async () => { const i = await api.cfgInfo(); i.diag = i.diag !==
 // ---------- movimento ----------
 // Menu: o fundo e a barra deslizam até a aba nova. A ponta da frente da barra chega antes da de trás, então ela estica no caminho.
 // Página: entra vindo do lado para onde você foi (aba de baixo sobe, aba de cima desce, tela interna vem da direita).
-const ORD = [...MENU.flatMap(m => m[1].map(x => x[0])), 'cfg'], CALM = matchMedia('(prefers-reduced-motion: reduce)'), EXPO = 'cubic-bezier(.075,.82,.165,1)';
+const ORD = [...MENU.flatMap(m => m[1].map(x => x[0])), 'cfg'], EXPO = 'cubic-bezier(.075,.82,.165,1)';
+// As animações do app têm chave própria em Configurações. Não seguem a do Windows porque o ajuste "Desativar Animações e Efeitos Visuais",
+// que muita gente liga para jogar, desligaria o movimento daqui junto.
+const calm0 = () => document.documentElement.classList.contains('calm'), setCalm = v => { document.documentElement.classList.toggle('calm', v); try { localStorage.setItem('lbCalm', v ? '1' : ''); } catch {} };
+try { document.documentElement.classList.toggle('calm', localStorage.getItem('lbCalm') === '1'); } catch {}
 const eOut = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
 let indY = null; // onde a barra está agora, para continuar de lá se você clicar em outra aba no meio do caminho
 function moveInd(anim) {
@@ -121,13 +126,13 @@ function moveInd(anim) {
   if (!anim && indY === to && bar.getAnimations().length) return; // a tela só foi redesenhada: deixa a barra terminar o caminho
   for (const e of [bar, pill]) e.getAnimations().forEach(a => a.cancel());
   pill.style.height = n.offsetHeight + 'px'; pill.style.transform = `translateY(${y}px)`; bar.style.height = h + 'px'; bar.style.transform = `translateY(${to}px)`; const first = indY == null; indY = to;
-  if (!anim || first || CALM.matches || Math.abs(from - to) < 1) return;
+  if (!anim || first || calm0() || Math.abs(from - to) < 1) return;
   const k = [], d = to - from, cap = 64; for (let i = 0; i <= 24; i++) { const t = i / 24; let a = from + d * eOut(t / .62), b = from + d * eOut((t - .1) / .9); if (Math.abs(a - b) > cap) b = a - Math.sign(d) * cap; k.push({ transform: `translateY(${Math.min(a, b)}px)`, height: h + Math.abs(a - b) + 'px' }); }
   bar.animate(k, { duration: 460, easing: 'linear' }); pill.animate([{ transform: `translateY(${pf}px)` }, { transform: `translateY(${y}px)` }], { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)' });
 }
 const viewK = () => [page, S.bv || S.clv || S.gv || '']; let vk = null;
 function slideIn(x, y) {
-  const v = $('#view'), m = $('#main'); v.getAnimations().forEach(a => a.cancel()); if (CALM.matches) return;
+  const v = $('#view'), m = $('#main'); v.getAnimations().forEach(a => a.cancel()); if (calm0()) return;
   const curto = m.scrollHeight <= m.clientHeight; m.style.overflowY = curto ? 'hidden' : ''; // página curta não mostra barra de rolagem enquanto entra
   const a = v.animate([{ opacity: 0, transform: `translate(${x}px,${y}px)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: EXPO }), fim = () => { if (!v.getAnimations().length) m.style.overflowY = ''; }; a.onfinish = fim; a.oncancel = fim;
 }
@@ -182,6 +187,7 @@ document.addEventListener('click', async e => {
   if (el = c('#dngo')) return busy(el, async () => { const r = await api.dnsCustom([$('#dn1').value, $('#dn2').value]); if (say(r, 'DNS trocado')) { S.dns = null; go('utils'); } });
   if (c('#hbgo')) return hubGo(); if (c('#hbex')) { if (!S.hsel.size) return toast('Marque os programas que quer pôr na lista.', 'err'); const r = await api.hubExport([...S.hsel]); return r.cancel ? 0 : toast(r.ok ? 'Lista salva' : 'Não foi possível salvar.', r.ok ? '' : 'err'); } if (c('#hbim')) { const r = await api.hubImport(); if (r.ok) { S.hsel = new Set(r.ids); toast(`${r.ids.length} programas marcados`); go('apps'); hubSel(); } else if (r.err) toast(r.err, 'err'); return; }
   if (c('#nickr')) { S.nick = ''; savePrefs(); toast('Usando o nome do Windows'); return go('cfg'); }
+  if (c('[data-calm]')) { setCalm(!calm0()); return redraw('cfg'); }
   if (c('[data-cft]')) { const v = !S.cfi.tray; await api.cfgSet({ tray: v }); toast('Feche o programa por completo e abra de novo para valer.'); return cfgLoad(); } if (c('[data-cfd]')) { await api.cfgSet({ diag: !S.cfi.diag }); return cfgLoad(); }
   if (el = c('#cfrep')) return busy(el, async () => { const r = await api.cfgReport({ cpu: (S.sys || {}).cpu, gpu: (S.sys || {}).gpu }); if (r.ok) toast('Relatório salvo. O nome da sua conta foi trocado por "usuario".'); });
   if (c('#cfrel')) return api.open('https://github.com/lucasschwerz/luquinhas-boost/releases');
