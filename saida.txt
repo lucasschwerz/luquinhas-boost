@@ -1,0 +1,10 @@
+﻿PEFirmwareType=[]
+env=[UEFI]
+cmd=[UEFI]
+sb=[0] chave=True
+api=True 2 914ms
+bcd=path                    \Windows\system32\winload.efi
+disco=GPT
+comp=Uefi
+confirm=False
+tpm=[]
