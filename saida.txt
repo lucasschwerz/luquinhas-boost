@@ -1,0 +1,16 @@
+colo=SJC loc=US
+glz-br-1.br.a.pvp.net dns ENOTFOUND
+pd.br.a.pvp.net dns ENOTFOUND
+shared.br.a.pvp.net dns ENOTFOUND
+br.chat.si.riotgames.com 172.65.212.1 br.chat.si.riotgames.com.cdn.cloudflare.net 443: 2.2 2.0 1.8 1.7 2.0
+br1.api.riotgames.com 104.18.41.228,172.64.146.28 br1.api.riotgames.com.cdn.cloudflare.net 443: 2.4 1.8 2.0 2.6 2.0
+br1.chat.si.riotgames.com dns ENOTFOUND
+prod.br.lol.riotgames.com dns ENOTFOUND
+lq.br.lol.riotgames.com 104.16.56.40,104.16.55.40 lq.br.lol.riotgames.com.cdn.cloudflare.net 443: 2.3 1.9 1.9 1.8 1.9
+dynamodb.sa-east-1.amazonaws.com 35.71.106.11  443: 175.4 178.2 175.2 178.8 177.6
+ec2.sa-east-1.amazonaws.com 15.229.202.132  443: 175.4 175.9 175.9 176.1 177.7
+gamelift.sa-east-1.amazonaws.com 15.229.201.97  443: 175.5 177.9 177.2 180.9 176.6
+gamelift-ping.sa-east-1.api.aws 15.228.207.24  443: to to to to to
+dynamodb.us-east-1.amazonaws.com 3.218.182.195  443: 65.6 73.6 70.8 68.0 65.3
+104.160.143.96 104.160.143.96  443: to to to to to
+1.1.1.1 1.1.1.1  443: 2.2 1.8 1.7 1.7 2.0
