@@ -1966,6 +1966,7 @@ const IDIOMAS = {
   "Distância": ["Gap","Distancia"],
   "Cor": ["Color","Color"],
   "O Windows não informou este item, então ele pode já estar certo.": ["Windows did not report this item, so it may already be OK.","Windows no informó este punto, así que puede que ya esté bien."],
+  "Não consegui falar com o GitHub. Confira a internet e tente de novo.": ["Could not reach GitHub. Check your internet connection and try again.","No pude conectar con GitHub. Revisa tu internet e inténtalo de nuevo."],
   "Tudo pronto para o seu jogo: inicialização, mira e configs": ["Everything you need for CS2: launch options, crosshairs and configs","Todo listo para tu juego: inicio, mira y configuraciones"],
   "Escreva o nome da sua cfg, ajuste a sensibilidade e as teclas, e instale direto na pasta do jogo.": ["Name your config, set your sensitivity and keys, and install it straight into the game folder.","Escribe el nombre de tu cfg, ajusta la sensibilidad y las teclas, e instálala directamente en la carpeta del juego."],
   "Dica: marque os apps que não usa mais e clique em Desinstalar. Alguns abrem o desinstalador do próprio programa.": ["Tip: select the apps you no longer use and click Uninstall. Some open the app's own uninstaller.","Consejo: marca las apps que ya no usas y haz clic en Desinstalar. Algunas abren el desinstalador del propio programa."],

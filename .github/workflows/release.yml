@@ -72,5 +72,8 @@ jobs:
           V=$(node -p "require('./package.json').version"); T="v$V"
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then [ "$GITHUB_REF_NAME" = "$T" ]; fi
           if gh release view "$T" >/dev/null 2>&1; then gh release delete "$T" --yes; fi # rascunho que sobrou de uma tentativa anterior
-          gh release create "$T" dist/*Setup*.exe --draft --target "$GITHUB_SHA" --title "Luquinhas Boost $V" --notes-file "docs/notas-$V.md"
+          # impressão digital do instalador, para o programa conferir sem gastar o limite de consultas da API do GitHub
+          ls dist/*Setup*.exe | wc -l | grep -qx 1; F=$(ls dist/*Setup*.exe); N=$(basename "$F" | tr ' ' '.'); echo "$(sha256sum < "$F" | cut -d' ' -f1)  $N" > SHA256.txt; cat SHA256.txt
+          gh release create "$T" "$F" SHA256.txt --draft --target "$GITHUB_SHA" --title "Luquinhas Boost $V" --notes-file "docs/notas-$V.md"
+          gh release view "$T" --json assets --jq '.assets[].name' | grep -Fx "$N" # o nome publicado tem de ser o mesmo do SHA256.txt
           gh release edit "$T" --draft=false --latest

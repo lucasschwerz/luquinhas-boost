@@ -1,0 +1,2 @@
+- **Atualizações:** o programa não para mais de encontrar versões novas depois de várias consultas. O GitHub limita cada internet a 60 por hora, e o aviso dizia "sem internet" sem ser verdade
+- **Verificador de anti-cheat:** desde a 1.4.5, o item "BIOS em modo UEFI" não aparece mais como "Não sei" em PC que está certo

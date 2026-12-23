@@ -1,11 +1,11 @@
 {
   "name": "luquinhas-boost",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
-    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js"
+    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js test/versao.test.js"
   },
   "devDependencies": {
     "electron": "^45.8.2",

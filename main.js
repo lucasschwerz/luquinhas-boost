@@ -412,16 +412,7 @@ const getJSON = url => new Promise(res => {
   });
   rq.on('error', () => res(null)); rq.on('timeout', () => { rq.destroy(); res(null); });
 });
-const newer = (a, b) => {
-  const x = a.replace(/^v/, '').split('.').map(Number), y = b.split('.').map(Number);
-  for (let i = 0; i < 3; i++) { if ((x[i] || 0) > (y[i] || 0)) return true; if ((x[i] || 0) < (y[i] || 0)) return false; }
-  return false;
-};
-ipcMain.handle('update', async () => {
-  if (!GITHUB_REPO || GITHUB_REPO.includes('SEU_USUARIO')) return null;
-  const j = await getJSON(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
-  return j && j.tag_name && newer(j.tag_name, app.getVersion()) ? { v: j.tag_name, url: j.html_url } : null;
-});
+const { newer } = require('./versao');
 ipcMain.handle('open', (_e, u) => /^https:\/\/(github\.com|support\.riotgames\.com)\//.test(u) && shell.openExternal(u));
 // ---------- monitor ao vivo do Painel (só roda enquanto o Painel está aberto) ----------
 let liveT = null, livePS = null, liveCpu = null, liveGD = { gpu: 0, disk: 0 }, liveWanted = false, liveWC = null;

@@ -336,27 +336,20 @@ module.exports = function (X) {
       rq.on('error', rej); rq.on('timeout', () => rq.destroy(new Error('Tempo esgotado')));
     });
   }
-  async function relInfo() {
-    const j = await getJSON(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
-    if (!j || !j.tag_name) return null;
-    const a = (j.assets || []).find(x => /setup.*\.exe$/i.test(x.name)); let sha = null;
-    if (a && /^sha256:[0-9a-f]{64}$/i.test(a.digest || '')) sha = a.digest.slice(7).toLowerCase();
-    if (a && !sha) {
-      const s = (j.assets || []).find(x => /sha-?256/i.test(x.name));
-      if (s) { try { const t = await fetchText(s.browser_download_url), nm = x => x.replace(/[ .]/g, '').toLowerCase(), ln = t.split(/\r?\n/).find(l => nm(l).includes(nm(a.name))), m = ln && ln.match(/\b[0-9a-f]{64}\b/i); if (m) sha = m[0].toLowerCase(); } catch {} }
-    }
-    return { v: j.tag_name, notes: String(j.body || '').slice(0, 1200), url: j.html_url, asset: a ? { name: a.name, size: a.size, url: a.browser_download_url, sha256: sha } : null };
-  }
-  let pending = null;
+  // só o endereço para onde a página manda, sem baixar nada
+  const location = url => new Promise((res, rej) => { const rq = https.get(url, { headers: { 'User-Agent': 'luquinhas-boost' }, timeout: 10000 }, r => { r.resume(); res(r.headers.location || null); }); rq.on('error', rej); rq.on('timeout', () => rq.destroy(new Error('Tempo esgotado'))); });
+  const Ver = require('./versao')({ repo: GITHUB_REPO, location, json: getJSON, text: fetchText });
+  let pending = null, found = null;
+  ipcMain.handle('update', () => Ver.quick(app.getVersion()).catch(() => null));
   ipcMain.handle('update:info', async () => {
     const cur = app.getVersion();
     if (!GITHUB_REPO || GITHUB_REPO.includes('SEU_USUARIO')) return { ok: false, err: 'Repositório do GitHub não configurado.', cur };
-    const i = await relInfo(); if (!i) return { ok: false, err: 'Não consegui consultar o GitHub (sem internet ou repositório privado).', cur };
+    const i = await Ver.info(cur); if (!i) return { ok: false, err: 'Não consegui falar com o GitHub. Confira a internet e tente de novo.', cur }; found = { t: Date.now(), i };
     return { ok: true, cur, latest: i.v, newer: newer(i.v, cur), notes: i.notes, url: i.url, canAuto: !!(i.asset && i.asset.sha256), asset: i.asset ? { name: i.asset.name, size: i.asset.size } : null };
   });
   ipcMain.handle('update:install', async e => {
     try {
-      const i = await relInfo(); if (!i || !i.asset) return { ok: false, err: 'A Release não tem um instalador (arquivo "Setup ... .exe").' };
+      const i = found && Date.now() - found.t < 36e5 ? found.i : await Ver.info(app.getVersion()); if (!i || !i.asset) return { ok: false, err: 'A Release não tem um instalador (arquivo "Setup ... .exe").' };
       if (!i.asset.sha256) return { ok: false, err: 'A Release não traz o checksum SHA-256. Por segurança, a instalação automática foi bloqueada; baixe pela página da Release.' };
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-upd-')), dest = path.join(dir, 'LuquinhasBoost-Setup-' + i.v.replace(/[^\w.-]/g, '') + '.exe');
       const r = await download(i.asset.url, dest, (g, t) => { try { e.sender.send('upd:progress', { g, t: t || i.asset.size }); } catch {} });
