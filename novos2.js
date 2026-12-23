@@ -3,7 +3,7 @@
 const { app, ipcMain, dialog, shell } = require('electron'), fs = require('fs'), path = require('path'), os = require('os'), { execFile } = require('child_process');
 const Reg = require('./registro');
 
-module.exports = function ({ restartExplorer, run, runx, ps, psx, out, load, save, log, act, regGet, wipe, dirStat, isAdmin, clearSys, ver, logPath, T }) {
+module.exports = function ({ onLang, restartExplorer, run, runx, ps, psx, out, load, save, log, act, regGet, wipe, dirStat, isAdmin, clearSys, ver, logPath, T }) {
   const NEED = { ok: false, err: 'Abra o programa como administrador para usar isto.' }, UD = app.getPath('userData'), BK = path.join(UD, 'backup-registro');
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { log(ch + ': ' + e.message); return { ok: false, err: 'Algo falhou. Veja o log do programa.' }; } });
   const upd = f => { const c = load(); f(c); save(c); }, regx = a => new Promise(r => execFile('reg', a, { windowsHide: true }, (e, _o, se) => r({ ok: !e, err: e ? String(se || e.message).trim().slice(0, 200) : '' })));
@@ -87,7 +87,7 @@ module.exports = function ({ restartExplorer, run, runx, ps, psx, out, load, sav
   on('cfg:cache', () => { wipe(ICON); try { fs.rmSync(logPath(), { force: true }); } catch {} for (const f of fs.readdirSync(os.tmpdir())) if (/^luquinhas-boost-upd/i.test(f)) try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true }); } catch {} return { ok: true }; });
   on('cfg:sys', () => { clearSys(); return { ok: true }; });
   on('cfg:logs', () => { shell.openPath(UD); return { ok: true }; });
-  on('cfg:set', p => { upd(c => { if (typeof p.tray === 'boolean') c.tray = p.tray; if (typeof p.diag === 'boolean') { c.diag = p.diag; if (!p.diag) delete c.use; } }); return { ok: true }; });
+  on('cfg:set', p => { if (p.lang) setImmediate(onLang); upd(c => { if (['pt', 'en', 'es'].includes(p.lang)) c.lang = p.lang; if (typeof p.tray === 'boolean') c.tray = p.tray; if (typeof p.diag === 'boolean') { c.diag = p.diag; if (!p.diag) delete c.use; } }); return { ok: true }; });
   on('cfg:report', async sys => { // nada é enviado: a pessoa salva o arquivo e manda se quiser
     const { filePath } = await dialog.showSaveDialog({ defaultPath: 'relatorio-luquinhas-boost.txt', filters: [{ name: 'Texto', extensions: ['txt'] }] }); if (!filePath) return { ok: false, cancel: true };
     const c = load(), hide = s => String(s).split(os.userInfo().username).join('usuario'); let lg = ''; try { lg = fs.readFileSync(logPath(), 'utf8').split('\n').slice(-120).join('\n'); } catch {}

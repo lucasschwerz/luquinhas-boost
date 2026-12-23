@@ -4,6 +4,7 @@ const path = require('path'), fs = require('fs'), os = require('os'), https = re
 const { spawn, execFile } = require('child_process');
 
 module.exports = function (X) {
+  const fala = X.fala;
   const { runx, ps, out, load, save, log, clean, regGet, showWindow, getJSON, newer, GITHUB_REPO, act, restorePoint } = X;
   const psT = (c, ms) => new Promise(r => execFile('powershell', ['-NoProfile', '-Command', c], { windowsHide: true, maxBuffer: 1 << 26, timeout: ms }, (e, o) => r({ ok: !e, out: (o || '').trim() })));
 
@@ -18,7 +19,7 @@ module.exports = function (X) {
     const ok = Object.values(res).filter(Boolean).length, c = load(); c.auto = { ...autoGet(), last: Date.now() }; save(c);
     c.lastClean = Date.now(); save(c); act('clean', `Limpeza rápida: ${ok} ${ok === 1 ? 'item' : 'itens'}`, true);
     log(`limpeza automática: ${ok}/${items.length} ${JSON.stringify(res)}`);
-    try { new Notification({ title: 'Luquinhas Boost', body: `Limpeza automática: ${ok} de ${items.length} itens concluídos.` }).show(); } catch {}
+    try { new Notification({ title: 'Luquinhas Boost', body: fala('Limpeza automática: {0} de {1} itens concluídos.', ok, items.length) }).show(); } catch {}
     return { ok, total: items.length };
   }
   // A limpeza automática usa o disco: se um jogo estiver aberto, ela espera (tenta de novo a cada 30 min) para não causar travadas.
@@ -38,10 +39,11 @@ module.exports = function (X) {
     if (img.isEmpty()) img = nativeImage.createFromPath(path.join(__dirname, 'icon.png')).resize({ width: 32, height: 32 });
     tray = new Tray(img);
     tray.setToolTip('Luquinhas Boost');
-    tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Abrir Luquinhas Boost', click: showWindow }, { type: 'separator' }, { label: 'Encerrar', click: () => app.quit() }]));
+    trayMenu();
     tray.on('click', showWindow); tray.on('double-click', showWindow);
   }
-  const trayTip = on => { if (tray && !tray.isDestroyed()) tray.setToolTip(on ? 'Luquinhas Boost: Modo Jogo ligado' : 'Luquinhas Boost'); };
+  const trayMenu = () => { if (tray && !tray.isDestroyed()) tray.setContextMenu(Menu.buildFromTemplate([{ label: fala('Abrir Luquinhas Boost'), click: showWindow }, { type: 'separator' }, { label: fala('Encerrar'), click: () => app.quit() }])); };
+  const trayTip = on => { if (tray && !tray.isDestroyed()) tray.setToolTip(on ? fala('Luquinhas Boost: Modo Jogo ligado') : 'Luquinhas Boost'); };
   function setupMonitor() {
     const a = autoGet(), on = a.freq !== 'never';
     ensureTray(); // a bandeja existe sempre; so o agendamento da limpeza depende da frequencia
@@ -51,7 +53,7 @@ module.exports = function (X) {
   // chamado quando a janela fecha e o programa segue na bandeja (aviso so na primeira vez)
   function onHidden() {
     const c = load(); if (c.trayHint) return; c.trayHint = true; save(c);
-    try { new Notification({ title: 'Luquinhas Boost', body: 'O programa continua em segundo plano na bandeja (perto do relógio). Para fechar de vez: botão direito no ícone → Encerrar.' }).show(); } catch {}
+    try { new Notification({ title: 'Luquinhas Boost', body: fala('O programa continua em segundo plano na bandeja (perto do relógio). Para fechar de vez: botão direito no ícone → Encerrar.') }).show(); } catch {}
   }
   // ---------- Iniciar com o Windows ----------
   // Abre sempre SEM administrador. Até a 1.3.3 usava uma tarefa agendada com privilégio máximo; como o .exe fica numa pasta
@@ -245,7 +247,7 @@ module.exports = function (X) {
     if (!m || m[1] !== '2') { log('driver: ' + r.out.slice(0, 300)); const n = load(); if (n.drv && n.drv.upd[key]) { n.drv.upd[key].bad = 1; save(n); } return { ok: false, bad: true, err: 'O Windows Update recusou esse driver e nada mudou. Tente pelo próprio Windows Update.' }; }
     const n = load(); if (n.drv) { delete n.drv.upd[key]; save(n); } act('drivers', `Atualizou o driver "${u.n}"`); return { ok: true, reboot: m[2] === 'True', rp };
   });
-  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).length; if (k) try { new Notification({ title: 'Luquinhas Boost', body: k === 1 ? '1 driver tem versão nova. Nada foi instalado.' : `${k} drivers têm versão nova. Nada foi instalado.` }).show(); } catch {} }
+  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).length; if (k) try { new Notification({ title: 'Luquinhas Boost', body: k === 1 ? fala('1 driver tem versão nova. Nada foi instalado.') : fala('{0} drivers têm versão nova. Nada foi instalado.', k) }).show(); } catch {} }
   setInterval(() => drvDue().catch(() => {}), 60 * 60 * 1000); setTimeout(() => drvDue().catch(() => {}), 3 * 60 * 1000);
 
   // ---------- Análise de BIOS / hardware ----------
@@ -370,5 +372,5 @@ module.exports = function (X) {
     if (!pending || sha !== pending.sha) return false; spawn(pending.dest, [], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => app.quit(), 600); return true; });
   ipcMain.handle('update:cancel', () => { if (pending) { try { fs.rmSync(pending.dir, { recursive: true, force: true }); } catch {} pending = null; } return true; });
 
-  return { trayTip, monitorOn, bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
+  return { trayMenu, trayTip, monitorOn, bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
 };
