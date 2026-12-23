@@ -38,6 +38,8 @@ module.exports = function ({ T, psx, load, save, log, act, engine, stateOf, isAd
   // ---------- Teste de conexão ----------
   let proc = null, pops = null;
   const getPops = async () => { if (pops) return pops; try { const r = await net.fetch(Con.SDR, { signal: AbortSignal.timeout(8000) }); pops = Con.pops(await r.json()); } catch (e) { log('servidores do CS2: ' + e.message); } return pops || []; };
+  // rede que bloqueia ping não é falta de internet: antes de dizer que caiu, tenta abrir uma página
+  const online = async () => { try { await net.fetch(Con.SDR, { cache: 'no-store', signal: AbortSignal.timeout(6000) }); return true; } catch { return false; } };
   const ping = (list, rounds, gap, cb) => new Promise(res => {
     const d = {}, g = {}; let buf = ''; const enc = Buffer.from("$ProgressPreference='SilentlyContinue';" + Con.script(list, rounds, gap), 'utf16le').toString('base64');
     const p = proc = spawn('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', enc], { windowsHide: true }), end = () => { clearTimeout(tm); if (proc === p) proc = null; res({ d, g, stopped: !!p._stop }); };
@@ -53,6 +55,7 @@ module.exports = function ({ T, psx, load, save, log, act, engine, stateOf, isAd
       const r = await ping(list, rounds, 200, (i, d) => { if (i % 2 === 0 || i === rounds) send('net:tick', { st: 'run', i, rounds, last: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.slice(-2)])) }); });
       if (r.stopped) return { ok: false, cancel: true }; if (!Object.keys(r.d).length) return { ok: false, err: 'O Windows não deixou rodar o teste.' };
       const s = Object.fromEntries(Object.entries(r.d).map(([k, v]) => [k, Con.stats(v)])), o = { t: Date.now(), long: !!long, s, code: Con.diag(s, r.g.wifi), gw: r.g, near: near.slice(0, 5).map(({ id, n, ms }) => ({ id, n, ms })), pop: near[0] ? near[0].n : '' };
+      if (['off', 'nonet'].includes(o.code) && await online()) o.code = 'noping';
       upd(c => { c.net = (c.net || []).concat(o).slice(-12); }); act('utils', 'Testou a conexão'); return { ok: true, res: o, d: r.d };
     } finally { proc = null; }
   });

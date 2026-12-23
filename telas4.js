@@ -97,7 +97,8 @@ const NV = {
   isp: ['O problema está no provedor', 'Até o roteador está tudo certo. A oscilação começa depois dele.', 'y', ['Teste de novo com ninguém mais usando a internet. Se melhorar, é a sua banda que está cheia.', 'Se continuar, mande este resultado para o suporte do provedor.', 'Teste em outro horário: se só piora à noite, é a rede do provedor lotada.']],
   route: ['O problema está no caminho até o jogo', 'Sua internet está boa, mas a rota até os servidores do jogo oscila.', 'y', ['Costuma passar sozinho em algumas horas.', 'Se acontece todo dia, peça ao provedor para ver a rota até os servidores.']],
   mixed: ['Só uma parte oscilou', 'Pode ter sido passageiro. Rode o teste longo para ter certeza.', '', []],
-  nonet: ['Sem resposta da internet', 'O roteador responde, mas nada depois dele.', 'y', ['Reinicie o modem e o roteador.', 'Se a internet funciona no navegador, a rede ou um firewall está bloqueando o ping.']],
+  nonet: ['Sem resposta da internet', 'O roteador responde, mas nada depois dele.', 'y', ['Reinicie o modem e o roteador.', 'Se já reiniciou e não voltou, fale com o provedor.']],
+  noping: ['Sua rede bloqueia este teste', 'A internet funciona, mas nenhum servidor respondeu ao ping. Assim não dá para medir a oscilação.', 'y', ['Costuma ser VPN, firewall, antivírus ou rede de escola e empresa.', 'Desligue a VPN, se usar uma, e teste de novo.']],
   off: ['Sem conexão', 'O PC não encontrou o roteador nem a internet.', 'y', ['Confira o cabo ou o Wi-Fi.']],
 };
 const NN = r => ({ gw: 'Seu roteador', cf: 'Internet (Cloudflare)', gg: 'Internet (Google)', fn: 'Fortnite (Brasil)', ...(r && r.pop ? { [Object.keys(r.s || {}).find(k => k.startsWith('cs2:')) || 'x']: `CS2 (${tr(r.pop)})` } : {}) }), NO = ['gw', 'cf', 'gg', 'cs2', 'fn'], nIx = k => NO.indexOf(k.split(':')[0]);

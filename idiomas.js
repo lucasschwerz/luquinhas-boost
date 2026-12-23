@@ -1845,5 +1845,10 @@ const IDIOMAS = {
   "CS2 ({0})": ["CS2 ({0})","CS2 ({0})"],
   "Configurações": ["Settings","Configuración"],
   "Drivers": ["Drivers","Controladores"],
+  "Sua rede bloqueia este teste": ["Your network blocks this test","Tu red bloquea esta prueba"],
+  "A internet funciona, mas nenhum servidor respondeu ao ping. Assim não dá para medir a oscilação.": ["The internet works, but no server answered the ping. That makes it impossible to measure jitter.","Internet funciona, pero ningún servidor respondió al ping. Así no se puede medir la oscilación."],
+  "Costuma ser VPN, firewall, antivírus ou rede de escola e empresa.": ["It is usually a VPN, a firewall, an antivirus or a school or work network.","Suele ser una VPN, un firewall, un antivirus o una red de escuela o empresa."],
+  "Desligue a VPN, se usar uma, e teste de novo.": ["Turn off the VPN, if you use one, and test again.","Desactiva la VPN, si usas una, y prueba de nuevo."],
+  "Se já reiniciou e não voltou, fale com o provedor.": ["If you already restarted and it did not come back, contact your provider.","Si ya reiniciaste y no volvió, habla con tu proveedor."],
 };
 if (typeof module === 'object' && module.exports) module.exports = IDIOMAS; else Object.assign(I18N, IDIOMAS);
