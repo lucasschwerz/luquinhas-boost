@@ -190,3 +190,4 @@ html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mon
 /* 1.4.6: monitor */
 .mnc{display:flex;flex-direction:column}.mhz{display:flex;align-items:center;gap:16px;margin:4px 0 16px}.mhz>b{font:700 38px/1 ui-monospace,Consolas,monospace;letter-spacing:-.02em;white-space:nowrap}.mhz>b small{font-size:15px;color:var(--mu);font-weight:600;margin-left:6px;letter-spacing:0}.mrt small{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}.mrt>div{display:flex;flex-wrap:wrap;gap:7px}.mrt .chip:disabled{cursor:default}.mnc>.btn{align-self:flex-start;margin:16px 0 0}.mcd{display:flex;align-items:baseline;gap:9px;margin:16px 0 0}.mcd b{font:700 34px/1 ui-monospace,Consolas,monospace;color:var(--ac)}
 body:has(.lof) #toast{bottom:112px}
+.vtl .cs2i{display:block;width:23px;height:23px}

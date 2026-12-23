@@ -1,0 +1,2 @@
+- **HAGS (Agendamento de GPU por Hardware):** o programa dizia que a placa não aceitava em PCs onde ele já estava ligado, como em uma RTX 5070. Agora ele pergunta direto ao Windows e mostra se está ativo, desligado ou se a placa não aceita. A Análise do PC também foi corrigida, e avisa quando falta reiniciar
+- **VALORANT:** a aba ganhou a logo do jogo no menu

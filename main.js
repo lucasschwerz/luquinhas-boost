@@ -119,8 +119,8 @@ const T = [
   { id: 'sticky', star: 1, n: 'Bloquear Pop-ups de Teclas de Aderência', d: 'Chega de janela do Shift atrapalhando no meio do round.', c: ['Desempenho'], chk: [[AC + 'StickyKeys', 'Flags', '506']],
     on: [R(AC + 'StickyKeys', 'Flags', 'REG_SZ', 506), R(AC + 'Keyboard Response', 'Flags', 'REG_SZ', 122), R(AC + 'ToggleKeys', 'Flags', 'REG_SZ', 58)],
     off: [R(AC + 'StickyKeys', 'Flags', 'REG_SZ', 510), R(AC + 'Keyboard Response', 'Flags', 'REG_SZ', 126), R(AC + 'ToggleKeys', 'Flags', 'REG_SZ', 62)] },
-  { id: 'hags', fps: 1, admin: 1, reboot: 1, n: 'Ativar Agendamento de GPU por Hardware (HAGS)', d: 'Deixa a GPU gerenciar a própria memória de vídeo. Exige reinício.', c: ['Desempenho'], chk: [[GD, 'HwSchMode', 2]],
-    compat: async () => (await regGet(GD, 'HwSchMode')) === null ? 'Sua GPU/driver não expõe o HAGS neste PC.' : null,
+  { id: 'hags', fps: 1, admin: 1, reboot: 1, n: 'Ativar Agendamento de GPU por Hardware (HAGS)', d: 'Deixa a GPU gerenciar a própria memória de vídeo. Exige reinício.', c: ['Desempenho'],
+    chkFn: async () => (await hags()).on, compat: async () => Hags.why(await hags()),
     on: [R(GD, 'HwSchMode', 'REG_DWORD', 2)], off: [R(GD, 'HwSchMode', 'REG_DWORD', 1)] },
   { id: 'winmode', fps: 1, n: 'Otimizar Jogos em Janela e Sem Bordas', d: 'Ativa as otimizações do Windows 11 para jogos em janela (22H2 ou mais novo).', c: ['Desempenho'],
     compat: c => c.build >= 22621 ? null : 'Exige Windows 11 22H2 ou mais novo.',
@@ -235,6 +235,10 @@ async function sys() {
   delete j.rams;
   return (sysCache = { cpu: os.cpus()[0].model.trim(), cores: os.cpus().length, ram: (os.totalmem() / 2 ** 30).toFixed(1), memType: TY[(rs[0] || {}).SMBIOSMemoryType] || '', memMHz: run, memRated: rated, memMods: rs.length, ...j });
 }
+// HAGS: a resposta do Windows só muda ao reiniciar, então ela é lida uma vez. Só guarda se veio resposta
+const Hags = require('./hags'); let hagsP = null, hagsHad = false;
+const hagsCaps = () => hagsP || (hagsP = wt.ps(Hags.SCRIPT, 45000).then(r => Hags.parse(r.out), () => null).then(c => { if (!c) { hagsP = null; log('HAGS: o Windows não respondeu'); } return c; }));
+async function hags() { const v = await regGet(GD, 'HwSchMode'), c = await hagsCaps(); if (v !== null) hagsHad = true; return Hags.decide(v, c, hagsHad); }
 async function stateOf(t) {
   try {
     if (t.chkFn) return await t.chkFn();
@@ -553,7 +557,7 @@ else {
     // depois da 1a vez que o usuario pediu administrador, abre sempre como administrador
     if (!adminNow && load().alwaysAdmin && !process.argv.includes('--hidden') && await doElevate()) return; // escondido no logon: sem janela de UAC
     planUpgrade().catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}); // só depois de saber se há permissão de administrador
-    mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), isAdmin: () => adminNow });
+    mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow });
     novos = require('./novos')({ fala, game, gameSend: () => { sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); }, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysCache = null; }, ver: app.getVersion(), logPath, T });
     novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start();

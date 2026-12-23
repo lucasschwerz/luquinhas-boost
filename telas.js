@@ -13,11 +13,11 @@ const say = (r, ok) => { toast(r && r.ok ? ok : (r && r.err) || 'Não foi possí
 
 // ---------- menu ----------
 const MENU = [
-  ['GERAL', [['home', 'Início', 'home'], ['health', 'Análise do PC', 'heart'], ['cs2', 'CS2', 'cs'], ['val', 'VALORANT', 'aim']]],
+  ['GERAL', [['home', 'Início', 'home'], ['health', 'Análise do PC', 'heart'], ['cs2', 'CS2', 'cs'], ['val', 'VALORANT', 'va']]],
   ['DESEMPENHO', [['opt', 'Ajustes', 'bolt'], ['hw', 'Hardware', 'mon'], ['bios', 'BIOS', 'chip'], ['clean', 'Limpeza', 'trash'], ['games', 'Jogos', 'game']]],
   ['FERRAMENTAS', [['drivers', 'Drivers', 'refresh'], ['rest', 'Restaurar', 'undo'], ['start', 'Inicialização', 'power'], ['net', 'Conexão', 'wifi'], ['utils', 'Utilitários', 'tool'], ['apps', 'Aplicativos', 'grid4']]]];
 renderNav = function () {
-  const b = ([p, l, i]) => `<button class="nv" data-p="${p}">${i === 'cs' ? '<span class="cs2i"></span>' : ico(i)}<span class="nl">${l}</span>${p === 'games' ? `<i class="nd" ${S.gm && S.gm.session ? '' : 'hidden'}></i>` : ''}</button>`;
+  const b = ([p, l, i]) => `<button class="nv" data-p="${p}">${i === 'cs' ? '<span class="cs2i"></span>' : i === 'va' ? '<span class="cs2i vali"></span>' : ico(i)}<span class="nl">${l}</span>${p === 'games' ? `<i class="nd" ${S.gm && S.gm.session ? '' : 'hidden'}></i>` : ''}</button>`;
   $('#nav').innerHTML = '<span id="pill"></span><span id="ind"></span>' + MENU.map(([t, l]) => `<span class="ng">${t}</span>` + l.map(b).join('')).join('') + `<div class="nbot">${b(['cfg', 'Configurações', 'sl'])}</div>`; i18n($('#nav'));
 };
 

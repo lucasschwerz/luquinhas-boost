@@ -292,8 +292,7 @@ module.exports = function (X) {
     const fs1 = await regGet('HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power', 'HiberbootEnabled');
     add('faststart', 'Inicialização rápida do Windows', onoff(fs1, 1, 0), 'windows', fs1 === null ? 'Valor não encontrado no registro.' : `HiberbootEnabled = ${fs1}`, 'Não dá FPS. Desligar evita alguns problemas de driver e de dual boot.');
     add('fastboot', 'Fast Boot da BIOS', 'unknown', 'bios', 'Isso é uma opção da BIOS; o Windows não consegue ler.', 'Pula etapas na inicialização. Pode dificultar entrar na BIOS e testar memória.');
-    const hg = await regGet('HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers', 'HwSchMode');
-    add('hags', 'Agendamento de GPU por Hardware (HAGS)', onoff(hg, 2, 1), 'windows', hg === null ? 'Seu driver/GPU não expõe o HAGS.' : `HwSchMode = ${hg}`, '');
+    const hg = await X.hags(); add('hags', 'Agendamento de GPU por Hardware (HAGS)', !hg.sup || hg.on === null ? 'unknown' : hg.on ? 'on' : 'off', 'windows', hg.text, '');
     const hv = await regGet('HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity', 'Enabled');
     add('memint', 'Integridade da Memória (Isolamento de Núcleo)', onoff(hv, 1, 0), 'windows', hv === null ? 'Valor não encontrado; o estado real é desconhecido.' : `Enabled = ${hv}`, 'É uma proteção de segurança. Desativá-la dá ganho pequeno e fica nas Otimizações, com aviso.');
     const gm = await regGet('HKCU\\Software\\Microsoft\\GameBar', 'AutoGameModeEnabled');
