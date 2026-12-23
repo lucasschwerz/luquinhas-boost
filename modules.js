@@ -294,8 +294,8 @@ module.exports = function (X) {
     add('memint', 'Integridade da Memória (Isolamento de Núcleo)', onoff(hv, 1, 0), 'windows', hv === null ? 'Valor não encontrado; o estado real é desconhecido.' : `Enabled = ${hv}`, 'É uma proteção de segurança. Desativá-la dá ganho pequeno e fica nas Otimizações, com aviso.');
     const gm = await regGet('HKCU\\Software\\Microsoft\\GameBar', 'AutoGameModeEnabled');
     add('gamemode', 'Modo de Jogo do Windows', onoff(gm, 1, 0), 'windows', gm === null ? 'Não definido: o Windows usa o padrão.' : `AutoGameModeEnabled = ${gm}`, '');
-    const pw = (await out('powercfg', ['/getactivescheme'])).trim();
-    add('power', 'Plano de energia', /8c5e7fda|7c1b5e30|e9a42b02/i.test(pw) ? 'on' : pw ? 'off' : 'unknown', 'windows', pw || 'Não consegui ler o plano ativo.', 'Os planos Luquinhas Boost e Alto Desempenho evitam que a CPU reduza o clock durante o jogo.');
+    const pw = (await out('powercfg', ['/getactivescheme'])).trim(), pn = /7c1b5e30/i.test(pw) ? 'Luquinhas Boost' : (pw.match(/\(([^()]*)\)[^()]*$/) || [0, 'sem nome'])[1];
+    add('power', 'Plano de energia', /8c5e7fda|7c1b5e30|e9a42b02/i.test(pw) ? 'on' : pw ? 'off' : 'unknown', 'windows', pw ? `Plano ativo: ${pn}.` : 'Não consegui ler o plano ativo.', 'Os planos Luquinhas Boost e Alto Desempenho evitam que a CPU reduza o clock durante o jogo.');
     const sb = (await ps('try{Confirm-SecureBootUEFI}catch{"ERR"}')).out;
     add('secureboot', 'Inicialização Segura (Secure Boot)', sb === 'True' ? 'on' : sb === 'False' ? 'off' : 'unknown', 'windows', sb === 'True' || sb === 'False' ? `Confirm-SecureBootUEFI = ${sb}` : 'Não foi possível consultar (BIOS legada ou falta de administrador).', 'Alguns anti-cheats (como o Vanguard do VALORANT no Windows 11) exigem Secure Boot e TPM 2.0.');
 

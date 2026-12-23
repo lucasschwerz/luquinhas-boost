@@ -34,7 +34,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          gh release download v1.3.3 -p '*.exe' -D antiga-exe
+          foreach ($i in 1..4) { gh release download v1.3.3 -p '*.exe' -D antiga-exe --clobber; if ($LASTEXITCODE -eq 0) { break }; "download da 1.3.3 falhou, tentativa $i" | Tee-Object -Append out/instalador.txt; Start-Sleep 15 }
           Start-Process (Get-ChildItem antiga-exe/*.exe).FullName -ArgumentList '/S' -Wait
           $exe = "$env:LOCALAPPDATA\Programs\luquinhas-boost\Luquinhas Boost.exe"
           $a = (Get-Item $exe).VersionInfo.ProductVersion

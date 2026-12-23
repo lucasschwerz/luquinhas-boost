@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain, shell, dialog, clipboard } = require('electron');
 const path = require('path'), fs = require('fs'), os = require('os');
 const { exec, execFile, spawn } = require('child_process');
-const RISK = require('./risk'), { readScript, parseRead, mergeDx, writeCfg } = require('./undo');
+const RISK = require('./risk'), { text, readScript, parseRead, mergeDx, writeCfg } = require('./undo');
 
 // Prioridade abaixo do normal: se o PC estiver no limite (jogando), o jogo sempre tem preferência da CPU.
 const lowPriority = () => {
@@ -24,10 +24,10 @@ const restartExplorer = async () => {
   try { const p = spawn(path.join(process.env.SystemRoot || 'C:\\Windows', 'explorer.exe'), [], { detached: true, stdio: 'ignore' }); p.on('error', () => {}); p.unref(); } catch {}
   return { ok: true };
 };
-const runx = c => new Promise(r => exec(c, { shell: 'cmd.exe', windowsHide: true, maxBuffer: 1 << 22 }, (e, so, se) => r({ ok: !e, err: e ? ((se || so || e.message || '') + '').trim().split(/\r?\n/)[0].slice(0, 200) : '' })));
+const runx = c => new Promise(r => exec(c, { shell: 'cmd.exe', windowsHide: true, maxBuffer: 1 << 22, encoding: 'buffer' }, (e, so, se) => r({ ok: !e, err: e ? (text(se) || text(so) || e.message || '').trim().split(/\r?\n/)[0].slice(0, 200) : '' })));
 const logPath = () => path.join(app.getPath('userData'), 'log.txt');
 const log = msg => { if (load().diag === false) return; try { fs.appendFileSync(logPath(), new Date().toISOString() + ' ' + msg + '\n'); } catch {} };
-const out = (c, a) => new Promise(r => execFile(c, a, { windowsHide: true, maxBuffer: 1 << 24 }, (e, o) => r(e ? '' : String(o))));
+const out = (c, a) => new Promise(r => execFile(c, a, { windowsHide: true, maxBuffer: 1 << 24, encoding: 'buffer' }, (e, o) => r(e ? '' : text(o))));
 const regGet = (k, v) => new Promise(r => execFile('reg', ['query', k, '/v', v], { windowsHide: true }, (e, o) => {
   if (e) return r(null);
   const x = String(o).match(/REG_(\w+)\s+(.*?)\s*$/m); if (!x) return r(null);
@@ -87,6 +87,17 @@ const setDiscordHW = v => { if (!fs.existsSync(path.dirname(discordCfg()))) retu
 const regSet = (k, v, t, d) => new Promise(r => execFile('reg', ['add', k, '/v', v, '/t', t, '/d', d, '/f'], { windowsHide: true }, (e, _o, se) => r({ ok: !e, err: e ? String(se || e.message).trim().slice(0, 200) : '' })));
 const setDx = v => async () => regSet(UGP, 'DirectXUserGlobalSettings', 'REG_SZ', mergeDx(await regGet(UGP, 'DirectXUserGlobalSettings'), 'SwapEffectUpgradeEnable', v));
 const SVCS = ['DiagTrack', 'Fax', 'RemoteRegistry', 'MapsBroker', 'RetailDemo', 'dmwappushservice', 'WerSvc'], SVK = 'HKLM\\SYSTEM\\CurrentControlSet\\Services\\';
+// Efeitos visuais pela mesma chamada que o painel do Windows usa, para valer na hora e aparecer certo lá. Ordem dos 12 valores:
+// caixas de combinação, animação dentro das janelas, itens de menu, dicas, menus, sombra das janelas, sombra do ponteiro, rolagem de listas, conteúdo ao arrastar, animação de janelas, suavização das letras, tipo da suavização (2 = ClearType)
+const DWMK = 'HKCU\\Software\\Microsoft\\Windows\\DWM', FX_ON = '0,0,0,0,0,0,0,0,0,0,1,2', FX_OFF = '1,1,1,1,1,1,1,1,1,1,1,2', FXCS = `using System;using System.Runtime.InteropServices;public static class LBFX{
+[DllImport("user32.dll",EntryPoint="SystemParametersInfoW")]static extern bool G(uint a,uint u,ref int p,uint f);
+[DllImport("user32.dll",EntryPoint="SystemParametersInfoW")]static extern bool S(uint a,uint u,IntPtr p,uint f);
+[DllImport("user32.dll",EntryPoint="SystemParametersInfoW")]static extern bool N(uint a,uint u,int[] p,uint f);
+static uint[] C={0x1004,0x1042,0x1014,0x1016,0x1002,0x1024,0x101A,0x1006,0x26,0x48,0x4A,0x200A};
+public static string Get(){string o="";for(int i=0;i<12;i++){int v=0;bool k;if(i==9){int[] n={8,0};k=N(C[i],8,n,0);v=n[1];}else k=G(C[i],0,ref v,0);if(!k)return "ERR";o+=(i>0?",":"")+(i<11?(v!=0?1:0):v);}return o;}
+public static string Set(string s){string[] p=s.Split((char)44);bool ok=true;for(int i=0;i<12;i++){if(p[i]=="-")continue;int v=int.Parse(p[i]);uint f=(uint)(i>=9?3:1);if(i==9)ok&=N(0x49,8,new int[]{8,v},f);else if(i==8)ok&=S(0x25,(uint)v,IntPtr.Zero,f);else if(i==10)ok&=S(0x4B,(uint)v,IntPtr.Zero,f);else ok&=S(C[i]+1,0,new IntPtr(v),f);}return ok?"OK":"ERR";}}`;
+const fxRun = async c => (await wt.ps(`Add-Type -TypeDefinition '${FXCS}';${c}`)).out.trim(), fxGet = async () => { const v = await fxRun('[LBFX]::Get()'); return /^[01](,\d+){11}$/.test(v) ? v : null; };
+const fxSet = async v => /^[-\d](,[-\d]+){11}$/.test(v) && await fxRun(`[LBFX]::Set('${v}')`) === 'OK' ? { ok: true } : { ok: false, err: 'O Windows não aceitou a mudança dos efeitos visuais.' };
 const svcCapOf = async l => { const o = {}; for (const s of l) { const st = await regGet(SVK + s, 'Start'); if (st !== null) o[s] = st === 2 && await regGet(SVK + s, 'DelayedAutostart') === 1 ? 'delayed-auto' : { 2: 'auto', 3: 'demand', 4: 'disabled' }[st]; } return Object.keys(o).length ? o : null; }, svcCap = () => svcCapOf(SVCS);
 const svcRes = async o => { let err = ''; for (const [s, m] of Object.entries(o)) if (m && await regGet(SVK + s, 'Start') !== null) { /* serviço que este Windows não tem: nada a devolver */ const r = await runx(`sc config ${s} start= ${m}`); if (!r.ok) err = err || r.err || 'Falhou'; } return { ok: !err, err }; };
 
@@ -119,9 +130,11 @@ const T = [
     off: [R(SYSP, 'SystemResponsiveness', 'REG_DWORD', 20), R(GAMES, 'GPU Priority', 'REG_DWORD', 8), R(GAMES, 'Priority', 'REG_DWORD', 2), R(GAMES, 'Scheduling Category', 'REG_SZ', 'Medium'), R(GAMES, 'SFIO Priority', 'REG_SZ', 'Normal')] },
   { id: 'bgapps', fps: 1, n: 'Bloquear Apps em Segundo Plano', d: 'Libera CPU e RAM impedindo apps de rodarem escondidos.', c: ['Desempenho'], chk: [[CU + 'BackgroundAccessApplications', 'GlobalUserDisabled', 1]],
     on: [R(CU + 'BackgroundAccessApplications', 'GlobalUserDisabled', 'REG_DWORD', 1)], off: [R(CU + 'BackgroundAccessApplications', 'GlobalUserDisabled', 'REG_DWORD', 0)] },
-  { id: 'visualfx', fps: 1, n: 'Desativar Animações e Efeitos Visuais', d: 'Desliga animações, sombras e efeitos do Windows. Reinicie a sessão para valer tudo.', c: ['Desempenho', 'Aparência'], chk: [[VFX, 'VisualFXSetting', 2], [EXA, 'TaskbarAnimations', 0]],
-    on: [R(VFX, 'VisualFXSetting', 'REG_DWORD', 2), R('HKCU\\Control Panel\\Desktop\\WindowMetrics', 'MinAnimate', 'REG_SZ', 0), R(EXA, 'TaskbarAnimations', 'REG_DWORD', 0), R(EXA, 'ListviewAlphaSelect', 'REG_DWORD', 0), R(EXA, 'ListviewShadow', 'REG_DWORD', 0), R('HKCU\\Software\\Microsoft\\Windows\\DWM', 'EnableAeroPeek', 'REG_DWORD', 0)],
-    off: [R(VFX, 'VisualFXSetting', 'REG_DWORD', 0), R('HKCU\\Control Panel\\Desktop\\WindowMetrics', 'MinAnimate', 'REG_SZ', 1), R(EXA, 'TaskbarAnimations', 'REG_DWORD', 1), R(EXA, 'ListviewAlphaSelect', 'REG_DWORD', 1), R(EXA, 'ListviewShadow', 'REG_DWORD', 1), R('HKCU\\Software\\Microsoft\\Windows\\DWM', 'EnableAeroPeek', 'REG_DWORD', 1)] },
+  { id: 'visualfx', fps: 1, n: 'Desativar Animações e Efeitos Visuais', d: 'Desliga animações, sombras e efeitos do Windows. Só a suavização das letras continua. Reinicie a sessão para valer tudo.', c: ['Desempenho', 'Aparência'],
+    chkFn: async () => { const v = await regGet(VFX, 'VisualFXSetting'); return (v === 3 || v === 2) && await regGet(EXA, 'TaskbarAnimations') === 0; }, // 2 = como a 1.4.1 e anteriores deixavam
+    cap: fxGet, res: fxSet,
+    on: [R(VFX, 'VisualFXSetting', 'REG_DWORD', 3), R('HKCU\\Control Panel\\Desktop\\WindowMetrics', 'MinAnimate', 'REG_SZ', 0), R(EXA, 'TaskbarAnimations', 'REG_DWORD', 0), R(EXA, 'ListviewAlphaSelect', 'REG_DWORD', 0), R(EXA, 'ListviewShadow', 'REG_DWORD', 0), R(EXA, 'IconsOnly', 'REG_DWORD', 1), R(DWMK, 'EnableAeroPeek', 'REG_DWORD', 0), R(DWMK, 'AlwaysHibernateThumbnails', 'REG_DWORD', 0), () => fxSet(FX_ON)],
+    off: [R(VFX, 'VisualFXSetting', 'REG_DWORD', 0), R('HKCU\\Control Panel\\Desktop\\WindowMetrics', 'MinAnimate', 'REG_SZ', 1), R(EXA, 'TaskbarAnimations', 'REG_DWORD', 1), R(EXA, 'ListviewAlphaSelect', 'REG_DWORD', 1), R(EXA, 'ListviewShadow', 'REG_DWORD', 1), R(EXA, 'IconsOnly', 'REG_DWORD', 0), R(DWMK, 'EnableAeroPeek', 'REG_DWORD', 1), R(DWMK, 'AlwaysHibernateThumbnails', 'REG_DWORD', 0), () => fxSet(FX_OFF)] },
   { id: 'transp', fps: 1, n: 'Desativar Transparências', d: 'Interface do Windows mais leve.', c: ['Aparência', 'Desempenho'], chk: [[CU + 'Themes\\Personalize', 'EnableTransparency', 0]],
     on: [R(CU + 'Themes\\Personalize', 'EnableTransparency', 'REG_DWORD', 0)], off: [R(CU + 'Themes\\Personalize', 'EnableTransparency', 'REG_DWORD', 1)] },
   { id: 'network', admin: 1, n: 'Otimizações de Rede', d: 'Remove o limite de rede do agendador multimídia, desliga o envio de atualizações para outros PCs (Delivery Optimization) e limpa o cache de DNS.', c: ['Desempenho'],
@@ -186,6 +199,8 @@ const T = [
 ];
 
 // ajustes novos (extras.js) entram na mesma lista e no mesmo sistema de desfazer
+// quem já tinha "Efeitos Visuais" ligado antes da 1.4.2 recupera uma única vez a suavização das letras
+const fxUpgrade = async () => { const c = load(); if (c.fxV || !(c.applied || []).includes('visualfx')) return; const r = await fxSet('-,-,-,-,-,-,-,-,-,-,1,2'); if (r.ok && await run(R(VFX, 'VisualFXSetting', 'REG_DWORD', 3))) { const n = load(); n.fxV = 1; save(n); } };
 // Plano de energia do programa: cópia do Desempenho Máximo com nome próprio e sem desligar o monitor quando o PC está na tomada.
 // Na bateria fica como o Windows define, para um notebook não descarregar com a tela acesa.
 const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', planTune = async () => {
@@ -534,7 +549,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => createWindow());
   app.whenReady().then(async () => {
-    app.setAppUserModelId('com.luquinhas.boost'); migrate(); planUpgrade().catch(() => {});
+    app.setAppUserModelId('com.luquinhas.boost'); migrate(); planUpgrade().catch(() => {}); fxUpgrade().catch(() => {});
     lowPriority(); setTimeout(lowPriority, 6000);
     adminNow = await run('net session >nul 2>&1');
     // depois da 1a vez que o usuario pediu administrador, abre sempre como administrador

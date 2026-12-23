@@ -57,7 +57,7 @@ afterTw = function () {
 };
 
 // ---------- presets ----------
-const myP = () => { try { const l = JSON.parse(localStorage.getItem('lbp') || '[]'); return Array.isArray(l) ? l.filter(p => p && p.n && Array.isArray(p.ids)) : []; } catch { return []; } }, setP = l => { try { localStorage.setItem('lbp', JSON.stringify(l)); } catch {} };
+const myP = () => { try { const l = JSON.parse(localStorage.getItem('lbp') || '[]'); return Array.isArray(l) ? l.filter(p => p && p.n && Array.isArray(p.ids)).map(p => ({ ...p, ids: p.ids.filter(i => { const t = byId(i); return t && !t.old; }) })) : []; } catch { return []; } }, setP = l => { try { localStorage.setItem('lbp', JSON.stringify(l)); } catch {} };
 function presetsModal() {
   const m = ovl('', []), row = (p, k, mine) => `<div class="prw"><button class="prb" data-pv="${k}"><b>${esc(p.n)}</b><small>${esc(p.d || '')}</small></button><span class="mu sm">${p.ids.length} ajustes, ${pOn(p)} ativos</span>${mine ? `<button class="ib" data-px="${k}" title="Excluir preset" aria-label="Excluir preset">${ico('trash')}</button>` : ''}</div>`;
   const draw = () => { const l = myP(); m.set(`<h3>Todos os presets</h3><p>Escolha um para ver a lista do que ele muda antes de aplicar.</p><div class="prl">${CAT.PRESETS.map(p => row(p, p.id)).join('')}</div><h4>Meus presets</h4>${l.length ? `<div class="prl">${l.map((p, i) => row(p, 'my:' + i, 1)).join('')}</div>` : '<p class="mu sm">Você ainda não criou nenhum. Use o marcador em qualquer ajuste ou o botão abaixo.</p>'}`, [{ t: 'Novo preset', cls: 'alt', f: () => { m.close(); newPreset(); } }, { t: 'Fechar', f: () => m.close() }]); };

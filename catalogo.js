@@ -13,7 +13,7 @@
     dark: ['Ativar Modo Escuro', 'Aplica o tema escuro no Windows e nos apps.', [G, A]],
     endtask: ['Encerrar Tarefa com Botão Direito', 'Botão direito em um app travado na barra mostra "Finalizar tarefa".', [G]],
     startrec: ['Ocultar Recomendações do Menu Iniciar', 'Esvazia a parte de apps sugeridos e arquivos recentes do menu Iniciar.', [A, G]],
-    visualfx: ['Otimizar Efeitos Visuais para Desempenho', 'Desliga animações de janela, sombras e a espiada na área de trabalho.', [D, A]],
+    visualfx: ['Otimizar Efeitos Visuais para Desempenho', 'Desliga todos os efeitos do Windows e deixa só a suavização das letras.', [D, A]],
     ctxmenu: ['Restaurar Menu de Contexto', 'Volta o menu completo do botão direito, como no Windows 10. A barra pisca.', [G, A]],
     svcmanual: ['Serviços para Inicialização Manual', 'Serviços pouco usados deixam de abrir com o Windows e só ligam quando algo pede.', [D, J]],
     showext: ['Mostrar Extensões de Arquivo', 'Mostra o final do nome dos arquivos. Ajuda a notar um .exe disfarçado de .pdf. Abra as pastas de novo para valer.', [G, A]],
@@ -45,7 +45,6 @@
     battery: ['Mostrar Porcentagem da Bateria', 'Mostra o número ao lado do ícone da bateria.', [G, A]],
     hidden: ['Mostrar Arquivos Ocultos', 'Mostra arquivos e pastas ocultos. Abra as pastas de novo para valer.', [G, A]],
     seconds: ['Mostrar Segundos no Relógio', 'Mostra os segundos no relógio da barra.', [A, G]],
-    mpo: ['Desativar Multiplane Overlay (MPO)', 'Solução para tela piscando, preta ou engasgando em algumas placas.', [D, J]],
     xbox: ['Remover Apps de Gaming', 'Remove o app Xbox e a Xbox Game Bar.', [D, P]],
     onedrive: ['Remover OneDrive', 'Desinstala o OneDrive e bloqueia a sincronização.', [D, G, P]],
     consumer: ['Desativar Recursos ao Consumidor', 'O Windows para de instalar sozinho jogos e apps promovidos.', [P]],
@@ -92,7 +91,7 @@
   const OPT = [
     ['rec', 'RECOMENDADOS', 'star', ['bloat', 'activity', 'copilot', 'delivery', 'location', 'telemetry', 'dark', 'endtask', 'startrec', 'visualfx', 'ctxmenu', 'svcmanual', 'showext']],
     ['ok', 'SEGURO', 'shield', ['clock24', 'taskbar', 'bsod', 'storebg', 'lockscreen', 'locktips', 'logonblur', 'recall', 's0net', 'wifisense', 'snap', 'gamemode', 'longpaths', 'winmode', 'verbose', 'setthome', 'searchbox', 'widgets', 'menudelay', 'netopt', 'ipv4', 'homegal', 'bing', 'ps7', 'utc', 'battery', 'hidden', 'seconds']],
-    ['care', 'CUIDADO', 'warn', ['mpo', 'xbox', 'onedrive']],
+    ['care', 'CUIDADO', 'warn', ['xbox', 'onedrive']],
     ['lock', 'ATENÇÃO', 'lock', ['consumer', 'defender', 'fso', 'dvr', 'ipv6', 'notif', 'rdp', 'storesearch', 'teredo', 's3', 'oldstart', 'wpbt']],
   ];
   const HW = { // [abertos, bloqueados]
@@ -102,9 +101,9 @@
   const REC = ['telemetry', 'delivery', 'ctxmenu', 'widgets', 'w32prio', 'copilot', 'endtask', 'location', 'locktips', 'netopt', 'svcmanual', 'wpbt', 'showext', 'sticky'];
   const PRESETS = [
     { id: 'rec', n: 'Recomendados', d: 'A base para o dia a dia: menos coleta de dados e menos coisa rodando à toa.', ids: REC },
-    { id: 'recgame', n: 'Recomendados + Gaming', d: 'O pacote do botão de um clique: a base mais o que mexe com jogos.', ids: [...REC, 'gamemode', 'fso', 'mpo', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
+    { id: 'recgame', n: 'Recomendados + Gaming', d: 'O pacote do botão de um clique: a base mais o que mexe com jogos.', ids: [...REC, 'gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
     { id: 'recpriv', n: 'Recomendados + Privacidade', d: 'A base mais o bloqueio de histórico, Bing e apps em segundo plano.', ids: [...REC, 'activity', 'bing', 'wifisense', 'storebg', 'storesearch'] },
-    { id: 'cs2', n: 'Gaming e Desempenho', d: 'Só o que pode mudar FPS ou atraso no CS2 e em outros competitivos.', ids: ['gamemode', 'fso', 'mpo', 'winmode', 'dvr', 'mouse', 'w32prio', 'netopt', 'ipv4', 'visualfx', 'sticky', 'svcmanual', 'ultimate'] },
+    { id: 'cs2', n: 'Gaming e Desempenho', d: 'Só o que pode mudar FPS ou atraso no CS2 e em outros competitivos.', ids: ['gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'w32prio', 'netopt', 'ipv4', 'visualfx', 'sticky', 'svcmanual', 'ultimate'] },
     { id: 'clean', n: 'Interface Limpa', d: 'Tira sugestões, anúncios e botões que sobram no Iniciar, na barra e no Explorador.', ids: ['startrec', 'searchbox', 'setthome', 'homegal', 'widgets', 'ctxmenu', 'showext', 'hidden', 'locktips', 'menudelay', 'logonblur'] },
     { id: 'luquinhas', n: 'Configs do Luquinhas', d: 'A seleção do criador: jogos, privacidade e aparência.', ids: ['ultimate', 'gamemode', 'dvr', 'storebg', 'gamesgen', 'netopt', 'delivery', 'mouse', 'sticky', 'visualfx', 'winmode', 'usbsusp', 'ntfs', 'svcmanual', 'telemetry', 'copilot', 'activity', 'recall', 'consumer', 'startrec', 'endtask', 'showext', 'hidden', 'ctxmenu', 'taskbar', 'hibernate'] },
   ];

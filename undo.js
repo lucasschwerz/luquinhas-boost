@@ -1,6 +1,10 @@
 // undo.js - guarda o valor original de cada ajuste e devolve depois. Sem dependência do Electron (testado em test/).
 const fs = require('fs'), path = require('path');
 
+// Os comandos do Windows em português respondem na página de código 850. Lido como UTF-8, "Máximo" viraria "M\uFFFDximo".
+const CP850 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■\u00a0';
+const text = b => { if (!Buffer.isBuffer(b)) return String(b == null ? '' : b); const s = b.toString('utf8'); return s.includes('\uFFFD') ? Array.from(b, c => c < 128 ? String.fromCharCode(c) : CP850[c - 128]).join('') : s; };
+
 // Lê os comandos "reg add"/"reg delete" de um ajuste e devolve os valores do registro que ele altera.
 function regTargets(cmds) {
   const o = [];
@@ -50,4 +54,4 @@ function writeCfg(dir, name, text, now = new Date()) {
   fs.writeFileSync(dest, text, 'utf8');
   return backup;
 }
-module.exports = { regTargets, readScript, parseRead, restoreArgs, mergeDx, writeCfg };
+module.exports = { text, regTargets, readScript, parseRead, restoreArgs, mergeDx, writeCfg };
