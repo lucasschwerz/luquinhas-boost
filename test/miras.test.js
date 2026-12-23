@@ -21,3 +21,7 @@ test('Vanguard: Windows 11 e 10, itens que faltam e o modo só durante o jogo', 
   const c = B.VAN.flatMap(x => x.c); assert.equal(new Set(c).size, c.length); for (const x of B.VAN) assert.match(x.u, /^(client|penalties|performance)\/error-van-[a-z0-9-]+$/);
 });
 test('conexão: VALORANT entra na conta do caminho até o jogo', () => { const g = { n: 38, avg: 9, jit: 1, loss: 0 }, b = { n: 38, avg: 60, jit: 30, loss: 5 }; assert.equal(C.diag({ gw: g, cf: g, gg: g, val: g }), 'ok'); assert.equal(C.diag({ gw: g, cf: g, gg: g, val: b }), 'route'); assert.match(C.TCP.h, /sa-east-1/); });
+test('BIOS: modo UEFI vem da função do Windows, do Secure Boot ligado ou fica em aberto', () => {
+  const st = o => B.check({ build: 26200, ...o }).items.find(i => i.id === 'uefi').state;
+  assert.equal(st({ fw: 2 }), 'ok'); assert.equal(st({ fw: 1 }), 'bad'); assert.equal(st({ fw: null }), 'unknown'); assert.equal(st({ fw: 0 }), 'unknown'); assert.equal(st({ fw: null, sb: 1 }), 'ok'); assert.match(B.SCRIPT, /GetFirmwareType/); assert.doesNotMatch(B.SCRIPT, /PEFirmwareType/);
+});

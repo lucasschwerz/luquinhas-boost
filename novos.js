@@ -12,7 +12,7 @@ module.exports = function ({ fala, game, gameSend, restartExplorer, run, runx, p
   const NEED = { ok: false, err: 'Abra o programa como administrador para usar isto.' };
 
   // ---------- BIOS e anti-cheat ----------
-  on('bios:get', async () => { const r = await ps(Bios.SCRIPT); let j = {}; try { j = JSON.parse(r.out); } catch {} j.build = parseInt(require('os').release().split('.')[2]) || 0; return { raw: j, ...Bios.check(j), admin: isAdmin() }; });
+  on('bios:get', async () => { const r = await psx(Bios.SCRIPT); let j = {}; try { j = JSON.parse(r.out); } catch {} j.build = parseInt(require('os').release().split('.')[2]) || 0; return { raw: j, ...Bios.check(j), admin: isAdmin() }; });
   on('bios:reboot', async () => { if (!isAdmin()) return NEED; const r = await runx('shutdown /r /fw /t 5'); return r.ok ? r : { ok: false, err: 'Este PC não aceita reiniciar direto na BIOS. Reinicie e aperte Del ou F2.' }; });
 
   // ---------- Jogos ----------
