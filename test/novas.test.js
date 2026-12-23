@@ -1,7 +1,7 @@
 // funções da 1.4.3: jogos, vigia, inicialização, conexão, perfil da NVIDIA, cores e idiomas
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), os = require('os'), path = require('path');
 const J = require('../jogos'), V = require('../vigia'), I = require('../inicio'), C = require('../conexao'), NV = require('../nvidia'), CAT = require('../catalogo'), D = require('../idiomas'), Game = require('../game');
-const R = path.join(__dirname, '..'), src = f => fs.readFileSync(path.join(R, f), 'utf8'), tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lb-')), put = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); };
+const R = path.join(__dirname, '..'), src = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/\r\n/g, '\n'), tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lb-')), put = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); };
 
 test('Epic: launcher novo, com jogo mudado de estado, apagado, expansão e linha cortada', () => {
   const l = tmp(), g = tmp(), E = path.join(l, 'com.epicgames.eglv2'), L = o => JSON.stringify(o); for (const n of ['Fortnite', 'GTA', 'DLC', 'UE', 'Meio']) fs.mkdirSync(path.join(g, n)); put(path.join(g, 'Fortnite', 'FortniteGame', 'Binaries', 'Win64', 'FortniteClient-Win64-Shipping.exe'), 'x');
