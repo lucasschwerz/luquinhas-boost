@@ -103,6 +103,7 @@ PG.cfg = () => {
       + srow('Abrir sempre como administrador', 'Pede a permissão do Windows ao abrir, para todos os ajustes funcionarem.', on(!!S.alwaysAdmin, 'id="sadm"'))
       + srow('Telemetria do app', 'Anota erros só neste PC. <b>Nada é enviado pela internet.</b> Se algo der errado, salve o relatório e mande para quem for ajudar.', `<button class="btn alt sm" id="cfrep">Salvar relatório</button>${on(i ? i.diag : true, 'data-cfd')}`))
     + sgrp('refresh', 'ATUALIZAÇÕES', srow('Verificar atualizações', 'Busca a versão mais nova no GitHub e confere o arquivo antes de instalar.', `<button class="btn sm" id="updchk">Verificar atualizações</button>`) + srow(`Versão ${esc(S.ver)}`, 'Veja o que mudou em cada versão.', `<button class="btn alt sm" id="cfrel">Ver novidades</button>`))
+    + sgrp('save', 'BACKUP', backupRows())
     + sgrp('folder', 'OUTROS',
       srow('Backups antigos', `Cópias do registro feitas antes de cada limpeza${i ? `: ${i.baks === 1 ? '1 cópia' : i.baks + ' cópias'}, ${fmtB(i.bakSize)}` : ''}. Ficam em <code class="pth">${esc(i ? i.dir : '')}</code>`, `<button class="btn red sm" id="cfbk" ${i && i.baks ? '' : 'disabled'}>Excluir backups</button>`)
       + srow('Limpar cache do programa', `Ícones guardados e registros de erro${i ? `: ${fmtB(i.cache)}` : ''}. Os ajustes e o desfazer não são tocados.`, `<button class="btn alt sm" id="cflog">Abrir pasta de logs</button><button class="btn alt sm" id="cfca">Limpar</button>`)

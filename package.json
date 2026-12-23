@@ -5,7 +5,7 @@
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
-    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js test/versao.test.js"
+    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js test/versao.test.js test/backup.test.js"
   },
   "devDependencies": {
     "electron": "^45.8.2",

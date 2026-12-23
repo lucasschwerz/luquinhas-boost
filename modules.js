@@ -283,7 +283,9 @@ module.exports = function (X) {
     add('rebar', 'Resizable BAR', bar, src, barMsg, bar === 'off' ? 'Ative "Above 4G Decoding" e "Resizable BAR" na BIOS (GPU, placa-mãe e BIOS precisam suportar). Em muitos jogos o ganho é pequeno.' : dg && bar === 'unknown' ? 'Confira no software do fabricante da GPU ou na BIOS.' : '');
     if (dg) add('above4g', 'Above 4G Decoding', bar === 'on' ? 'on' : 'unknown', bar === 'on' ? 'estimate' : 'bios', bar === 'on' ? 'Inferido: o Resizable BAR só funciona com Above 4G Decoding ligado.' : 'O Windows não informa essa opção da BIOS.', 'Fica na BIOS (PCI / Advanced). É pré-requisito do Resizable BAR.');
     const rate = Math.max(0, ...gpus.map(g => g.CurrentRefreshRate || 0));
-    if (rate) add('refresh', 'Taxa de atualização do monitor', 'unknown', 'windows', `Taxa atual informada pelo Windows: ${rate} Hz.`, 'Se o seu monitor suporta mais, ajuste em Configurações → Sistema → Tela → Tela avançada.');
+    const mons = X.monitors ? await X.monitors().catch(() => null) : null, slow = (mons || []).find(m => m.low);
+    if (mons && mons.length) add('refresh', 'Taxa de atualização do monitor', slow ? 'off' : 'on', 'windows', (m => `Monitor ${m.n || m.i}: ${m.cur} Hz agora, ${m.max} Hz no máximo.`)(slow || mons.find(m => m.main) || mons[0]), slow ? 'Em Hardware, na aba Monitor, você passa para a taxa máxima com um clique.' : '');
+    else if (rate) add('refresh', 'Taxa de atualização do monitor', 'unknown', 'windows', `Taxa atual informada pelo Windows: ${rate} Hz.`, 'Se o seu monitor suporta mais, ajuste em Configurações → Sistema → Tela → Tela avançada.');
 
     send(3, 'Recursos do Windows');
     const onoff = (v, a, b) => v === null ? 'unknown' : v === a ? 'on' : v === b ? 'off' : 'unknown';
@@ -318,8 +320,8 @@ module.exports = function (X) {
       https.get(u, { headers: { 'User-Agent': 'luquinhas-boost' }, timeout: 15000 }, r => {
         if ([301, 302, 303, 307, 308].includes(r.statusCode) && r.headers.location && d < 4) { r.resume(); return res(fetchText(new URL(r.headers.location, u).href, d + 1)); }
         if (r.statusCode !== 200) { r.resume(); return rej(new Error('HTTP ' + r.statusCode)); }
-        let b = ''; r.on('data', c => { b += c; if (b.length > 200000) r.destroy(); }); r.on('end', () => res(b)); r.on('error', rej);
-      }).on('error', rej);
+        let b = ''; r.setEncoding('utf8'); r.on('data', c => { b += c; if (b.length > 200000) r.destroy(); }); r.on('end', () => res(b)); r.on('error', rej);
+      }).on('error', rej).on('timeout', function () { this.destroy(new Error('Tempo esgotado')); });
     });
   }
   function download(url, dest, prog, d = 0) {
@@ -365,5 +367,5 @@ module.exports = function (X) {
     if (!pending || sha !== pending.sha) return false; spawn(pending.dest, [], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => app.quit(), 600); return true; });
   ipcMain.handle('update:cancel', () => { if (pending) { try { fs.rmSync(pending.dir, { recursive: true, force: true }); } catch {} pending = null; } return true; });
 
-  return { trayMenu, trayTip, monitorOn, bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
+  return { fetchText, trayMenu, trayTip, monitorOn, bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
 };

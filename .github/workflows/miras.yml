@@ -1,0 +1,13 @@
+name: Conferir miras
+# Roda quando o miras.txt muda. Verde: a lista está certa e chega sozinha nos programas. Vermelho: abra o resultado para ver a linha errada.
+on:
+  push:
+    branches: [main]
+    paths: ['miras.txt']
+permissions: { contents: read }
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node test/conferir-miras.js

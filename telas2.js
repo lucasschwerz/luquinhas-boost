@@ -85,15 +85,15 @@ PG.hw = () => {
   else if (k === 'timer') info = timerPg();
   return head('mon', 'Hardware', 'Otimize cada peça do seu PC') + `<div class="hwt st">${HWT.map(([i, t, c, m]) => `<button class="hwb ${i === k ? 'on' : ''}" style="--mc:${m}" data-hwt="${i}">${ico(c)}${t}</button>`).join('')}</div><div style="--mc:${col}">${info}<div id="hwx">${hwX(k)}</div></div><div id="hwg"></div>`;
 };
-function hwX(k) {
+let hwX = function (k) {
   if (k === 'cpu') { const l = S.msi; return `<div class="card bl pn st mtop"><div class="pnh"><span class="ptile">${ico('sliders')}</span><div><h3>Modo MSI por dispositivo</h3><p class="sub1">Faz a peça avisar o processador por mensagem, em vez de dividir uma linha com outras. Drivers atuais já usam isso.</p></div></div>${!l ? '<p class="sub1">Procurando dispositivos...</p>' : !l.length ? '<p class="sub1">Nenhum dispositivo com suporte encontrado.</p>' : l.map(d => `<div class="dvr"><span class="dvi">${ico({ Display: 'gpu', Net: 'net', MEDIA: 'audio' }[d.c] || 'usb')}</span><div><b>${esc(d.n)}</b><small>${d.v ? 'Modo MSI ligado' : 'Modo MSI desligado'}${d.mine ? ', mudado por este programa' : ''}</small></div>${swi(d.v, `data-msi="${esc(d.id)}" aria-label="${esc(d.n)}"`)}</div>`).join('')}</div>`; }
   if (k === 'input') { const l = S.inp; return `<div class="card hwn2 st"><span class="ptile">${ico('mouse')}</span><div>${!l ? '<b>Procurando mouse e teclado...</b>' : l.length ? l.slice(0, 6).map(x => `<b>${esc(x.n)}</b>`).join('') : '<b>Nenhum mouse ou teclado identificado.</b>'}</div></div>`; }
   if (k === 'disk') { const l = S.dsk, sz = b => b >= 1e12 ? (b / 1e12).toFixed(1).replace('.', DEC()) + ' TB' : Math.round(b / 1e9) + ' GB', vol = l ? l.flatMap(d => d.l.map(v => [v, d])) : []; return (!l ? '<div class="card hwn2 st"><span class="ptile">' + ico('disk') + '</span><b>Lendo os discos...</b></div>' : `<div class="g2">${l.map(d => `<div class="card hwn2 st"><span class="ptile">${ico('disk')}</span><div><b>${esc(d.n)}</b><small>${[d.b === 'NVMe' ? 'SSD NVMe' : d.m === 'HDD' ? 'HD' : d.m === 'SSD' ? 'SSD' : 'Disco', sz(d.s), d.l.length ? d.l.map(x => x + ':').join(' ') : ''].filter(Boolean).join(' · ')}</small></div>${tg(d.h === 'Healthy' ? 'Saudável' : 'Verifique', d.h === 'Healthy' ? 'g' : 'y')}</div>`).join('') || '<div class="card">Nenhum disco identificado.</div>'}</div>`)
     + `<div class="card bl pn st mtop"><div class="pnh"><span class="ptile">${ico('bolt')}</span><div><h3>TRIM e desfragmentação</h3><p class="sub1">O Windows escolhe sozinho: TRIM em SSD, desfragmentação em HD. Ele já faz isso toda semana; aqui você roda na hora. Em HD pode levar horas.</p></div></div>${vol.length ? vol.map(([v, d]) => `<div class="dvr"><span class="dvi">${ico('disk')}</span><div><b>${v}:</b><small>${esc(d.n)}</small></div><button class="btn alt sm" data-dopt="${v}">Otimizar</button></div>`).join('') : `<p class="sub1">${l ? 'Nenhum disco aceita otimização neste PC.' : 'Lendo...'}</p>`}</div>`; }
   return '';
-}
+};
 hwGrid = function () {
-  const g = $('#hwg'); if (!g) return; const [a, b] = CAT.HW[S.hwt];
+  const g = $('#hwg'); if (!g) return; const [a, b] = CAT.HW[S.hwt] || [[], []];
   g.innerHTML = (a.length ? `<div class="og mtop">${a.map(anyCard).join('')}</div>` : '') + (b.length ? `<div class="osec st s-lock"><span class="oh">${ico('lock')}ATENÇÃO <em>${b.length}</em></span></div>` + (S.risky ? `<div class="og">${b.map(anyCard).join('')}</div>` : lockBox(b.length, 'hw')) : ''); i18n(g); stag();
 };
 const hwDraw = k => { if (page === 'hw' && S.hwt === k) { const e = $('#hwx'); if (e) calm(() => { e.innerHTML = hwX(k); }); } };

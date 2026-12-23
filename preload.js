@@ -39,5 +39,8 @@ contextBridge.exposeInMainWorld('api', {
   msiList: () => r.invoke('msi:list'), msiSet: (i, w) => r.invoke('msi:set', i, w), diskList: () => r.invoke('disk:list'), diskOpt: l => r.invoke('disk:opt', l), inputList: () => r.invoke('input:list'),
   planGet: () => r.invoke('plan:get'), planSet: k => r.invoke('plan:set', k), util2: i => r.invoke('util2:run', i), dnsCustom: l => r.invoke('dns:custom', l), hubWinget: () => r.invoke('hub:winget'), hubExport: i => r.invoke('hub:export', i), hubImport: () => r.invoke('hub:import'),
   cfgInfo: () => r.invoke('cfg:info'), cfgSet: p => r.invoke('cfg:set', p), cfgDelBaks: () => r.invoke('cfg:delbaks'), cfgCache: () => r.invoke('cfg:cache'), cfgSys: () => r.invoke('cfg:sys'), cfgLogs: () => r.invoke('cfg:logs'), cfgReport: s => r.invoke('cfg:report', s),
+  mirasSync: f => r.invoke('miras:sync', f), onMiras: f => r.on('miras:change', (_e, d) => f(d)),
+  monList: f => r.invoke('mon:list', f), monSet: (d, h) => r.invoke('mon:set', d, h), monKeep: () => r.invoke('mon:keep'), monBack: () => r.invoke('mon:back'), monSkip: d => r.invoke('mon:skip', d), onMon: f => r.on('mon:change', (_e, d) => f(d)),
+  bkSave: d => r.invoke('bk:save', d), bkOpen: () => r.invoke('bk:open'), bkGame: () => r.invoke('bk:game'),
   steam: k => r.invoke('steam', k),
 });

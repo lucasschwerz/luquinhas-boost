@@ -6,7 +6,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 
 - **Início:** atalhos para otimizar, limpar e analisar o PC, uso ao vivo das peças e o Modo Jogo.
 - **Análise do PC:** só lê. Dá uma nota e mostra o que ainda vale melhorar.
-- **CS2:** comando de inicialização, 100 miras de jogadores profissionais desenhadas em escala, com botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
+- **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.
 - **Ajustes:** 55 ajustes do Windows com selo Seguro, Cuidado ou Arriscado, estrela nos recomendados e presets prontos ou seus. O botão de informação mostra o que você ganha e o que perde. Os mais delicados ficam bloqueados até você pedir.
 - **Hardware:** placa de vídeo (inclusive o perfil global da NVIDIA), processador, memória, mouse e teclado, discos e timer.
@@ -16,6 +16,8 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **Drivers:** compara com o Windows Update e com o site da NVIDIA. Só baixa ou instala quando você clica.
 - **Restaurar:** histórico de 30 dias, desfazer de cada item e pontos de restauração do Windows.
 - **Inicialização:** escolha o que abre junto com o Windows. É o mesmo interruptor do Gerenciador de Tarefas e não desinstala nada.
+- **Monitor:** avisa quando a tela está abaixo da taxa máxima e troca com um clique, voltando sozinho se você não confirmar em 15 segundos.
+- **Backup:** salva ajustes, presets, cores, miras favoritas, Modo Jogo e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
 - **Conexão:** mede ping, oscilação e perda até o roteador, a internet e os servidores do CS2, do VALORANT (estimativa, pela Amazon de São Paulo) e do Fortnite, e diz em que trecho está o problema.
 - **Utilitários:** consertos do Windows, plano de energia e DNS.
 - **Aplicativos:** instala programas pelo winget e desinstala os que você tem.
@@ -30,7 +32,7 @@ O **Vigia de ajustes** confere se o Windows desfez algo que você ligou e mostra
 - Ajustes **Arriscados** (antivírus, OneDrive, Isolamento de Núcleo e ticking dinâmico) nunca entram em presets nem nos recomendados. Eles só ativam um por vez. Enquanto uma proteção estiver desligada pelo programa, um aviso fica no topo.
 - É gratuito, sem chave, login ou venda.
 - Não há telemetria: erros ficam em um arquivo no seu PC, e só saem dele se você salvar o relatório e mandar para alguém.
-- Conexões com a internet: GitHub (versão nova e atualização), NVIDIA (versão do driver), sites dos fabricantes, Google e DuckDuckGo (só para buscar os ícones dos apps), Epic Games (capa dos jogos dela) e, quando você pede, winget, Windows Update e o teste de conexão (Steam, Epic, Amazon, Cloudflare e Google). Seus arquivos e configurações não são enviados.
+- Conexões com a internet: GitHub (versão nova, atualização e lista de miras), NVIDIA (versão do driver), sites dos fabricantes, Google e DuckDuckGo (só para buscar os ícones dos apps), Epic Games (capa dos jogos dela) e, quando você pede, winget, Windows Update e o teste de conexão (Steam, Epic, Amazon, Cloudflare e Google). Seus arquivos e configurações não são enviados.
 - Ele abre normalmente. Quando um ajuste ou limpeza precisa de permissão de **administrador**, aparece um botão *Reiniciar como administrador* no topo.
 
 ## Como baixar
@@ -55,3 +57,5 @@ Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/no
 ## Aviso
 
 Use por sua conta e risco. Os ganhos de FPS dependem do seu PC, e o programa não faz milagres.
+
+Para mudar uma mira sem lançar versão: abra o [`miras.txt`](miras.txt) no GitHub, clique no lápis, troque o código do jogador, atualize a data e salve em `main` (Commit changes). Os programas abertos recebem em até 3 horas, e o botão “Procurar lista mais nova” busca na hora. Em Actions, o item “Conferir miras” fica verde se está tudo certo ou mostra a linha errada, que o programa pula.
