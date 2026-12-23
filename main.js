@@ -375,7 +375,7 @@ ipcMain.handle('apps:export', async (_e, ids) => {
   if (!filePath) return false;
   fs.writeFileSync(filePath, list.map(a => a.n + (a.v ? ' ' + a.v : '')).join('\r\n')); return true;
 });
-ipcMain.handle('copy', (_e, t) => (clipboard.writeText(String(t)), true));
+ipcMain.handle('copy', async (_e, t) => { await clipboard.writeText(String(t)); return true; });
 const CFG_OK = ['principal', 'treino'];
 ipcMain.handle('cs2:cfg', (_e, n) => { if (!CFG_OK.includes(n)) return ''; try { return fs.readFileSync(path.join(__dirname, 'cfg', n + '.cfg'), 'utf8'); } catch { return ''; } });
 async function cs2CfgDir() {

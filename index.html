@@ -195,8 +195,8 @@ let S,page='home',cl=new Set();
 const LAUNCH_BASE='-novid +fps_max 0 +fps_max_menu 0 -nojoy -forcenovsync -full -allow_third_party_software';
 const cname=()=>(S.cfgName||'').replace(/[^\w-]/g,'');
 const tname=()=>(S.tName||'').replace(/[^\w-]/g,'');
-const launch=()=>LAUNCH_BASE+' +exec '+(cname()||'nomedacfg');
-const launchHtml=()=>esc(LAUNCH_BASE)+' <span class="hl">+exec '+esc(cname()||'nomedacfg')+'</span>';
+const launch=()=>LAUNCH_BASE+' +exec '+(cname()||({en:'yourcfg',es:'tucfg'})[S.lang]||'nomedacfg');
+const launchHtml=()=>esc(LAUNCH_BASE)+' <span class="hl">+exec '+esc(cname()||({en:'yourcfg',es:'tucfg'})[S.lang]||'nomedacfg')+'</span>';
 const DEF_O={jump:true,radar:true};
 const DEF_B={console:'`',molotov:'c',he:'4',smoke:'z',flash:'mouse4',radar:'mouse5',voice:'v',jumpup:'mwheelup',jumpdown:'mwheeldown'};
 const DEF_T={noclip:'x',rethrow:'h',timescale:'j'};
@@ -261,7 +261,7 @@ ${miraBox('cs2')}
 <div id="xopts">${xoptsHtml()}</div>
 <p class="mu sm" style="margin:0 0 12px">Clique na tecla e aperte o novo botão (teclado, mouse ou roda). Esc cancela. Opção desativada: a cfg não inclui essa bind.</p>
 <div class="bar" style="justify-content:flex-start;margin:0 0 6px"><button class="btn" data-ci="principal">Instalar</button><button class="btn alt" data-copy="cfg:principal">Copiar</button><button class="btn alt" id="bdef">Restaurar padrão</button></div><pre class="pre" id="cfg-principal">Carregando...</pre></div>
-<div class="card cs2c cl3 st" style="margin-top:12px"><div class="cs2h"><span class="mi2">${ico('gauge')}</span><h3>Config de treino</h3></div><p class="mu sm">Para treinar offline com bots parados: cheats, dinheiro máximo, compra em qualquer lugar, noclip, repetir granada e velocidade do jogo. Use em mapa local e, no console do jogo, digite <b id="tex">exec ${esc(tname()||'nomedacfg')}</b>.</p>
+<div class="card cs2c cl3 st" style="margin-top:12px"><div class="cs2h"><span class="mi2">${ico('gauge')}</span><h3>Config de treino</h3></div><p class="mu sm">Para treinar offline com bots parados: cheats, dinheiro máximo, compra em qualquer lugar, noclip, repetir granada e velocidade do jogo. Use em mapa local e, no console do jogo, digite <b id="tex">exec ${esc(tname()||({en:'yourcfg',es:'tucfg'})[S.lang]||'nomedacfg')}</b>.</p>
 <div class="fld"><label>Nome da cfg</label><input id="tname" class="inp" maxlength="30" placeholder="ex: treino" value="${esc(S.tName)}"><span class="mu">.cfg</span></div>
 <div class="bgrid">${TDEFS.map(b=>`<div class="brow"><span>${b[1]}</span><button class="kc" data-grp="t" data-bind="${b[0]}">${esc(keyLabel(S.tbinds[b[0]]))}</button></div>`).join('')}</div>
 <p class="mu sm" style="margin:0 0 12px">Clique na tecla e aperte o novo botão (teclado, mouse ou roda). Esc cancela.</p>
@@ -351,7 +351,7 @@ function appGrid(){if(page!=='apps'||S.appTab==='bl'||S.appTab==='hub'||!$('#aq'
  $('#ap-sub').textContent=tf('Navegue e gerencie {0} aplicativos instalados',S.appList.length);
  const g=$('#apgrid');g.innerHTML=l.map((a,i)=>`<div class="card apc st ${S.sel.has(a.id)?'on':''}" data-ap="${a.id}" style="--i:${Math.min(i,10)}"><div class="ck"></div><div class="av">${esc(a.n[0].toUpperCase())}</div><div class="api"><b>${esc(a.n)}</b><small>${esc([a.p,a.v].filter(Boolean).join(' · ')||'—')}</small></div>${a.s?`<span class="apz">${a.s>=1024?(a.s/1024).toFixed(1)+' GB':a.s+' MB'}</span>`:''}</div>`).join('')||'<div class="big">Nenhum app encontrado.</div>';i18n(g);selUp()}
 function selUp(){const p=$('#ap-sel');if(!p)return;const n=S.appTab==='bl'?(S.selB?S.selB.size:0):(S.sel?S.sel.size:0);p.textContent=tf('{0} selecionados',n);p.classList.toggle('on',n>0)}
-document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;grid()}if(e.target.id==='aq')appGrid();if(e.target.id==='cfgname'||e.target.id==='lcfg'){S.cfgName=e.target.value.replace(/[^\w-]/g,'');savePrefs();for(const i of['cfgname','lcfg']){const f=$('#'+i);if(f&&f!==e.target&&f.value!==S.cfgName)f.value=S.cfgName}const m=$('#cmd');if(m)m.innerHTML=launchHtml()}if(e.target.id==='tname'){S.tName=e.target.value.replace(/[^\w-]/g,'');savePrefs();const x=$('#tex');if(x)x.textContent='exec '+(tname()||'nomedacfg')}if(e.target.id==='sens'){S.sens=e.target.value.replace(',','.').replace(/[^\d.]/g,'');savePrefs();prev()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;grid()}if(e.target.id==='aq')appGrid();if(e.target.id==='cfgname'||e.target.id==='lcfg'){S.cfgName=e.target.value.replace(/[^\w-]/g,'');savePrefs();for(const i of['cfgname','lcfg']){const f=$('#'+i);if(f&&f!==e.target&&f.value!==S.cfgName)f.value=S.cfgName}const m=$('#cmd');if(m)m.innerHTML=launchHtml()}if(e.target.id==='tname'){S.tName=e.target.value.replace(/[^\w-]/g,'');savePrefs();const x=$('#tex');if(x)x.textContent='exec '+(tname()||({en:'yourcfg',es:'tucfg'})[S.lang]||'nomedacfg')}if(e.target.id==='sens'){S.sens=e.target.value.replace(',','.').replace(/[^\d.]/g,'');savePrefs();prev()}});
 document.addEventListener('click',async e=>{const c=s=>e.target.closest(s);let el;
  if(el=c('#langbtn')){$('#langmenu').classList.toggle('on');return}
  if(el=c('[data-lang]')){S.lang=el.dataset.lang;savePrefs();renderLang();renderNav();renderWarn();go(page);return}
