@@ -47,7 +47,7 @@ Como o programa ainda não tem assinatura digital paga, o Windows SmartScreen po
 
 Dê dois cliques em `GERAR-INSTALADOR.bat`. O instalador aparece na pasta `dist`.
 
-Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/notas-X.Y.Z.md` e envie a tag `vX.Y.Z`. O GitHub testa no Windows, gera o instalador e cria a Release sozinho.
+Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/notas-X.Y.Z.md` e, no GitHub, abra Actions > Release > Run workflow. O GitHub testa no Windows, gera o instalador e cria a Release sozinho.
 
 ## Aviso
 

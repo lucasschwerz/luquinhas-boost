@@ -1,11 +1,12 @@
 name: Release
-# Ao enviar uma tag vX.Y.Z: testa num Windows de verdade, gera o instalador e publica a Release.
+# Botão "Run workflow" (ou uma tag vX.Y.Z): testa num Windows de verdade, gera o instalador e publica a Release.
 # A Release só fica visível no fim, já com o instalador, porque é ela que avisa quem usa versões antigas.
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
     branches: ['lancamento-*']
-concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
+concurrency: { group: '${{ github.ref }}', cancel-in-progress: "${{ startsWith(github.ref, 'refs/heads/lancamento-') }}" }
 permissions:
   contents: write
 jobs:
@@ -19,6 +20,11 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
+      - name: Versão ainda não publicada
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          V=$(node -p "require('./package.json').version"); test -f "docs/notas-$V.md"
+          if [ "$(gh release view "v$V" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then echo "::error::A v$V já foi publicada. Aumente a versão no package.json."; exit 1; fi
       - run: npm ci
       - name: Testes
         run: mkdir -p out && npm test 2>&1 | tee out/unidade.txt
@@ -55,9 +61,10 @@ jobs:
           set +e; mkdir -p out; cp "$RUNNER_TEMP/dados/log.txt" out/log-teste.txt; ls -la dist dist/win-unpacked/resources > out/dist.txt; set -e
           cd out && git init -q -b resultado && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm "resultado ${{ github.sha }}" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" resultado:resultado-teste
       - name: Publicar
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         run: |
-          V="${GITHUB_REF_NAME#v}"
-          [ "$(node -p "require('./package.json').version")" = "$V" ]
-          gh release create "$GITHUB_REF_NAME" dist/*Setup*.exe --draft --title "Luquinhas Boost $V" --notes-file "docs/notas-$V.md"
-          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+          V=$(node -p "require('./package.json').version"); T="v$V"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then [ "$GITHUB_REF_NAME" = "$T" ]; fi
+          if gh release view "$T" >/dev/null 2>&1; then gh release delete "$T" --yes; fi # rascunho que sobrou de uma tentativa anterior
+          gh release create "$T" dist/*Setup*.exe --draft --target "$GITHUB_SHA" --title "Luquinhas Boost $V" --notes-file "docs/notas-$V.md"
+          gh release edit "$T" --draft=false --latest
