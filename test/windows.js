@@ -6,6 +6,12 @@ app.commandLine.appendSwitch('force-prefers-reduced-motion'); app.setPath('userD
 const end = () => { say('fim', bad); app.exit(bad ? 1 : 0); setTimeout(() => process.kill(process.pid), 3000); };
 say('inicio', A);
 setTimeout(() => { chk('terminou a tempo', false); end(); }, (old ? 8 : 14) * 60000);
+const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', BAL = '381b4222-f694-41f0-9685-ff5bb260df2e', pc = (...a) => { try { return execFileSync('powercfg', a, { stdio: ['ignore', 'pipe', 'pipe'] }).toString(); } catch (e) { return 'ERRO ' + (e.stderr || e.message); } };
+const plano = n => { const l = pc('/list').split(/\r?\n/).find(x => x.toLowerCase().includes(LBP)) || '', q = pc('/query', LBP, 'SUB_VIDEO', 'VIDEOIDLE').match(/0x[0-9a-f]{8}/gi) || []; chk('plano ' + n, /Luquinhas Boost/.test(l) && l.includes('*') && +q.at(-2) === 0 && +q.at(-1) > 0, l.trim() + ' | monitor ' + q.slice(-2).join(' ')); };
+if (!old) { // como estava o PC de quem ativou o plano antes da 1.4.2: nome do Windows e monitor desligando em 15 minutos
+  pc('-duplicatescheme', 'e9a42b02-d5df-448d-aa00-03f14749eb61', LBP); pc('/setacvalueindex', LBP, 'SUB_VIDEO', 'VIDEOIDLE', '900'); pc('/setactive', LBP); say('plano antigo', pc('/getactivescheme').trim());
+  const f = path.join(data, 'cfg.json'), c = JSON.parse(fs.readFileSync(f, 'utf8')); c.applied.push('ultimate'); c.orig = { ...(c.orig || {}), ultimate: { reg: [], x: BAL } }; fs.writeFileSync(f, JSON.stringify(c));
+}
 require(path.join(A, 'main.js'));
 (async () => {
   await app.whenReady(); let w; while (!(w = BrowserWindow.getAllWindows()[0])) await wait(100);
@@ -13,7 +19,7 @@ require(path.join(A, 'main.js'));
   const js = c => w.webContents.executeJavaScript(c, true), tw = (ids, on) => Promise.race([js(`api.tweaks(${JSON.stringify(ids)},${on})`), wait(45000).then(() => ({ r: {}, e: { [ids[0]]: 'travou' }, s: {} }))]); await wait(7000);
   if (old) { const ids = ['power', 'gamemode', 'dvr', 'mouse', 'sticky', 'winmode', 'gamesgen', 'bgapps', 'visualfx', 'transp', 'ntfs', 'services', 'privacy', 'ads', 'showfiles', 'taskbar'], e = {}; let n = 0; for (const i of ids) { const t = Date.now(), r = await tw([i], true); if (r.r[i]) n++; else e[i] = r.e[i]; if (Date.now() - t > 4000) say('  demorou', i, Date.now() - t); } chk('1.3.3 ligou os ajustes dela', n >= 14, JSON.stringify(e)); await wait(800); return end(); }
   const cfg = () => JSON.parse(fs.readFileSync(path.join(data, 'cfg.json'), 'utf8')), shot = async n => { try { fs.writeFileSync(path.join(outDir, n + '.png'), (await w.webContents.capturePage()).toPNG()); } catch {} }; fs.mkdirSync(outDir, { recursive: true });
-  await js(`(S.lang='pt',savePrefs(),renderNav(),renderLang(),0)`); chk('ajustes da 1.3.3 continuam marcados', cfg().applied.includes('services') && cfg().applied.includes('ads'));
+  await js(`(S.lang='pt',savePrefs(),renderNav(),renderLang(),0)`); plano('de quem ja usava foi renomeado'); chk('ajustes da 1.3.3 continuam marcados', cfg().applied.includes('services') && cfg().applied.includes('ads'));
   for (const id of ['logo_faceit', 'logo_gclub']) { const u = (await js(`api.iconsGet(['${id}'])`))[id]; chk('logo ' + id, /^data:image/.test(u || ''), String(u).slice(0, 40)); }
   for (const p of await js('ORD')) { await js(`(go('${p}'),0)`); await wait(2500); chk('aba ' + p, await js(`page==='${p}'&&!/undefined|NaN|\\[object/.test(document.querySelector('#view').innerText)&&getComputedStyle(document.querySelector('#view')).opacity==='1'`)); if (['bios', 'opt', 'home'].includes(p)) await shot(p); }
   { await js(`(go('home'),0)`); await wait(900); const n = await js(`new Promise(r=>{const o=new Set(),t=performance.now(),b=document.querySelector('.nv[data-p="bios"]')||[...document.querySelectorAll('.nv')].find(e=>/BIOS/.test(e.innerText));b.click();(function f(){o.add(document.querySelector('#view').getBoundingClientRect().top.toFixed(1)+'|'+document.querySelector('#ind').getBoundingClientRect().top.toFixed(1));performance.now()-t<900?requestAnimationFrame(f):r(o.size)})()})`); chk('troca de aba anima', n > 4, n + ' quadros'); }
@@ -24,6 +30,8 @@ require(path.join(A, 'main.js'));
   say('ligaram', ok, 'de', ids.length); chk('maioria ligou', ok >= ids.length * .85);
   await js(`(go('rest'),0)`); await wait(1500); await shot('restaurar');
   const r = await js(`api.restore('revert')`); chk('desfazer tudo', r.ok, JSON.stringify(r.failed)); chk('nada ficou marcado', !cfg().applied.length && !Object.keys(cfg().orig || {}).length, JSON.stringify(cfg().applied));
+  chk('plano de antes voltou e o nosso saiu', pc('/getactivescheme').toLowerCase().includes(BAL) && !pc('/list').toLowerCase().includes(LBP), pc('/getactivescheme').trim());
+  { const x = await tw(['ultimate'], true); chk('plano novo ligou', x.r.ultimate, JSON.stringify(x.e)); plano('novo'); const y = await tw(['ultimate'], false); chk('plano novo desligou', y.r.ultimate, JSON.stringify(y.e)); }
   const q = (k, v) => { try { return execFileSync('reg', ['query', k, '/v', v], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split(/\s+/).pop(); } catch { return null; } }; say('DiagTrack', q('HKLM\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack', 'Start'), 'AllowTelemetry', q('HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection', 'AllowTelemetry'));
   const u = await js(`api.updInfo()`); chk('consulta de atualizacao', u && u.ok, JSON.stringify(u).slice(0, 200)); end();
 })().catch(e => { chk('sem excecao', false, String(e && e.stack || e)); end(); });

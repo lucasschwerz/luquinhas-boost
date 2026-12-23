@@ -1,6 +1,6 @@
 // game.js - Modo Jogo: uma sessão temporária que devolve tudo ao terminar. Sem dependência do Electron (testado em test/).
 // Nunca toca no processo nem nos arquivos do jogo: só no plano de energia, em programas de fundo e em serviços do Windows.
-const HIGH = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c', FAST = [HIGH, '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', 'e9a42b02-d5df-448d-aa00-03f14749eb61']; // Alto Desempenho e os dois Desempenho Máximo
+const HIGH = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c', FAST = [HIGH, '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', 'e9a42b02-d5df-448d-aa00-03f14749eb61']; // Alto Desempenho, Luquinhas Boost e o Desempenho Máximo do Windows
 const GAMES = { 'cs2.exe': 'Counter-Strike 2', 'valorant-win64-shipping.exe': 'VALORANT', 'fortniteclient-win64-shipping.exe': 'Fortnite', 'r5apex.exe': 'Apex Legends', 'r5apex_dx12.exe': 'Apex Legends', 'league of legends.exe': 'League of Legends', 'rocketleague.exe': 'Rocket League', 'rainbowsix.exe': 'Rainbow Six Siege', 'overwatch.exe': 'Overwatch 2', 'tslgame.exe': 'PUBG', 'dota2.exe': 'Dota 2' };
 // Navegadores, lojas e sincronização. Discord, música, OBS e programas de trabalho ficam de fora de propósito.
 const BG = new Set(['chrome.exe', 'msedge.exe', 'firefox.exe', 'brave.exe', 'opera.exe', 'vivaldi.exe', 'msedgewebview2.exe', 'steamwebhelper.exe', 'epicgameslauncher.exe', 'epicwebhelper.exe', 'eadesktop.exe', 'battle.net.exe', 'onedrive.exe', 'dropbox.exe', 'googledrivefs.exe', 'phoneexperiencehost.exe', 'widgets.exe', 'searchhost.exe']);

@@ -186,6 +186,14 @@ const T = [
 ];
 
 // ajustes novos (extras.js) entram na mesma lista e no mesmo sistema de desfazer
+// Plano de energia do programa: cópia do Desempenho Máximo com nome próprio e sem desligar o monitor quando o PC está na tomada.
+// Na bateria fica como o Windows define, para um notebook não descarregar com a tela acesa.
+const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', planTune = async () => {
+  const a = await runx(`powercfg /changename ${LBP} "Luquinhas Boost" "Plano de desempenho criado pelo Luquinhas Boost"`), b = await runx(`powercfg /setacvalueindex ${LBP} 7516b95f-f776-4464-8c53-06167f40cc99 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e 0`);
+  if (a.ok && b.ok) { const c = load(); c.planV = 1; save(c); } return a.ok && b.ok;
+};
+// quem ativou o plano antes da 1.4.2 recebe o nome e o monitor uma única vez; se depois a pessoa mudar o tempo, fica o dela
+const planUpgrade = async () => { const c = load(); if (c.planV || !(c.applied || []).includes('ultimate') || !(await out('powercfg', ['/list'])).toLowerCase().includes(LBP)) return; if (await planTune() && String(await plan0()).toLowerCase() === LBP) await runx('powercfg /setactive ' + LBP); };
 const Extras = require('./extras'), CAT = require('./catalogo'), plan0 = async () => ((await out('powercfg', ['/getactivescheme'])).match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [null])[0];
 const wtFile = () => path.join(LAD, 'Packages', 'Microsoft.WindowsTerminal_8wekyb3d8bbwe', 'LocalState', 'settings.json'), WTR = /("defaultProfile"\s*:\s*)"([^"]*)"\s*(,?)/;
 const wt = { // perfil padrão do Terminal do Windows. O arquivo aceita comentários, por isso a troca é no texto. undefined = sem arquivo
@@ -193,7 +201,7 @@ const wt = { // perfil padrão do Terminal do Windows. O arquivo aceita comentá
   set: v => { try { let s = fs.readFileSync(wtFile(), 'utf8'); if (v === null) s = s.replace(WTR, ''); else if (WTR.test(s)) s = s.replace(WTR, (_m, a, _b, c) => `${a}"${v}"${c}`); else s = s.replace('{', `{\n    "defaultProfile": "${v}",`); fs.writeFileSync(wtFile(), s); return { ok: true }; } catch { return { ok: false, err: 'Não consegui gravar a configuração do Terminal.' }; } },
   ps: c => new Promise(r => execFile('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from("$ProgressPreference='SilentlyContinue';" + c, 'utf16le').toString('base64')], { windowsHide: true, timeout: 90000, maxBuffer: 1 << 24 }, (e, o) => r({ ok: !e, out: String(o || '').trim() }))),
 };
-for (const t of Extras({ R, D, regGet, out, runx, regHas, plan: async () => game.originalPlan() || plan0(), svc: { cap: svcCapOf, res: svcRes }, ps, wt, mine: id => (load().applied || []).includes(id) })) { T.push(t); RISK[t.id] = { lv: t.lv, ask: t.ask, win: { pt: t.win }, lose: t.lose && { pt: t.lose }, undo: t.undo && { pt: t.undo } }; }
+for (const t of Extras({ planTune, R, D, regGet, out, runx, regHas, plan: async () => game.originalPlan() || plan0(), svc: { cap: svcCapOf, res: svcRes }, ps, wt, mine: id => (load().applied || []).includes(id) })) { T.push(t); RISK[t.id] = { lv: t.lv, ask: t.ask, win: { pt: t.win }, lose: t.lose && { pt: t.lose }, undo: t.undo && { pt: t.undo } }; }
 for (const t of T) { const x = CAT.TXT[t.id]; if (x) [t.n, t.d, t.c] = x; t.hw = CAT.hwOf[t.id]; t.star = CAT.star.has(t.id) ? 1 : 0; t.old = !CAT.shown.has(t.id); }
 let sysCache;
 async function sys() {
@@ -526,7 +534,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => createWindow());
   app.whenReady().then(async () => {
-    app.setAppUserModelId('com.luquinhas.boost'); migrate();
+    app.setAppUserModelId('com.luquinhas.boost'); migrate(); planUpgrade().catch(() => {});
     lowPriority(); setTimeout(lowPriority, 6000);
     adminNow = await run('net session >nul 2>&1');
     // depois da 1a vez que o usuario pediu administrador, abre sempre como administrador

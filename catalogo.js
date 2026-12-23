@@ -62,7 +62,7 @@
     wpbt: ['Desativar WPBT', 'Impede a placa-mãe de instalar programas do fabricante ao ligar o PC.', [P]],
     // Hardware
     nvidia: ['Otimizar Configurações NVIDIA', 'Muda o perfil global do driver: energia no máximo, baixa latência, filtro de textura leve e cache de shader de 10 GB.', [D, U, J]],
-    ultimate: ['Plano de Energia: Desempenho Máximo', 'Cria e ativa o plano oculto mais agressivo do Windows.', [D]],
+    ultimate: ['Plano de Energia: Luquinhas Boost', 'O plano mais agressivo do Windows, e o monitor nunca desliga sozinho.', [D]],
     hags: ['Agendamento de GPU por Hardware (HAGS)', 'A placa de vídeo cuida da própria fila de trabalho, no lugar do processador.', [D, J, U]],
     pcie: ['Latência de Energia da GPU', 'A ligação com a placa de vídeo não entra em descanso.', [D, U]],
     gamesgen: ['Agendador Multimídia', 'Dá mais prioridade de processador e placa de vídeo aos jogos no agendador do Windows.', [D, J]],
