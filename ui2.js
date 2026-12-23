@@ -748,8 +748,11 @@ html[data-mode=light] .arp{box-shadow:0 26px 60px -14px rgba(40,25,80,.35),0 0 0
 // ---------- segundo plano: quando a janela perde o foco/fica oculta, tudo que anima fica parado (sem uso de GPU) ----------
 (function () {
   const st = document.createElement('style');
-  st.textContent = `html.bgm *,html.bgm *::before,html.bgm *::after{animation-play-state:paused!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}`;
+  st.textContent = `html.bgm *,html.bgm *::before,html.bgm *::after{transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}`;
   document.head.append(st);
-  const h = document.documentElement, f = () => h.classList.toggle('bgm', document.hidden || !document.hasFocus());
+  // sem foco, pausa só as animações que se repetem: as de entrada precisam terminar, senão a tela fica invisível
+  const h = document.documentElement, held = new Set(), hold = l => { for (const a of l) if (a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations === Infinity) { a.pause(); held.add(a); } };
+  const f = () => { const off = document.hidden || !document.hasFocus(); h.classList.toggle('bgm', off); if (off) hold(document.getAnimations()); else { for (const a of held) if (a.playState === 'paused') a.play(); held.clear(); } };
+  document.addEventListener('animationstart', e => { if (h.classList.contains('bgm')) hold(e.target.getAnimations({ subtree: true })); }, true);
   window.addEventListener('blur', f); window.addEventListener('focus', f); document.addEventListener('visibilitychange', f); f();
 })();
