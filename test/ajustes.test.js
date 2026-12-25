@@ -2,9 +2,9 @@ const test = require('node:test'), assert = require('node:assert');
 const CAT = require('../catalogo'), RISK = require('../risk'), Extras = require('../extras'), Engine = require('../engine'), Reg = require('../registro'), Drv = require('../drivers'), NV = require('../nvidia'), Apps = require('../apps'), Bios = require('../bios');
 const R = (k, v, t, d) => `reg add "${k}" /v "${v}" /t ${t} /d ${d} /f`, D = (k, v) => `reg delete "${k}" /v "${v}" /f & exit 0`;
 const X = Extras({ R, D, plan: async () => null, svc: { cap() {}, res() {} }, ps: async () => ({ out: '' }), wt: { get() {}, set() {}, ps: async () => ({ out: '' }) }, mine: () => false }), LV = Object.fromEntries([...Object.entries(RISK).map(([k, v]) => [k, v.lv]), ...X.map(t => [t.id, t.lv])]);
-test('catálogo: 55 ajustes, contagem por categoria e tamanho dos presets', () => {
-  assert.equal(CAT.optIds.length, 55); assert.equal(new Set(CAT.optIds).size, 55); const n = {}; CAT.optIds.forEach(i => CAT.TXT[i][2].forEach(c => { n[c] = (n[c] || 0) + 1; }));
-  assert.deepEqual(n, { Geral: 31, Aparência: 19, Desempenho: 19, Privacidade: 15, Rede: 7, Jogos: 7 }); assert.deepEqual(CAT.PRESETS.slice(0, 5).map(p => p.ids.length), [14, 22, 19, 12, 11]);
+test('catálogo: 56 ajustes, contagem por categoria e tamanho dos presets', () => {
+  assert.equal(CAT.optIds.length, 56); assert.equal(new Set(CAT.optIds).size, 56); const n = {}; CAT.optIds.forEach(i => CAT.TXT[i][2].forEach(c => { n[c] = (n[c] || 0) + 1; }));
+  assert.deepEqual(n, { Geral: 31, Aparência: 19, Desempenho: 20, Privacidade: 15, Rede: 7, Jogos: 8 }); assert.deepEqual(CAT.PRESETS.slice(0, 5).map(p => p.ids.length), [14, 22, 19, 12, 11]);
 });
 test('todo ajuste mostrado existe, e nenhum preset tem ajuste arriscado', () => {
   for (const i of CAT.shown) assert.ok(CAT.ACT[i] || LV[i], i); for (const p of CAT.PRESETS) for (const i of p.ids) { assert.ok(LV[i], p.id + ' ' + i); assert.notEqual(LV[i], 'r', p.id + ' ' + i); }

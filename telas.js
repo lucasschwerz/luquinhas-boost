@@ -14,7 +14,7 @@ const say = (r, ok) => { toast(r && r.ok ? ok : (r && r.err) || 'Não foi possí
 // ---------- menu ----------
 const MENU = [
   ['GERAL', [['home', 'Início', 'home'], ['health', 'Análise do PC', 'heart'], ['cs2', 'CS2', 'cs'], ['val', 'VALORANT', 'va']]],
-  ['DESEMPENHO', [['opt', 'Ajustes', 'bolt'], ['hw', 'Hardware', 'mon'], ['bios', 'BIOS', 'chip'], ['clean', 'Limpeza', 'trash'], ['games', 'Jogos', 'game']]],
+  ['DESEMPENHO', [['opt', 'Ajustes', 'bolt'], ['hw', 'Hardware', 'mon'], ['bios', 'BIOS', 'chip'], ['clean', 'Limpeza', 'trash'], ['games', 'Modo Jogo', 'game']]],
   ['FERRAMENTAS', [['drivers', 'Drivers', 'refresh'], ['rest', 'Restaurar', 'undo'], ['start', 'Inicialização', 'power'], ['net', 'Conexão', 'wifi'], ['utils', 'Utilitários', 'tool'], ['apps', 'Aplicativos', 'grid4']]]];
 renderNav = function () {
   const b = ([p, l, i]) => `<button class="nv" data-p="${p}">${i === 'cs' ? '<span class="cs2i"></span>' : i === 'va' ? '<span class="cs2i vali"></span>' : ico(i)}<span class="nl">${l}</span>${p === 'games' ? `<i class="nd" ${S.gm && S.gm.session ? '' : 'hidden'}></i>` : ''}</button>`;
@@ -43,7 +43,7 @@ PG.home = () => {
   const cards = [['cpu', 'chip', 'CPU', s.cpu || '—', s.pcores ? tf('{0} NÚCLEOS', s.pcores) : ''], ['gpu', 'gpu', 'GPU', s.gpu || '—', s.vram ? s.vram + ' GB' : ''], ['ram', 'ram', 'RAM', ram + ' GB' + (s.memMHz ? ' · ' + s.memMHz + ' MHz' : ''), s.memType || ''], ['disk', 'disk', 'DISCO', s.disk || '—', (s.dtype || '').toUpperCase()]];
   const lc = S.lastClean ? new Date(S.lastClean).toLocaleDateString(LOC()) : null;
   return `<div class="opH st"><div><h1><span>E aí,</span> <span class="gr">${esc(S.nick || S.user)}</span></h1><p class="mu">Escolha por onde começar. Nada muda sem você confirmar.</p></div>${tg(S.admin ? 'Administrador' : 'Modo padrão', S.admin ? 'g' : 'n', 'shield')}</div>
-<div class="a3"><div class="card bl act st">${rgc(lvl(), lvl() + '%')}<h3>Otimizar o PC</h3><p class="sub1">${n ? tf('{0} ajustes recomendados esperando você conferir.', n) : 'Os recomendados já estão ativos.'}</p><button class="btn" id="rec">${ico('bolt')}Ver e ativar</button></div>
+<div class="a3"><div class="card bl act st">${rgc(lvl(), lvl() + '%')}<h3>Mais FPS</h3><p class="sub1">${n === 1 ? 'Falta 1 ajuste que dá FPS neste PC.' : n ? tf('Faltam {0} ajustes que dão FPS neste PC.', n) : 'Tudo o que dá FPS neste PC já está ativo.'}</p><button class="btn" id="rec">${ico('bolt')}Ver e ativar</button></div>
 <div class="card bl act st"><div class="big1"><span class="ptile">${ico('trash')}</span></div><h3>Limpar o PC</h3><p class="sub1">${lc ? tf('Última limpeza em {0}.', lc) : 'Libere espaço apagando temporários e caches.'}</p><button class="btn" data-go="clean">Escolher o que limpar</button></div>
 <div class="card bl act st">${gauge(sc)}<h3>Análise do PC</h3><p class="sub1">${sc ? sText(sc.n) : 'Veja o que o seu PC ainda pode render.'}</p><button class="btn" id="gohealth">${sc ? 'Analisar de novo' : 'Analisar agora'}</button></div></div>
 <div class="mgrid">${cards.map(([k, ic, t, name, tag]) => `<div class="card st mc" style="--mc:${LV_COL[k]}"><div class="mh"><span class="mk">${ico(ic)}${t}</span><b class="mv" data-lv="${k}">${la[k] != null ? la[k] : 0}%</b></div><div class="mrow"><div class="mnm" title="${esc(name)}">${esc(name)}</div>${tag ? `<span class="mt">${esc(tag)}</span>` : ''}</div><svg class="spk" viewBox="0 0 240 40" preserveAspectRatio="none"><path data-sp="${k}" d="${sparkD(L[k])}"/></svg></div>`).join('')}</div>
@@ -61,13 +61,13 @@ const _hr0 = hRender;
 PG.health = () => {
   const st = S.hscan ? ['run', 'Analisando...'] : S.hres ? ['ok', 'Análise concluída'] : ['idle', 'Pronto para analisar'], sc = score();
   return head('heart', 'Análise do PC', 'Lê o seu PC e mostra o que ainda dá para melhorar', `<span class="stp ${st[0]}" id="hst"><i></i>${st[1]}</span>`)
-    + `<div class="bhero hx1 st"><div class="bhx"><span class="bkick"><i></i>${sc ? 'RESULTADO' : 'MEMÓRIA, PLACA DE VÍDEO, WINDOWS E ERROS'}</span><h2>${sc ? tf('Nota {0} de 100', sc.n) : 'Descubra o que o seu PC precisa'}</h2><p>${sc ? 'A nota junta o que o Windows informa sobre o seu hardware (60%) e os ajustes recomendados ativos (40%).' : 'A análise só lê. Depois você escolhe o que quer mudar, item por item.'}</p><div class="acts"><button class="btn" id="hscan">${ico('play')}${S.hres ? 'Analisar de novo' : 'Iniciar análise'}</button>${tg('Não muda nada sozinha', 'n', 'shield')}</div></div>${sc ? gauge(sc) : `<div class="orb"><i></i><i></i><i></i><span class="oc">${ico('heart')}</span></div>`}</div>
+    + `<div class="bhero hx1 st"><div class="bhx"><span class="bkick"><i></i>${sc ? 'RESULTADO' : 'MEMÓRIA, PLACA DE VÍDEO, WINDOWS E ERROS'}</span><h2>${sc ? tf('Nota {0} de 100', sc.n) : 'Descubra o que o seu PC precisa'}</h2><p>${sc ? 'A nota junta o que o Windows informa sobre o seu hardware (60%) e os ajustes de FPS ativos (40%).' : 'A análise só lê. Depois você escolhe o que quer mudar, item por item.'}</p><div class="acts"><button class="btn" id="hscan">${ico('play')}${S.hres ? 'Analisar de novo' : 'Iniciar análise'}</button>${tg('Não muda nada sozinha', 'n', 'shield')}</div></div>${sc ? gauge(sc) : `<div class="orb"><i></i><i></i><i></i><span class="oc">${ico('heart')}</span></div>`}</div>
 <div id="hbody">${S.hscan ? '<div class="card"><p id="hp" class="mu">Iniciando...</p><div class="prog"><i id="hpb"></i></div></div>' : ''}</div>`;
 };
 hRender = function () {
   _hr0(); const b = $('#hbody'), r = S.hres; if (!b || !r) return;
   const bad = r.items.filter(x => x.state === 'off' && x.adv && x.id !== 'memint' && x.id !== 'faststart'), tw = lvlSet().filter(t => S.tst && S.tst[t.id] !== true);
-  const h = osec('star', 'O QUE DÁ PARA MELHORAR', bad.length + (tw.length ? 1 : 0)) + (bad.length || tw.length ? `<div class="vfl">${tw.length ? `<div class="vf bad st"><span>${ico('bolt')}</span><b>${tf('{0} ajustes recomendados desligados', tw.length)}</b><button class="btn sm" id="rec">Ver e ativar</button><small>${tw.slice(0, 4).map(t => esc(t.n)).join(', ')}${tw.length > 4 ? '...' : ''}</small></div>` : ''}${bad.map(x => `<div class="vf bad st"><span>${ico('warn')}</span><b>${esc(x.title)}</b><span></span><small>${esc(x.ev)} <span class="pt">${esc(x.adv)}</span></small></div>`).join('')}</div>` : `<div class="vfl"><div class="vf ok"><span>${ico('check')}</span><b>Nada urgente encontrado</b><span></span><small>O que o Windows consegue informar está em ordem.</small></div></div>`) + '<div style="height:14px"></div>';
+  const h = osec('star', 'O QUE DÁ PARA MELHORAR', bad.length + (tw.length ? 1 : 0)) + (bad.length || tw.length ? `<div class="vfl">${tw.length ? `<div class="vf bad st"><span>${ico('bolt')}</span><b>${tw.length === 1 ? '1 ajuste de FPS desligado' : tf('{0} ajustes de FPS desligados', tw.length)}</b><button class="btn sm" id="rec">Ver e ativar</button><small>${tw.slice(0, 4).map(t => esc(t.n)).join(', ')}${tw.length > 4 ? '...' : ''}</small></div>` : ''}${bad.map(x => `<div class="vf bad st"><span>${ico('warn')}</span><b>${esc(x.title)}</b><span></span><small>${esc(x.ev)} <span class="pt">${esc(x.adv)}</span></small></div>`).join('')}</div>` : `<div class="vfl"><div class="vf ok"><span>${ico('check')}</span><b>Nada urgente encontrado</b><span></span><small>O que o Windows consegue informar está em ordem.</small></div></div>`) + '<div style="height:14px"></div>';
   b.insertAdjacentHTML('afterbegin', h); i18n(b);
 };
 
@@ -83,32 +83,13 @@ const biosLoad = async () => { S.bios = await api.biosGet(); if (!S.bios.items) 
 
 // ---------- Jogos ----------
 const GI = [['power', 'bolt', 'Energia no máximo', 'O processador não baixa o clock durante a partida.', 'g', ''], ['bg', 'game', 'Dar a vez para o jogo', 'Navegadores, lojas e OneDrive ficam atrás do jogo. Nada é fechado; Discord e música não mudam.', 'g', ''], ['search', 'search', 'Pausar a busca', 'Evita leitura de disco. O menu Iniciar pode não achar arquivos novos até o jogo fechar.', 'y', 1], ['update', 'refresh', 'Pausar atualizações', 'O Windows Update espera você fechar o jogo.', 'y', 1]];
-PG.games = () => {
-  const g = S.gm || { conf: { extra: [] }, games: [] }, s = g.session, o = g.conf, l = S.lib, hid = S.auto && S.auto.background === false, stores = l ? ['Todos', ...new Set(l.map(x => x.store))] : [], f = S.lst && stores.includes(S.lst) ? S.lst : 'Todos', q = (S.lq || '').toLowerCase();
-  const done = s ? [s.power && 'Energia no máximo', s.bg && s.bg.length > 0 && 'Programas de fundo atrás do jogo', s.svc && s.svc.includes('search') && 'Busca pausada', s.svc && s.svc.includes('update') && 'Atualizações pausadas'].filter(Boolean) : [];
-  const SK = { power: 'O Windows não aceitou o plano de energia', search: 'Busca não pausada: falta administrador', update: 'Atualizações não pausadas: falta administrador' };
-  return head('game', 'Jogos', 'Modo Jogo e a sua biblioteca, com ajustes para cada jogo', `<span class="stp ${s ? 'ok' : 'idle'}"><i></i>${s ? 'Modo Jogo ligado' : o.auto ? 'Esperando um jogo' : 'Modo Jogo desligado'}</span>`)
-    + heroB('MODO JOGO', s ? (s.stuck ? 'Falta devolver uma configuração' : s.name ? esc(s.name) : 'Ligado, esperando o jogo') : 'O PC focado no jogo, só enquanto você joga', s ? 'Tudo volta ao que era quando o jogo fechar.' : 'Liga quando o jogo abre e devolve cada configuração quando ele fecha. Não mexe no processo nem nos arquivos do jogo.', s ? done.map(x => tg(x, 'g', 'check')).join('') + (s.skipped || []).map(k => tg(SK[k], 'y', 'warn')).join('') : '', `<button class="btn ${s ? 'alt' : ''}" id="gmgo">${ico(s ? 'undo' : 'play')}${s ? 'Desligar e devolver tudo' : 'Ativar só desta vez'}</button><span class="lab">${swi(o.auto, 'data-gk="auto"')}<span>Ligar sozinho quando eu abrir um jogo</span></span>`, 'game')
-    + (o.auto && hid ? `<div class="binfo st" style="margin-top:12px"><span class="bwi">${ico('warn')}</span><div class="bit"><b>O programa fecha junto com a janela</b><p>Assim o Modo Jogo não funciona.</p></div><button class="obtn" id="gmbg">Manter na bandeja</button></div>` : '')
-    + `<div class="g4 mtop">${GI.map(([k, ic, n, d, lv, adm]) => `<div class="card itc st ${o[k] ? 'on' : ''}"><div class="t"><span class="ptile">${ico(ic)}</span><b>${n}</b></div><p>${d}</p><div class="f">${tg(adm && !g.admin ? 'Pede administrador' : RKN[lv], lv === 'g' ? 'g' : 'y')}${swi(o[k], `data-gk="${k}"`)}</div></div>`).join('')}</div>`
-    + osec('grid4', 'BIBLIOTECA', l ? l.length : null, `<button class="obtn" id="lbadd">Adicionar jogo</button>`)
-    + (!l ? '<div class="big">Procurando seus jogos...</div>' : `<div class="opbar st" style="margin-bottom:14px"><label class="osr">${ico('search')}<input id="lq" placeholder="Buscar jogo..." value="${esc(S.lq || '')}"></label><span class="osp"></span><div class="chips" style="margin:0">${stores.map(x => `<button class="chip ${x === f ? 'on' : ''}" data-lst="${x}">${x}</button>`).join('')}</div></div><div class="lib" id="lib">${libHtml(f, q)}</div>`);
-};
-const fmtG = b => b ? (b / 2 ** 30).toFixed(1).replace('.', DEC()) + ' GB' : '';
-const libHtml = (f, q) => S.lib.filter(x => (f === 'Todos' || x.store === f) && x.n.toLowerCase().includes(q)).map(x => { const c = S.cov && S.cov[x.key], n = x.st ? Object.values(x.st).filter(Boolean).length : 0; return `<button class="gm" data-lg="${esc(x.key)}"><span class="cv">${c ? `<img src="${c.u}" class="${c.kind === 'icon' ? 'ic' : ''}" alt="">` : `<b>${esc(x.n[0])}</b>`}${n ? tg(n === 1 ? '1 ajuste' : n + ' ajustes') : ''}</span><span class="nm">${esc(x.n)}</span><small>${esc([x.store, fmtG(x.size)].filter(Boolean).join(' · '))}</small></button>`; }).join('') || '<div class="big">Nenhum jogo encontrado. Use Adicionar jogo para escolher um .exe.</div>';
 async function libLoad(force) {
   if (S.libB) { await S.libB; if (!force) return; } const old = S.lib && !force; if (old && Date.now() - S.libT < (S.lib.length ? 60000 : 5000)) return; // relê de tempos em tempos: pode ter entrado um jogo novo
   let l; S.libB = api.libList().catch(() => null); l = await S.libB; S.libB = null; S.libT = Date.now(); if (old && (!Array.isArray(l) || JSON.stringify(l) === JSON.stringify(S.lib))) return; l = Array.isArray(l) ? l : []; S.lib = l; redraw('games'); redraw('val'); S.cov = S.cov || {};
-  const k = S.lib.map(x => x.key).filter(x => !S.cov[x]); for (let i = 0; i < k.length; i += 8) { Object.assign(S.cov, await api.libCovers(k.slice(i, i + 8))); const e = $('#lib'); if (e) e.innerHTML = libHtml(S.lst || 'Todos', (S.lq || '').toLowerCase()); }  if (k.length && !S.gv) redraw('games'); // capas nos cartões da entrada
+  const k = S.lib.map(x => x.key).filter(x => !S.cov[x]); for (let i = 0; i < k.length; i += 8) { Object.assign(S.cov, await api.libCovers(k.slice(i, i + 8))); }  if (k.length) redraw('games'); // capas nos cartões da entrada
 }
 const LGT = [['fse', 'Tela cheia clássica', 'Desliga as "otimizações de tela inteira". Pode reduzir atraso em jogo antigo. No CS2 raramente muda algo, e o Alt+Tab fica mais lento.'], ['dpi', 'Ignorar a escala do Windows', 'O jogo desenha na resolução real quando o Windows usa 125% ou 150%. Se o texto ficar pequeno, desligue.'], ['gpu', 'Usar a placa mais forte', 'Força a placa dedicada em PCs que têm duas. Com uma só, não muda nada.']];
-let gameModal = async function (key) {
-  const x = S.lib.find(g => g.key === key); if (!x) return; const m = ovl('', []);
-  const draw = () => { m.set(`<h3>${esc(x.n)}</h3><p class="mu sm">Estes ajustes valem só para este jogo e podem ser desfeitos quando quiser.</p><div class="exe">${esc(x.exe || 'Nenhum executável escolhido')}</div>${LGT.map(([i, t, d]) => `<div class="grow"><div><b>${t}</b><small>${d}</small></div>${swi(x.st && x.st[i], `data-lt="${i}"`)}</div>`).join('')}`, [{ t: 'Fechar', cls: 'alt', f: () => m.close() }, { t: 'Trocar .exe', cls: 'alt', f: () => exe(true) }, { t: 'Jogar', f: async () => { const r = await api.libPlay(key); if (r.ok) m.close(); else toast(r.err || 'Não foi possível abrir.', 'err'); } }]); };
-  const exe = async pick => { const r = await api.libExe(key, pick); if (r.ok) { x.exe = r.exe; x.st = r.st || x.st; draw(); } else if (r.err) toast(r.err, 'err'); };
-  draw(); if (!x.exe) exe(false);
-  m.el.addEventListener('click', async e => { const s = e.target.closest('[data-lt]'); if (!s || s.classList.contains('ld')) return; s.classList.add('ld'); const i = s.dataset.lt, r = await api.libTweak(key, i, !(x.st && x.st[i])); if (r.st) x.st = r.st; if (r.ok) toast(x.st[i] ? 'Ajuste ativado' : 'Ajuste desativado'); else toast(r.err || 'Não foi possível aplicar.', 'err'); draw(); const l = $('#lib'); if (l) l.innerHTML = libHtml(S.lst || 'Todos', (S.lq || '').toLowerCase()); });
-}
+let gameModal = async key => { const c = compOf(gOf(key) || {}); if (c) { S.gv = 'c:' + c.id; go('games'); } }; // guia de FPS do jogo
 
 // ---------- Limpeza ----------
 const HI = [['run', 'Executar', 'Comandos digitados em Win+R.'], ['typed', 'Endereços do Explorador', 'Caminhos digitados na barra do Explorador.'], ['search', 'Buscas no Explorador', 'Palavras pesquisadas nas pastas.'], ['dialogs', 'Janelas Abrir e Salvar', 'Últimas pastas usadas pelos programas.'], ['recent', 'Arquivos recentes', 'Lista de arquivos abertos. Os arquivos continuam no lugar.']];
@@ -127,13 +108,13 @@ const _go2 = go; go = function (p) {
   return r;
 };
 addEventListener('resize', () => moveInd(false));
+const lostT = g => { const l = !g.session && g.last && g.last.lost; if (l && l.length) toast(tf('Não consegui abrir de volta: {0}', l.join(', ')), 'err'); };
 const setGame = g => { if (!g || !g.conf) return; S.gm = g; const d = document.querySelector('.nd'); if (d) d.hidden = !g.session; redraw('games'); redraw('home'); };
 const _ui0 = ui2Init; ui2Init = async function () {
   Object.assign(RISK, S.risk || {});
-  api.onGame(g => { setGame(g); toast(g.session ? 'Modo Jogo ligado' : 'Modo Jogo desligado. Tudo voltou ao normal.'); });
+  api.onGame(g => { setGame(g); toast(g.session ? 'Modo Jogo ligado' : 'Modo Jogo desligado. Tudo voltou ao normal.'); lostT(g); });
   api.gameGet().then(setGame).catch(() => {}); return _ui0();
 };
-document.addEventListener('input', e => { if (e.target.id === 'lq') { S.lq = e.target.value; const l = $('#lib'); if (l) l.innerHTML = libHtml(S.lst || 'Todos', S.lq.toLowerCase()); } });
 document.addEventListener('keydown', e => {
   if ((e.key === ' ' || e.key === 'Enter') && e.target.matches && e.target.matches('.adr,.sw[tabindex]')) { e.preventDefault(); e.target.click(); }
   if (e.key === 'Escape') { const m = [...document.querySelectorAll('.mdl.on [data-mb="0"]')].pop(); if (m) m.click(); }
@@ -145,10 +126,8 @@ document.addEventListener('click', async e => {
   if (el = c('#bire')) { S.bios = null; return go('bios'); }
   if (el = c('#bigo')) { if (!S.admin) return toast('Abra o programa como administrador para usar isto.', 'err'); if (!(await modal({ title: 'Reiniciar direto na BIOS', html: '<p>O PC reinicia em 5 segundos e abre a tela da BIOS. <b>Salve seus arquivos e feche os programas antes.</b></p><p>Se usa BitLocker, tenha a chave de recuperação à mão antes de mudar TPM ou Secure Boot.</p>', ok: 'Reiniciar agora', danger: true }))) return; return say(await api.biosReboot(), 'Reiniciando em 5 segundos...'); }
   if (el = c('[data-gk]')) { const k = el.dataset.gk; return setGame(await api.gameSet({ [k]: !(S.gm && S.gm.conf[k]) })); }
-  if (el = c('#gmgo')) { const on = !!(S.gm && S.gm.session); return busy(el, async () => { const r = await (on ? api.gameEnd() : api.gameStart()); if (on) toast(r.res && !r.res.ok ? 'Uma configuração não voltou. O programa vai tentar de novo; abrir como administrador ajuda.' : 'Modo Jogo desligado. Tudo voltou ao normal.', r.res && !r.res.ok ? 'err' : ''); else toast('Modo Jogo ligado'); setGame(r); }); }
+  if (el = c('#gmgo')) { const on = !!(S.gm && S.gm.session); return busy(el, async () => { const r = await (on ? api.gameEnd() : api.gameStart()); if (on) toast(r.res && !r.res.ok ? 'Uma configuração não voltou. O programa vai tentar de novo; abrir como administrador ajuda.' : 'Modo Jogo desligado. Tudo voltou ao normal.', r.res && !r.res.ok ? 'err' : ''); else toast('Modo Jogo ligado'); setGame(r); if (on) lostT(r); }); }
   if (el = c('#gmbg')) { S.auto = await api.autoSet({ background: true }); return redraw('games'); }
-  if (el = c('[data-lst]')) { S.lst = el.dataset.lst; return redraw('games'); }
-  if (el = c('[data-lg]')) return gameModal(el.dataset.lg);
   if (el = c('#lbadd')) { const r = await api.libAdd(); if (r.ok) { const x = S.gm.conf.extra.filter(i => i.exe.toLowerCase() !== r.exe.toLowerCase()); setGame(await api.gameSet({ extra: [...x, { exe: r.exe, n: r.n }] })); await libLoad(true); toast('Jogo adicionado. O Modo Jogo também passa a reconhecer.'); } return; }
   if (el = c('[data-gu]')) return busy(el, async () => { if (say(await api.libUndo(el.dataset.gu), 'Ajustes do jogo desfeitos')) S.lib = null; S._rk = ''; await restLoad(); });
   if (el = c('[data-vu]')) return busy(el, async () => { say(await api.videoUndo(el.dataset.vu), 'Vídeo do CS2 de volta ao que era.'); S._rk = ''; await restLoad(); });

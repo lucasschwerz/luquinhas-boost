@@ -50,6 +50,7 @@
     consumer: ['Desativar Recursos ao Consumidor', 'O Windows para de instalar sozinho jogos e apps promovidos.', [P]],
     defender: ['Desativar Proteção em Tempo Real do Defender', 'Desliga a verificação de vírus enquanto você usa o PC.', [D, G]],
     fso: ['Desativar Otimizações de Tela Cheia', 'Jogos em tela cheia usam o modo exclusivo clássico.', [J, D]],
+    bgrec: ['Desativar Gravação em Segundo Plano', 'O Windows para de gravar os últimos minutos do jogo o tempo todo. A Game Bar continua funcionando.', [D, J]],
     dvr: ['Desativar Game Bar', 'Desliga a barra e a gravação em segundo plano do Xbox.', [D]],
     ipv6: ['Desativar IPv6', 'Desliga o IPv6 em todos os adaptadores.', [R]],
     notif: ['Desativar Central de Notificações', 'Desliga os avisos, a central e o calendário da barra.', [G, A]],
@@ -62,6 +63,7 @@
     // Hardware
     nvidia: ['Otimizar Configurações NVIDIA', 'Perfil global do driver: energia e textura em desempenho máximo, maior taxa de atualização, sem limite de quadros, latência baixa desligada e cache de shader de 10 GB.', [D, U, J]],
     ultimate: ['Plano de Energia: Luquinhas Boost', 'O plano mais agressivo do Windows, e o monitor nunca desliga sozinho.', [D]],
+    pmode: ['Modo de Energia para Jogos', 'Mantém o plano Equilibrado e põe o modo de energia em "Melhor desempenho". É o certo para notebook, Intel de 12ª geração em diante e Ryzen de dois chips.', [D, J]],
     hags: ['Agendamento de GPU por Hardware (HAGS)', 'A placa de vídeo cuida da própria fila de trabalho, no lugar do processador.', [D, J, U]],
     pcie: ['Latência de Energia da GPU', 'A ligação com a placa de vídeo não entra em descanso.', [D, U]],
     gamesgen: ['Agendador Multimídia', 'Dá mais prioridade de processador e placa de vídeo aos jogos no agendador do Windows.', [D, J]],
@@ -90,18 +92,18 @@
   };
   const OPT = [
     ['rec', 'RECOMENDADOS', 'star', ['bloat', 'activity', 'copilot', 'delivery', 'location', 'telemetry', 'dark', 'endtask', 'startrec', 'visualfx', 'ctxmenu', 'svcmanual', 'showext']],
-    ['ok', 'SEGURO', 'shield', ['clock24', 'taskbar', 'bsod', 'storebg', 'lockscreen', 'locktips', 'logonblur', 'recall', 's0net', 'wifisense', 'snap', 'gamemode', 'longpaths', 'winmode', 'verbose', 'setthome', 'searchbox', 'widgets', 'menudelay', 'netopt', 'ipv4', 'homegal', 'bing', 'ps7', 'utc', 'battery', 'hidden', 'seconds']],
+    ['ok', 'SEGURO', 'shield', ['clock24', 'taskbar', 'bsod', 'storebg', 'lockscreen', 'locktips', 'logonblur', 'recall', 's0net', 'wifisense', 'snap', 'gamemode', 'bgrec', 'longpaths', 'winmode', 'verbose', 'setthome', 'searchbox', 'widgets', 'menudelay', 'netopt', 'ipv4', 'homegal', 'bing', 'ps7', 'utc', 'battery', 'hidden', 'seconds']],
     ['care', 'CUIDADO', 'warn', ['xbox', 'onedrive']],
     ['lock', 'ATENÇÃO', 'lock', ['consumer', 'defender', 'fso', 'dvr', 'ipv6', 'notif', 'rdp', 'storesearch', 'teredo', 's3', 'oldstart', 'wpbt']],
   ];
   const HW = { // [abertos, bloqueados]
-    gpu: [['nvidia', 'ultimate', 'hags', 'pcie', 'gamesgen', 'ntfsmem'], []], cpu: [['gtimer', 'w32prio'], ['memint', 'parking', 'dyntick', 'ultimate']], ram: [['pagingexec', 'sysmain', 'svchost'], ['memcomp']],
+    gpu: [['nvidia', 'ultimate', 'hags', 'pcie', 'gamesgen', 'ntfsmem'], []], cpu: [['pmode', 'gtimer', 'w32prio'], ['memint', 'parking', 'dyntick', 'ultimate']], ram: [['pagingexec', 'sysmain', 'svchost'], ['memcomp']],
     input: [['mouse', 'kbrepeat', 'sticky', 'usbsusp', 'numlock', 'inputq'], []], disk: [['faststart', 'ntfs', 'storsense'], ['n83', 'hibernate', 'reserved']], timer: [[], []],
   };
   const REC = ['telemetry', 'delivery', 'ctxmenu', 'widgets', 'w32prio', 'copilot', 'endtask', 'location', 'locktips', 'netopt', 'svcmanual', 'wpbt', 'showext', 'sticky'];
   const PRESETS = [
     { id: 'rec', n: 'Recomendados', d: 'A base para o dia a dia: menos coleta de dados e menos coisa rodando à toa.', ids: REC },
-    { id: 'recgame', n: 'Recomendados + Gaming', d: 'O pacote do botão de um clique: a base mais o que mexe com jogos.', ids: [...REC, 'gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
+    { id: 'recgame', n: 'Recomendados + Gaming', d: 'A base mais o que mexe com jogos: mouse, atraso e plano de energia.', ids: [...REC, 'gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
     { id: 'recpriv', n: 'Recomendados + Privacidade', d: 'A base mais o bloqueio de histórico, Bing e apps em segundo plano.', ids: [...REC, 'activity', 'bing', 'wifisense', 'storebg', 'storesearch'] },
     { id: 'cs2', n: 'Gaming e Desempenho', d: 'Só o que pode mudar FPS ou atraso no CS2 e em outros competitivos.', ids: ['gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'w32prio', 'netopt', 'ipv4', 'visualfx', 'sticky', 'svcmanual', 'ultimate'] },
     { id: 'clean', n: 'Interface Limpa', d: 'Tira sugestões, anúncios e botões que sobram no Iniciar, na barra e no Explorador.', ids: ['startrec', 'searchbox', 'setthome', 'homegal', 'widgets', 'ctxmenu', 'showext', 'hidden', 'locktips', 'menudelay', 'logonblur'] },

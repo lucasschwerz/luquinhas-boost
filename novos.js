@@ -33,7 +33,7 @@ module.exports = function ({ fala, game, gameSend, restartExplorer, run, runx, p
     const pl = c.plays || {}; for (const g of l) { const p = pl[g.n]; if (p && p.last > g.last) g.last = p.last; g.play = p ? p.ms : 0; }
     games = l.sort((a, b) => b.last - a.last || a.n.localeCompare(b.n)); setTimeout(findExes, 300);
     const st = await twState(games.filter(g => g.exe).map(g => g.exe));
-    return games.map(({ dir, img, uri, ...g }) => ({ ...g, drive: /^[a-z]:/i.test(dir) ? dir[0].toUpperCase() : '', st: g.exe ? st[g.exe] || null : null }));
+    return games.map(({ dir, img, uri, ...g }) => ({ ...g, know: !!(g.exe && !NOEXE.test(path.basename(g.exe)) && !game.isOff(path.basename(g.exe))), drive: /^[a-z]:/i.test(dir) ? dir[0].toUpperCase() : '', st: g.exe ? st[g.exe] || null : null }));
   });
   // acha o .exe dos jogos que a loja não informa, um por vez, e ensina todos ao Modo Jogo
   async function findExes() {

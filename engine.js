@@ -2,6 +2,7 @@
 const { regTargets, restoreArgs } = require('./undo');
 const NO_SNAP = 'Não consegui guardar o valor original, então nada foi alterado.';
 
+const PLAN = i => i === 'ultimate' || i === 'pmode' ? 1 : 0;
 const nice = e => /acesso negado|access is denied|acceso denegado|0x80070005/i.test(e) ? 'O Windows protege essa configuração e não deixa programas mudarem. Nada mudou nela.' : e;
 module.exports = function ({ T, RISK, load, save, log, io }) {
   // relê o arquivo antes de gravar: outras telas também salvam nele
@@ -45,7 +46,13 @@ module.exports = function ({ T, RISK, load, save, log, io }) {
     const left = oo.reg.length || (oo.x && (typeof oo.x !== 'object' || Object.keys(oo.x).length)); // sobrou algo para o antigo cuidar?
     return { id: old.id, orig: left ? oo : null };
   }
+  // dois ajustes que escolhem o plano de energia não convivem: o que estava ligado é desfeito antes, e volta se o novo falhar
   async function enable(t) {
+    const riv = t.group && (load().applied || []).map(i => T.find(x => x.id === i)).find(x => x && x.id !== t.id && x.group === t.group); if (!riv) return turnOn(t);
+    const e = await disable(riv); if (e) return `Não consegui desfazer "${riv.n}" antes: ${e}`;
+    const r = await turnOn(t); if (r) await turnOn(riv); return r;
+  }
+  async function turnOn(t) {
     const c = load(), list = targets(t); let was = (c.applied || []).includes(t.id);
     if (was && !(c.orig || {})[t.id] && await io.state(t) === false) was = false; // marca de versão antiga que não vale mais
     let o = (c.orig || {})[t.id];
@@ -80,7 +87,7 @@ module.exports = function ({ T, RISK, load, save, log, io }) {
   }
   async function apply(ids, on) {
     const r = {}, e = {}, s = {}, many = ids.length > 1;
-    if (on) ids = [...ids].sort((a, b) => (b === 'ultimate') - (a === 'ultimate')); // o plano de energia vem antes das opções que ficam dentro dele
+    if (on) ids = [...ids].sort((a, b) => PLAN(b) - PLAN(a)); // o plano de energia vem antes das opções que ficam dentro dele
     for (const id of ids) {
       const t = T.find(x => x.id === id); if (!t) continue;
       const err = on && many && RISK[id].lv === 'r' ? 'Ajuste de risco: ative sozinho, na aba dele.' : await (on ? enable(t) : disable(t));

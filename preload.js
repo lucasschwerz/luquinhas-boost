@@ -43,4 +43,5 @@ contextBridge.exposeInMainWorld('api', {
   monList: f => r.invoke('mon:list', f), monSet: (d, h) => r.invoke('mon:set', d, h), monKeep: () => r.invoke('mon:keep'), monBack: () => r.invoke('mon:back'), monSkip: d => r.invoke('mon:skip', d), onMon: f => r.on('mon:change', (_e, d) => f(d)),
   bkSave: d => r.invoke('bk:save', d), bkOpen: () => r.invoke('bk:open'), bkGame: () => r.invoke('bk:game'),
   steam: k => r.invoke('steam', k),
+  closeList: () => r.invoke('close:list'), fpsScan: () => r.invoke('fps:scan'), fpsOpen: k => r.invoke('fps:open', k),
 });

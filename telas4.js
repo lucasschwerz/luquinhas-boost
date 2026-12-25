@@ -1,4 +1,4 @@
-// telas4.js - telas da 1.4.3: Jogos (biblioteca e página do jogo), Inicialização, Conexão, vigia de ajustes e cor do programa.
+// telas4.js - telas da 1.4.3: leitura do jogo aberto, Inicialização, Conexão, vigia de ajustes e cor do programa.
 
 // ---------- vigia de ajustes ----------
 const _warn4 = renderWarn; renderWarn = function () {
@@ -15,51 +15,8 @@ async function watchSee() {
 }
 
 // ---------- Jogos ----------
-const hrs = ms => { const m = Math.round(ms / 6e4); return m < 1 ? '' : m < 60 ? tf('{0} min', m) : tf('{0} h {1} min', Math.floor(m / 60), m % 60); };
-const GPUN = () => /nvidia|geforce|rtx|gtx/i.test((S.sys || {}).gpu || '') ? 'nv' : /amd|radeon/i.test((S.sys || {}).gpu || '') ? 'amd' : '';
-// opções de dentro do jogo que mais mexem em quadros e atraso. [título, explicação]
-const T_VS = ['V-Sync desligado', 'Ele segura os quadros e soma atraso no mouse.'], T_RX = ['NVIDIA Reflex em "Ligado + Boost"', 'Corta a fila entre processador e placa de vídeo. Vale mais que o modo de latência baixa do driver.'], T_FS = ['Tela cheia, na resolução do monitor', 'Janela sem bordas pode somar atraso em alguns PCs.'];
-const GUIDE = [
-  [/fortnite/i, [['Modo de renderização: Desempenho', 'É o que mais aumenta os quadros no Fortnite. O jogo fica com visual mais simples.'], T_RX, T_VS, ['Sombras e iluminação global desligadas', 'São os itens que mais pesam quando muita gente constrói perto.'], ['Limite de quadros: a taxa do seu monitor ou um pouco acima', 'Sem limite, a placa trabalha no máximo e a partida oscila mais.']]],
-  [/valorant/i, [['Renderização multithread ligada', 'Usa mais núcleos do processador. Costuma ser o maior ganho em PCs com 4 núcleos ou mais.'], T_RX, T_VS, ['Materiais, texturas e detalhes no baixo', 'O jogo já é leve; no baixo a imagem também fica mais limpa.'], ['Limite de quadros só nos menus e em segundo plano', 'A placa descansa fora da partida sem perder nada nela.']]],
-  [/apex legends/i, [T_RX, T_VS, ['Orçamento de textura de acordo com a memória da placa', 'Passar do que a placa tem causa engasgos.'], ['Sombras, efeitos e ragdolls no baixo', 'É o que mais pesa no meio das lutas.']]],
-  [/league of legends/i, [['Limite de quadros em 144 ou 240', 'Sem limite, o jogo gasta mais e pode ficar menos estável.'], T_VS, ['Sombras desligadas', 'O maior ganho nas lutas de equipe, principalmente em PC mais antigo.']]],
-  [/rocket league/i, [T_VS, ['Limite de quadros sem limite ou bem acima do monitor', 'Quanto mais quadros, menor o atraso do controle.'], ['Desfoque de movimento e clima desligados', 'A bola fica mais fácil de seguir.']]],
-  [/rainbow six|siege/i, [T_RX, T_VS, ['Escala de renderização em 100%', 'Abaixo disso, os inimigos longe ficam borrados.'], ['Sombras e reflexos no baixo ou médio', 'Sombras muito baixas escondem a sombra dos inimigos.']]],
-  [/pubg/i, [T_VS, ['Escala de renderização em 100', 'Mexer nela borra quem está longe.'], ['Sombras, efeitos e vegetação no muito baixo', 'Mais quadros e menos lugar para alguém se esconder.'], ['Texturas e anti-aliasing no médio ou alto', 'Pesam pouco e ajudam a enxergar de longe.']]],
-  [/overwatch/i, [T_RX, T_VS, ['Escala de renderização fixa em 100%', 'No automático, a nitidez muda no meio da luta.'], ['Sombras e reflexos desligados', 'São os que mais pesam nas lutas de equipe.']]],
-  [/ea sports fc|^fc ?2\d|fifa/i, [T_VS, ['Mechas de cabelo desligadas', 'É o item mais pesado e quase não aparece durante o jogo.'], ['Escala dinâmica de resolução desligada', 'Evita que a imagem borre em lances rápidos.']]],
-  [/roblox/i, [['Qualidade gráfica no manual', 'No automático ela muda sozinha no meio do jogo.'], ['Taxa máxima de quadros igual à do monitor', 'Fica nas configurações do próprio Roblox. O padrão é 60.']]],
-  [/minecraft/i, [['Distância de renderização entre 8 e 12', 'É o que mais pesa no processador.'], T_VS, ['Máximo de quadros um pouco acima do monitor', 'Sem limite, a placa esquenta à toa.']]],
-];
-const GDEF = [T_VS, T_FS, ['Sombras primeiro, texturas por último', 'Sombras pesam muito e quase não ajudam. Texturas só pesam se a memória da placa encher.'], ['Reflex ou Anti-Lag ligado, se o jogo tiver', 'Corta a fila entre processador e placa de vídeo.']];
-const gKey = () => S.gv && S.gv.startsWith('g:') ? S.gv.slice(2) : null, gOf = k => (S.lib || []).find(x => x.key === k);
-const pgMode = PG.games;
-PG.games = () => {
-  if (S.gv === 'mode') return pgMode(); const k = gKey(); if (k && gOf(k)) return gamePage(gOf(k)); if (k) S.gv = null;
-  const g = S.gm || { conf: { extra: [] } }, s = g.session, l = S.lib, stores = l ? ['Todos', ...new Set(l.map(x => x.store))] : [], f = S.lst && stores.includes(S.lst) ? S.lst : 'Todos';
-  return head('game', 'Jogos', 'Clique em um jogo para abrir, ajustar e ver o que melhora ele', `<span class="lab"><button class="obtn" id="lbre" title="Procurar de novo" aria-label="Procurar de novo">${ico('refresh')}</button><button class="obtn" id="lbadd">${ico('plus')}Adicionar jogo</button></span>`)
-    + `<div class="card gmb st ${s ? 'on' : ''}"><span class="ptile">${ico('bolt')}</span><div class="gmt"><b>${s ? (s.name ? tf('Modo Jogo ligado: {0}', esc(s.name)) : 'Modo Jogo ligado') : 'Modo Jogo'}</b><small>${s ? 'Tudo volta ao que era quando o jogo fechar.' : 'Energia no máximo e programas de fundo atrás do jogo, só enquanto você joga.'}</small></div><span class="lab"><span>Ligar sozinho quando um jogo abrir</span>${swi(g.conf.auto, 'data-gk="auto"')}</span><button class="btn alt sm" data-gv="mode">Configurar</button>${s ? '<button class="btn sm" id="gmgo">Desligar</button>' : ''}</div>`
-    + (!l ? '<div class="big">Procurando seus jogos...</div>' : `<div class="opbar st gfl"><label class="osr">${ico('search')}<input id="lq" placeholder="Buscar jogo..." value="${esc(S.lq || '')}"></label><span class="osp"></span><div class="chips" style="margin:0">${stores.map(x => `<button class="chip ${x === f ? 'on' : ''}" data-lst="${esc(x)}">${esc(x)}<em>${x === 'Todos' ? l.length : l.filter(y => y.store === x).length}</em></button>`).join('')}</div></div><div class="lib" id="lib">${libHtml(f, (S.lq || '').toLowerCase())}</div>`);
-};
+const gOf = k => (S.lib || []).find(x => x.key === k), gFor = id => (S.lib || []).find(x => (compOf(x) || {}).id === id), gKey = () => S.gv && S.gv.startsWith('c:') ? (gFor(S.gv.slice(2)) || {}).key || null : null;
 const gRow = (t, d, c) => `<div class="srw"><div><b>${t}</b><small>${d}</small></div><div class="src">${c}</div></div>`;
-function gamePage(x) {
-  const i = S.gi && S.gi.key === x.key ? S.gi : null, c = S.cov && S.cov[x.key], s = S.gm && S.gm.session, isCs = x.app === '730', dk = (S.dsk || []).find(d => d.l.includes(x.drive)), size = (i && i.size) || x.size;
-  const hdd = dk && /hdd/i.test(dk.m), low = i && i.total && i.free / i.total < .1, tips = (GUIDE.find(([r]) => r.test(x.n)) || [0, GDEF])[1].filter(t => t !== T_RX || GPUN() !== 'amd');
-  const meta = [tg(x.store, '', 'grid4'), size > 5e7 ? tg(fmtG(size), 'n', 'disk') : '', x.last || (i && i.last) ? tg(tf('Jogado em {0}', new Date(Math.max(x.last, (i && i.last) || 0)).toLocaleDateString(LOC())), 'n', 'clock') : '', i && i.ms ? tg(tf('{0} de jogo', hrs(i.ms)), 'n', 'play') : ''].join('');
-  const chks = [
-    dk ? (hdd ? ['y', 'Está em um HD', 'Carrega devagar e pode engasgar ao trocar de área. Num SSD melhora bastante.'] : ['g', 'Está em um SSD', 'Bom para carregar rápido e sem engasgos.']) : null,
-    i && i.total ? (low ? ['y', tf('Pouco espaço no disco {0}: {1} livres', x.drive, fmtG(i.free)), 'Com menos de 10% livre, atualizações do jogo falham e o SSD fica mais lento.'] : ['g', tf('{0} livres no disco {1}', fmtG(i.free), x.drive), 'Espaço de sobra para as atualizações do jogo.']) : null,
-    S.tst ? (S.tst.ultimate === true || S.tst.power === true ? ['g', 'Plano de energia em desempenho', 'O processador não baixa o clock no meio da partida.'] : ['n', 'Plano de energia comum', 'O Modo Jogo troca só enquanto você joga.']) : null].filter(Boolean);
-  return `<div class="opH st"><div class="opT"><button class="ibk" data-bk="games" title="Voltar" aria-label="Voltar">${ico('back')}</button><div><h1>${esc(x.n)}</h1><p class="mu">O que dá para fazer por este jogo</p></div></div></div>`
-    + `<div class="bhero hx1 gph st"><span class="cv">${c ? `<img src="${c.u}" class="${c.kind === 'icon' ? 'ic' : ''}" alt="">` : `<b>${esc(x.n[0])}</b>`}</span><div class="bhx"><div class="meta">${meta}</div><h2>${s ? 'Modo Jogo ligado' : 'Jogue com o PC focado'}</h2><p>${s ? 'O PC já está preparado. Tudo volta ao que era quando o jogo fechar.' : 'O programa põe a energia no máximo, deixa navegadores e lojas atrás do jogo e abre ele. Ao fechar, tudo volta como estava.'}</p><div class="acts">${s ? `<button class="btn" data-gpl="0">${ico('play')}Abrir jogo</button>` : `<button class="btn" data-gpl="1">${ico('play')}Preparar e jogar</button><button class="obtn" data-gpl="0">Só abrir</button>`}<button class="obtn" id="gfold">${ico('folder')}Abrir pasta</button></div></div></div>`
-    + `<div class="g2 mtop gpg"><div><div class="card sgr st"><h3 class="gh">Só para este jogo</h3>`
-    + gRow('Reconhecer no Modo Jogo', i && !i.exe ? 'Escolha o .exe do jogo primeiro.' : 'O Modo Jogo automático liga quando este jogo abrir.', swi(i && i.know && !i.off, 'data-gmo'))
-    + LGT.map(([id, t, d]) => gRow(t, d, swi(x.st && x.st[id], `data-gt="${id}"`))).join('')
-    + `<div class="exe">${esc(x.exe || (S.giB ? 'Procurando o executável...' : 'Nenhum executável escolhido'))}</div><button class="btn alt sm" id="gexe">Trocar .exe</button></div></div>`
-    + `<div>${isCs ? `<div class="card sgr st"><h3 class="gh">Dentro do jogo</h3><p class="sub1">A aba CS2 tem a autoexec, a mira e as opções de inicialização.</p><button class="btn alt sm" data-go="cs2" style="margin:12px 0 14px">Abrir a aba CS2</button></div>` : `<div class="card sgr st"><h3 class="gh">Dentro do jogo</h3><p class="sub1">O que mais mexe em quadros e atraso. Você muda no menu do próprio jogo.</p>${tips.map(([t, d]) => `<div class="gtp"><span class="gdt">${ico('check')}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`}`
-    + (chks.length ? `<div class="card sgr st mtop"><h3 class="gh">Neste PC</h3>${chks.map(([lv, t, d]) => `<div class="gtp"><span class="gdt ${lv}">${ico(lv === 'y' ? 'warn' : lv === 'g' ? 'check' : 'info')}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>` : '') + '</div></div>';
-}
 async function gameLoad(k) {
   if (S.giB === k || (S.gi && S.gi.key === k)) return; S.giB = k; const x = gOf(k); if (!x) return;
   const paint = i => { S.gi = { ...i, key: k }; if (gKey() === k) redraw('games'); };
@@ -158,12 +115,9 @@ document.addEventListener('click', async e => {
   if (el = c('#lbre')) { S.gi = null; return busy(el, async () => { await libLoad(true); toast(S.lib.length === 1 ? '1 jogo encontrado' : tf('{0} jogos encontrados', S.lib.length)); }); }
   const k = gKey();
   if (el = c('[data-gpl]')) { const b = el.dataset.gpl === '1'; return busy(el, async () => { const r = await api.libPlay(k, b); say(r, b ? 'PC pronto. Abrindo o jogo...' : 'Abrindo o jogo...'); }); }
-  if (c('#gfold')) return api.libFolder(k);
   if (c('#gexe')) { const x = gOf(k), r = await api.libExe(k, true); if (r.ok) { x.exe = r.exe; x.st = r.st || {}; S.gi = null; return go('games'); } if (r.err) toast(r.err, 'err'); return; }
-  if (el = c('[data-gmo]')) { const i = S.gi, on = !(i && i.know && !i.off), r = await api.libMode(k, on); if (say(r, on ? 'O Modo Jogo reconhece este jogo' : 'O Modo Jogo vai ignorar este jogo')) { S.gi = null; await gameLoad(k); } return; }
   if (el = c('[data-gt]')) { if (el.classList.contains('ld')) return; const x = gOf(k), i = el.dataset.gt; el.classList.add('ld'); const r = await api.libTweak(k, i, !(x.st && x.st[i])); if (r.st) x.st = r.st; if (r.ok) toast(x.st[i] ? 'Ajuste ativado' : 'Ajuste desativado'); else toast(r.err || 'Não foi possível aplicar.', 'err'); return redraw('games'); }
   if (el = c('[data-sts]')) return el.classList.contains('ld') ? 0 : staSet(el.dataset.sts, el); if (c('#stgo')) return staMany(); if (el = c('#stre')) return busy(el, () => staLoad(true));
   if (el = c('[data-ngo]')) return netGo(el.dataset.ngo === '1'); if (c('#nstop')) return api.netStop();
   if (el = c('[data-thx]')) return setHex(el.dataset.thx, true); if (c('#thsv')) { const h = themeHex(S.theme), l = myCols().filter(x => x !== h); setCols([h, ...l]); toast('Cor guardada'); return redraw('cfg'); }
 });
-gameModal = async key => { S.gv = 'g:' + key; go('games'); };

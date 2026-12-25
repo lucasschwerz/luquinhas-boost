@@ -235,8 +235,8 @@ const savePrefs=()=>{try{localStorage.setItem('lb',JSON.stringify({nick:S.nick||
 function toast(m,t){const e=document.createElement('div');e.className='tt '+(t||'');e.textContent=tr(m);$('#toast').append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),300)},2600)}
 function count(el,to){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 async function busy(b,fn){b.classList.add('ld');b.disabled=true;try{return await fn()}finally{b.classList.remove('ld');b.disabled=false}}
-// só ajustes verdes de desempenho que servem para este PC: ninguém precisa abrir mão de proteção ou de função para chegar a 100%
-const lvlSet=()=>CAT.PRESETS[1].ids.map(i=>S.tweaks.find(t=>t.id===i)).filter(t=>t&&!(S.tcp&&S.tcp[t.id]));
+// o que o botão de FPS escolhe para este PC, menos o que ele não aceita
+const lvlSet=()=>fpsPack().ids.map(i=>S.tweaks.find(t=>t.id===i)).filter(t=>t&&!(S.tcp&&S.tcp[t.id]));
 const lvl=()=>{const l=lvlSet();return l.length?Math.round(l.filter(t=>S.applied.has(t.id)).length/l.length*100):0};
 const PG={
 home(){const s=S.sys||{},ram=s.memType?`${s.ram} GB ${s.memType}`:`${s.ram} GB`,mhz=s.memMHz?`${s.memMHz} MHz`+(s.memRated&&s.memRated>s.memMHz*1.03?` (nominal ${s.memRated} MHz)`:''):'Frequência não informada';
@@ -390,4 +390,4 @@ window.addEventListener('DOMContentLoaded',async()=>{S=await api.init();S.applie
  renderNav();renderLang();
  renderWarn();ui2Init();
  S.upAt=Date.now();$('#ver').textContent='V.'+S.ver;go('home');setTimeout(()=>{const s=$('#splash');s.classList.add('out');setTimeout(()=>s.remove(),700)},Math.max(500,2500-(Date.now()-(window.__t0||0))));api.update().then(u=>{if(u){S.upd=u;renderWarn()}})});
-</script><script src="ui2.js"></script><script src="ui3.js"></script><script src="idiomas.js"></script><link rel="stylesheet" href="telas.css"><script src="catalogo.js"></script><script src="telas.js"></script><script src="telas2.js"></script><script src="telas3.js"></script><script src="telas4.js"></script><script src="miras.js"></script><script src="telas5.js"></script><script src="opcoes.js"></script><script src="telas6.js"></script></body></html>
+</script><script src="fps.js"></script><script src="ui2.js"></script><script src="ui3.js"></script><script src="idiomas.js"></script><link rel="stylesheet" href="telas.css"><script src="catalogo.js"></script><script src="telas.js"></script><script src="telas2.js"></script><script src="telas3.js"></script><script src="telas4.js"></script><script src="miras.js"></script><script src="telas5.js"></script><script src="opcoes.js"></script><script src="telas6.js"></script><script src="guias.js"></script><script src="telas7.js"></script></body></html>

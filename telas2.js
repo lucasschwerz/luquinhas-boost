@@ -23,21 +23,24 @@ const sels = (lv, star, rb) => `<div class="rsels">${sel(lv)}${star ? `<span cla
 const tagsH = c => `<div class="tags">${c.map(x => `<span class="tag">${x}</span>`).join('')}</div>`;
 card = function (t) {
   const st = S.tst ? S.tst[t.id] : S.applied.has(t.id) ? true : null, on = st === true, cp = S.tcp && S.tcp[t.id];
-  return `<div class="card tw st ${on ? 'on' : ''}${cp ? ' dis' : ''}">${tagsH(t.c)}<b class="twt">${esc(t.n)}</b><p>${esc(t.d)}</p>${cp ? `<p class="inc">${esc(cp)}</p>` : ''}${sels(t.lv, t.star, t.reboot)}<div class="tf"><button class="ib" data-mk="${t.id}" title="Adicionar a um preset" aria-label="Adicionar a um preset">${ico('mark')}</button><button class="ib" data-dg="${t.id}" title="O que você ganha e perde" aria-label="O que você ganha e perde">${ico('info')}</button><span></span><em class="state">${on ? 'Ativo' : 'Ativar'}</em><div class="sw ${on ? 'on' : ''}" data-id="${t.id}" role="switch" tabindex="0" aria-checked="${on}" aria-label="${esc(t.n)}"></div></div></div>`;
+  return `<div class="card tw st ${on ? 'on' : ''}${cp ? ' dis' : ''}">${tagsH(t.c)}<b class="twt">${esc(t.n)}</b><p>${esc(t.d)}</p>${cp ? `<p class="inc">${esc(cp)}</p>` : avd()[t.id] ? `<p class="inc nh">${esc(tr(avd()[t.id]))}</p>` : ''}${sels(t.lv, t.star, t.reboot)}<div class="tf"><button class="ib" data-mk="${t.id}" title="Adicionar a um preset" aria-label="Adicionar a um preset">${ico('mark')}</button><button class="ib" data-dg="${t.id}" title="O que você ganha e perde" aria-label="O que você ganha e perde">${ico('info')}</button><span></span><em class="state">${on ? 'Ativo' : 'Ativar'}</em><div class="sw ${on ? 'on' : ''}" data-id="${t.id}" role="switch" tabindex="0" aria-checked="${on}" aria-label="${esc(t.n)}"></div></div></div>`;
 };
-const actCard = id => { const [n, d, c] = CAT.TXT[id], a = CAT.ACT[id]; return `<div class="card tw st">${tagsH(c)}<b class="twt">${n}</b><p>${d}</p>${sels(a.lv, a.star)}<div class="tf"><button class="ib" data-ai1="${id}" title="O que você ganha e perde" aria-label="O que você ganha e perde">${ico('info')}</button><span></span><button class="btn sm" data-act="${id}">Aplicar</button></div></div>`; };
+const actCard = id => { const [n, d, c] = CAT.TXT[id], a = CAT.ACT[id]; return `<div class="card tw st">${tagsH(c)}<b class="twt">${n}</b><p>${d}</p>${avd()[id] ? `<p class="inc nh">${esc(tr(avd()[id]))}</p>` : ''}${sels(a.lv, a.star)}<div class="tf"><button class="ib" data-ai1="${id}" title="O que você ganha e perde" aria-label="O que você ganha e perde">${ico('info')}</button><span></span><button class="btn sm" data-act="${id}">Aplicar</button></div></div>`; };
 const anyCard = id => { if (CAT.ACT[id]) return actCard(id); const t = byId(id); return t ? card(t) : ''; };
 const ACTX = { bloat: ['Remover Bloatware do Windows', '<p>Você vê a lista do que está instalado e marca só o que quer tirar. Nada sai sem você confirmar.</p><p>Dá para reinstalar qualquer um pela Microsoft Store.</p>'], xbox: ['Remover Apps de Gaming', '<p>Remove o app <b>Xbox</b> e a <b>Xbox Game Bar</b>.</p><p><b>Você perde</b>: Game Pass pelo app, gravação com Win+G e jogos da loja que abrem pelo app Xbox. O login do Xbox usado por Minecraft e outros continua.</p><p>Se depois aparecer um aviso sobre "ms-gamingoverlay" ao abrir um jogo, ative também "Desativar Game Bar". Para voltar, reinstale o app Xbox pela Microsoft Store.</p>'] };
 const lockBox = (n, k) => `<div class="card lock st"><span class="ptile">${ico('lock')}</span><div><b>Otimizações bloqueadas</b><span class="sub1">${n === 1 ? 'Um ajuste que pode' : `${n} ajustes que podem`} causar instabilidade ou tirar funções do Windows. Desbloqueie só se souber o que está fazendo.</span></div><button class="btn alt" data-unlk="${k}">${ico('unlock')}Desbloquear</button></div>`;
 
 // ---------- Ajustes ----------
-const CATG = ['Todos', 'Geral', 'Aparência', 'Desempenho', 'Privacidade', 'Rede', 'Jogos'], P1 = CAT.PRESETS.find(p => p.id === 'recgame');
+const CATG = ['Todos', 'Geral', 'Aparência', 'Desempenho', 'Privacidade', 'Rede', 'Jogos'];
 const pOn = p => p.ids.filter(i => S.applied.has(i)).length;
 const optL = () => { const q = (S.q || '').toLowerCase(), f = S.cat && CATG.includes(S.cat) ? S.cat : 'Todos'; return i => { const x = CAT.TXT[i]; return (f === 'Todos' || x[2].includes(f)) && (x[0] + ' ' + x[1]).toLowerCase().includes(q); }; };
+const KTAG = { x3d2: 'Ryzen X3D de dois chips', duo: 'Ryzen de dois chips', hyb: 'Intel com dois tipos de núcleo', uni: '' };
+const pcTags = () => { const p = prof(); return [p.lap ? tg('Notebook', 'n', 'mon') : '', KTAG[p.kind] ? tg(KTAG[p.kind], 'n', 'chip') : '', p.gpu ? tg(esc(p.gpu.replace(/^(NVIDIA|AMD) /, '')), 'n', 'gpu') : ''].join(''); };
+const ponTag = () => { const l = lvlSet(), k = l.filter(t => S.applied.has(t.id)).length; return tg(`${k} de ${l.length} já ativos`, k === l.length ? 'g' : 'y', k === l.length ? 'check' : 'bolt'); };
 PG.opt = () => {
   const cnt = c => c === 'Todos' ? CAT.optIds.length : CAT.optIds.filter(i => CAT.TXT[i][2].includes(c)).length; if (!CATG.includes(S.cat)) S.cat = 'Todos';
   return head('bolt', 'Ajustes', 'Mude o comportamento do Windows, um ajuste por vez ou em grupo')
-    + heroB('OTIMIZAÇÃO RÁPIDA', 'Otimize o Windows com 1 clique', 'Reúne os ajustes recomendados para jogos. A lista aparece antes, com o que cada um muda, e você tira o que não quiser.', tg(`${P1.ids.length} ajustes`, '', 'bolt') + tg(P1.n, 'n', 'star') + `<span id="pon">${tg(`${pOn(P1)} de ${P1.ids.length} já ativos`, 'g', 'check')}</span>`, `<button class="btn" id="rec">${ico('bolt')}Otimizar com 1 clique</button><button class="obtn" id="allp">Ver todos os presets</button>`, 'bolt')
+    + heroB('MAIS FPS NOS JOGOS', 'Só o que dá FPS de verdade', 'O programa olha o seu processador, a sua placa e a sua memória e escolhe o que rende neste PC. Aparência, privacidade e o resto continuam na lista abaixo.', pcTags() + `<span id="pon">${ponTag()}</span>`, `<button class="btn" id="rec">${ico('bolt')}Ver e ativar</button><button class="obtn" id="allp">Ver todos os presets</button>`, 'bolt')
     + `<div class="opbar b2 st"><b class="obt">Todos os Ajustes</b>${dd('cat', S.cat, CATG.map(c => [c, c, cnt(c)]))}<label class="osr">${ico('search')}<input id="q" placeholder="Buscar por nome ou descrição..." value="${esc(S.q || '')}"></label><span class="obc" id="obc"></span></div><div id="grid"></div>`;
 };
 FN.cat = v => { S.cat = v; grid(); };
@@ -54,7 +57,7 @@ function syncCards() {
 }
 const calm = f => { f(); document.querySelectorAll('#view .st').forEach(e => e.classList.add('np')); };
 afterTw = function () {
-  if (page === 'opt') { if (!syncCards()) calm(grid); const a = $('#pon'); if (a) a.innerHTML = tg(`${pOn(P1)} de ${P1.ids.length} já ativos`, 'g', 'check'); } else if (page === 'hw') { if (!syncCards()) calm(hwGrid); } else redraw(page);
+  if (page === 'opt') { if (!syncCards()) calm(grid); const a = $('#pon'); if (a) a.innerHTML = ponTag(); } else if (page === 'hw') { if (!syncCards()) calm(hwGrid); } else redraw(page);
 };
 
 // ---------- presets ----------
@@ -163,15 +166,6 @@ async function oneClean(btn) { // uma tela só, com os três grupos, antes de ap
     toast(bad.length ? `Parte não terminou: ${bad.join(', ')}` : `Pronto! ${fmtB(fr)} liberados do disco`, bad.length ? 'err' : ''); S.cscan = S.regs = S.rgS = null; await actLoad();
   }); redraw('clean');
 }
-
-// ---------- Jogos ----------
-const gm0 = PG.games;
-PG.games = () => {
-  const g = S.gm || { conf: { extra: [] }, games: [] }, s = g.session, l = S.lib;
-  if (S.gv === 'mode') { const h = gm0(), i = h.indexOf('<div class="osec st">'); return backBar('games', 'Modo Jogo', 'Prepara o PC quando o jogo abre e devolve tudo quando ele fecha', `<span class="stp ${s ? 'ok' : 'idle'}"><i></i>${s ? 'Ligado' : g.conf.auto ? 'Esperando um jogo' : 'Desligado'}</span>`) + h.slice(h.indexOf('<div class="bhero'), i); }
-  if (S.gv === 'lib') { const h = gm0(), i = h.indexOf('<div class="osec st">'); return backBar('games', 'Jogos', l ? (l.length === 1 ? '1 jogo encontrado' : `${l.length} jogos encontrados`) : 'Procurando...', `<button class="obtn" id="lbadd">${ico('plus')}Adicionar jogo</button>`) + h.slice(h.indexOf('</div>', i) + 6); }
-  return head('game', 'Jogos', 'Sua biblioteca de jogos e o Modo Jogo') + `<div class="g2 gbig">${bigCard('data-gv="lib"', 'grid4', 'Jogos', l ? (l.length === 1 ? '1 jogo' : `${l.length} jogos`) : 'Procurando...', 'Os jogos da Steam, da Epic, da Riot e os que você adicionar, com capa e ajustes só para cada um: tela cheia, escala de DPI e placa de vídeo.', `<span class="gcv">${l ? l.slice(0, 4).map(x => S.cov && S.cov[x.key] ? `<img src="${S.cov[x.key].u}" alt="">` : `<i>${esc(x.n[0])}</i>`).join('') : ''}</span>`)}${bigCard('data-gv="mode"', 'bolt', 'Modo Jogo', s ? 'Ligado' + (s.name ? ': ' + esc(s.name) : '') : g.conf.auto ? 'Liga sozinho com o jogo' : 'Desligado', 'Enquanto você joga, põe a energia no máximo e deixa navegadores e lojas atrás do jogo. Ao fechar, tudo volta como estava.', s ? tg('Ligado agora', 'g', 'check') : tg('Desligado', 'n'))}</div>`;
-};
 
 // ---------- Drivers ----------
 const DG = [['video', 'Vídeo', 'gpu'], ['audio', 'Áudio', 'audio'], ['net', 'Rede', 'net'], ['bt', 'Bluetooth', 'bt'], ['sys', 'Chipset e sistema', 'chip'], ['per', 'Periféricos e armazenamento', 'usb'], ['sec', 'Segurança', 'shield']];
