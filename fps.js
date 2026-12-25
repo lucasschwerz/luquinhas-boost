@@ -101,10 +101,11 @@
     if (f.hz) { if (f.hz >= 3000) add('mouse', f.hz >= 6000 ? 'bad' : 'warn', ['O mouse envia cerca de {0} sinais por segundo', f.hz], 'Cada sinal passa pelo processador. Em um teste pesado no CS2, os piores momentos caíram perto de 16% a 8000 Hz e 6% a 4000 Hz. Em processador fraco, dá para sentir.', 'No programa do mouse, use 1000 ou 2000 Hz.'); else add('mouse', 'ok', ['Mouse em cerca de {0} Hz', f.hz], 'Se o programa do mouse mostrar um número maior, vale o dele: o Windows às vezes junta sinais.'); }
     const R = { bad: 0, warn: 1, ask: 2, ok: 3 }; return o.map((x, i) => [x, i]).sort((a, b) => R[a[0].lv] - R[b[0].lv] || a[1] - b[1]).map(x => x[0]);
   }
-  // taxa do mouse a partir dos instantes (ms) de cada sinal. Usa o trecho mais rápido: ninguém mexe o mouse rápido o tempo todo
+  // taxa do mouse a partir dos instantes (ms) de cada sinal. Usa o trecho mais rápido: ninguém mexe o mouse rápido o tempo todo.
+  // O Windows marca o instante de milissegundo em milissegundo, então vários sinais com o mesmo instante são normais e contam
   const STEP = [125, 250, 500, 1000, 2000, 4000, 8000];
   function mouseHz(ts) {
-    const t = [...new Set(ts)].sort((a, b) => a - b); if (t.length < 60) return null; const W = 200; let best = 0, j = 0;
+    const t = [...ts].sort((a, b) => a - b); if (t.length < 60) return null; const W = 200; let best = 0, j = 0;
     for (let i = 0; i < t.length; i++) { while (t[i] - t[j] > W) j++; if (t[i] - t[0] >= W) best = Math.max(best, (i - j) / W * 1000); }
     if (!best) return null; return STEP.reduce((a, b) => Math.abs(Math.log(b / best)) < Math.abs(Math.log(a / best)) ? b : a);
   }

@@ -2463,7 +2463,7 @@ const IDIOMAS = {
   "Testar a taxa do mouse": ["Test your mouse polling rate","Probar la tasa del ratón"],
   "O Windows não informa a taxa, então o programa mede o movimento.": ["Windows does not report the rate, so the app measures the movement.","Windows no informa la tasa, así que el programa mide el movimiento."],
   "Mexa o mouse rápido aqui dentro": ["Move the mouse fast in here","Mueve el ratón rápido aquí dentro"],
-  "Em círculos, sem parar, até a barra encher": ["In circles, without stopping, until the bar fills up","En círculos, sin parar, hasta que se llene la barra"],
+  "Em círculos, sem parar, até a barra encher. O ponteiro some por alguns segundos": ["In circles, without stopping, until the bar fills up. The pointer disappears for a few seconds","En círculos, sin parar, hasta que se llene la barra. El puntero desaparece unos segundos"],
   "O que está tirando quadros sem você ver": ["What is costing you frames without you noticing","Lo que está quitando fotogramas sin que lo veas"],
   "O programa mede o uso do PC por alguns segundos. Não muda nada.": ["The app measures PC usage for a few seconds. It does not change anything.","El programa mide el uso del PC durante unos segundos. No cambia nada."],
   "1 ladrão de FPS encontrado": ["1 FPS thief found","1 ladrón de FPS encontrado"],

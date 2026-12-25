@@ -41,6 +41,7 @@ test('ladrões: acha cada um', () => {
 });
 test('taxa do mouse', () => {
   const mk = hz => Array.from({ length: hz * 2 }, (_, i) => Math.round(i * 1e4 / hz) / 10); for (const h of [125, 500, 1000, 2000, 4000, 8000]) assert.equal(FPS.mouseHz(mk(h)), h); assert.equal(FPS.mouseHz([1, 2, 3]), null); assert.equal(FPS.mouseHz([]), null);
+  assert.equal(FPS.mouseHz(mk(8000).map(Math.floor)), 8000, 'instantes repetidos contam: o Windows arredonda para milissegundo');
   assert.equal(FPS.mouseHz([...mk(1000).map(x => x + 5000), ...Array.from({ length: 40 }, (_, i) => i * 50)]), 1000, 'usa o trecho mais rápido');
 });
 test('antes e depois: lê os resultados', () => {

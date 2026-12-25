@@ -79,7 +79,7 @@ async function detGo() {
   try { const [f, m] = await Promise.all([api.fpsScan(), api.monList(true).catch(() => null)]); if (!f.ok) { toast(f.err || 'Não foi possível concluir.', 'err'); return; } if (m && m.list) { S.mon = m; } S.detF = { ...f, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } catch { toast('Não foi possível concluir.', 'err'); } finally { S.detB = 0; if (page === 'games' && S.gv === 'det') { redraw('games'); } }
 }
 const detCalc = () => { S.det = S.detF ? FPS.thieves({ ...S.detF, hz: S.mhz }, prof()) : null; };
-const mBox = () => `<div class="card sgr st mtop msb"><div class="srw"><div><b>Testar a taxa do mouse</b><small><span>${S.mhz ? tf('Última medida: cerca de {0} Hz.', S.mhz) : 'Mouse em 4000 ou 8000 Hz pode tirar FPS em jogo que depende do processador.'}</span> O Windows não informa a taxa, então o programa mede o movimento.</small></div><div class="src"><button class="btn alt sm" id="msgo">${S.mhz ? 'Testar de novo' : 'Testar o mouse'}</button></div></div><div class="msp" id="msp" hidden><b>Mexa o mouse rápido aqui dentro</b><small>Em círculos, sem parar, até a barra encher</small><i><u></u></i></div></div>`;
+const mBox = () => `<div class="card sgr st mtop msb"><div class="srw"><div><b>Testar a taxa do mouse</b><small><span>${S.mhz ? tf('Última medida: cerca de {0} Hz.', S.mhz) : 'Mouse em 4000 ou 8000 Hz pode tirar FPS em jogo que depende do processador.'}</span> O Windows não informa a taxa, então o programa mede o movimento.</small></div><div class="src"><button class="btn alt sm" id="msgo">${S.mhz ? 'Testar de novo' : 'Testar o mouse'}</button></div></div><div class="msp" id="msp" hidden><b>Mexa o mouse rápido aqui dentro</b><small>Em círculos, sem parar, até a barra encher. O ponteiro some por alguns segundos</small><i><u></u></i></div></div>`;
 function detPage() {
   const l = S.det, run = S.detB, by = k => (l || []).filter(i => i.lv === k), bad = by('bad'), w = by('warn'), a = by('ask'), ok = by('ok');
   return backBar('games', 'Ladrões de FPS', 'O que está tirando quadros sem você ver', l && !run ? `<button class="obtn" id="dtgo">${ico('refresh')}Procurar de novo</button>` : '')
@@ -91,8 +91,10 @@ function detPage() {
 function mouseGo() {
   const b = $('#msp'); if (!b) return; b.hidden = false; $('#msgo').disabled = true; b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const ts = [], bar = b.querySelector('u'); let t0 = 0, end = 0;
   const ev = 'onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove', mv = e => { if (e.pointerType !== 'mouse') return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const x of l.length ? l : [e]) ts.push(x.timeStamp); if (!t0) t0 = performance.now(); };
-  const stop = () => { if (end) return; end = 1; b.removeEventListener(ev, mv); clearInterval(iv); clearTimeout(lim); S.mhz = FPS.mouseHz(ts); if (!S.mhz) { toast('Não deu para medir. Mexa mais rápido e tente de novo.', 'err'); } detCalc(); if (page === 'games' && S.gv === 'det') redraw('games'); };
-  b.addEventListener(ev, mv); const iv = setInterval(() => { if (!b.isConnected) return stop(); const k = t0 ? Math.min(1, (performance.now() - t0) / 3000) : 0; bar.style.width = k * 100 + '%'; if (k >= 1) stop(); }, 60), lim = setTimeout(stop, 15000);
+  // com o ponteiro preso, o Windows entrega cada sinal do mouse separado; solto, ele junta os que chegam perto. Se não der para prender, mede solto
+  const lock = () => { try { const p = b.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => {}); } catch {} }; lock();
+  const stop = () => { if (end) return; end = 1; if (document.pointerLockElement) document.exitPointerLock(); b.removeEventListener(ev, mv); clearInterval(iv); clearTimeout(lim); S.mhz = FPS.mouseHz(ts); if (!S.mhz) { toast('Não deu para medir. Mexa mais rápido e tente de novo.', 'err'); } detCalc(); if (page === 'games' && S.gv === 'det') redraw('games'); };
+  b.addEventListener(ev, mv); const iv = setInterval(() => { if (!b.isConnected) return stop(); const k = t0 ? Math.min(1, (performance.now() - t0) / 3000) : 0; bar.style.width = k * 100 + '%'; if (k >= 1) stop(); }, 60), lim = setTimeout(stop, 10000);
 }
 async function thiefFix(el) {
   const i = (S.det || []).find(x => x.id === el.dataset.tfx); if (!i || !i.fix) return; const k = i.fix.k;
