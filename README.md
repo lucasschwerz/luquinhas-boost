@@ -8,7 +8,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **Análise do PC:** só lê. Dá uma nota e mostra o que ainda vale melhorar.
 - **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.
-- **Ajustes:** 55 ajustes do Windows com selo Seguro, Cuidado ou Arriscado, estrela nos recomendados e presets prontos ou seus. O botão de informação mostra o que você ganha e o que perde. Os mais delicados ficam bloqueados até você pedir.
+- **Ajustes:** 56 ajustes do Windows com selo Seguro, Cuidado ou Arriscado, estrela nos recomendados e presets prontos ou seus. O botão de informação mostra o que você ganha e o que perde. Os mais delicados ficam bloqueados até você pedir.
 - **Hardware:** placa de vídeo (inclusive o perfil global da NVIDIA), processador, memória, mouse e teclado, discos e timer.
 - **BIOS:** análise, verificador da FACEIT, da Gamers Club e do Vanguard, os erros VAN explicados e passo a passo para a sua placa. O programa não altera a BIOS.
 - **Limpeza:** um clique, ou separada em Rápida, Avançada, RAM e Registro. Senhas, cookies, histórico do navegador e downloads nunca entram. O registro tem cópia para voltar.
