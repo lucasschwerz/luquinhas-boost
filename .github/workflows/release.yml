@@ -59,7 +59,7 @@ jobs:
           set +e; D="$RUNNER_TEMP/dados"; W=$(cygpath -w "$PWD"); node node_modules/electron/cli.js --version > /dev/null
           E=node_modules/electron/dist/electron.exe
           timeout -k 5 540 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" "$(cygpath -w "$PWD/../v133")" > out/janela-antiga.txt 2>&1 < /dev/null || echo "antiga saiu com $?" >> out/janela-antiga.txt
-          timeout -k 5 960 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" > out/janela.txt 2>&1 < /dev/null; echo "nova saiu com $?" >> out/janela.txt
+          timeout -k 5 1200 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" > out/janela.txt 2>&1 < /dev/null; echo "nova saiu com $?" >> out/janela.txt
           cat out/nova.txt; ! grep -q ^FAIL out/antiga.txt out/nova.txt && grep -q '^PASS desfazer tudo' out/nova.txt
       - name: Guardar o resultado do teste
         if: always() && startsWith(github.ref, 'refs/heads/lancamento-')

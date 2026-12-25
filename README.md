@@ -12,7 +12,8 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **Hardware:** placa de vídeo (inclusive o perfil global da NVIDIA), processador, memória, mouse e teclado, discos e timer.
 - **BIOS:** análise, verificador da FACEIT, da Gamers Club e do Vanguard, os erros VAN explicados e passo a passo para a sua placa. O programa não altera a BIOS.
 - **Limpeza:** um clique, ou separada em Rápida, Avançada, RAM e Registro. Senhas, cookies, histórico do navegador e downloads nunca entram. O registro tem cópia para voltar.
-- **Jogos:** acha os jogos da Steam, Epic, EA, Ubisoft, Rockstar, Battle.net, GOG, Riot, Xbox e Roblox. Cada um tem uma página com ajustes só dele, dicas e o botão *Preparar e jogar*. O Modo Jogo muda o PC só enquanto o jogo está aberto.
+- **Mais FPS:** um botão que olha o processador, a placa e a memória e ativa só o que dá FPS naquele PC. Mostra antes o que cada item ganha, o que custa e o que ficou de fora. Em Ryzen de dois chips, Intel com dois tipos de núcleo e notebook, avisa quando um ajuste pode piorar.
+- **Modo Jogo:** quando o jogo abre, ajusta a energia, deixa os programas de fundo atrás dele e fecha os que você escolher. Quando o jogo fecha, tudo volta. A aba também tem os **Ladrões de FPS** (gravação ligada, cabo na placa-mãe, monitor abaixo da taxa, RAM cheia...), guias de FPS para sete jogos competitivos e o **Antes e depois**, que diz se a mudança rendeu ou se foi só variação. Reconhece jogos da Steam, Epic, EA, Ubisoft, Rockstar, Battle.net, GOG, Riot, Xbox e Roblox.
 - **Drivers:** compara com o Windows Update e com o site da NVIDIA. Só baixa ou instala quando você clica.
 - **Restaurar:** histórico de 30 dias, desfazer de cada item e pontos de restauração do Windows.
 - **Inicialização:** escolha o que abre junto com o Windows. É o mesmo interruptor do Gerenciador de Tarefas e não desinstala nada.

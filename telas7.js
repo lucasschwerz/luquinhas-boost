@@ -96,7 +96,7 @@ function mouseGo() {
 }
 async function thiefFix(el) {
   const i = (S.det || []).find(x => x.id === el.dataset.tfx); if (!i || !i.fix) return; const k = i.fix.k;
-  if (k === 'close') return closePick(); if (k === 'tw') { await reviewApply(el, tr(nOf(i.fix.id)), [i.fix.id], { why: fpsPack().why }); return detGo(); }
+  if (k === 'close') return closePick(); if (k === 'tw') { if (!S.tst) await refreshState(); S.tst[i.fix.id] = false; /* a leitura acabou de mostrar que não vale */ await reviewApply(el, tr(nOf(i.fix.id)), [i.fix.id], { why: fpsPack().why }); return detGo(); }
   if (i.fix.id === 'steam') { toast('Abrindo a Steam...'); return api.fpsOpen('steam'); } if (i.fix.id === 'mon') { S.hwt = 'mon'; return go('hw'); } if (i.fix.id === 'bios') return go('bios');
 }
 
