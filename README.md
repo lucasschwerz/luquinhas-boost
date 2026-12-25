@@ -4,8 +4,8 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 
 ## O que ele faz
 
-- **Início:** atalhos para otimizar, limpar e analisar o PC, uso ao vivo das peças e o Modo Jogo.
-- **Análise do PC:** só lê. Dá uma nota e mostra o que ainda vale melhorar.
+- **Início:** guia de 3 passos para quem está começando, atalhos para otimizar, limpar e analisar o PC, uso ao vivo das peças e o Modo Jogo.
+- **Análise do PC:** só lê. Olha Windows, hardware, BIOS e o que rouba FPS, dá uma nota e mostra uma lista do que mais pesa para o que menos pesa. O botão **Copiar relatório** monta um texto sem dados pessoais para pedir ajuda.
 - **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.
 - **Ajustes:** 56 ajustes do Windows com selo Seguro, Cuidado ou Arriscado, estrela nos recomendados e presets prontos ou seus. O botão de informação mostra o que você ganha e o que perde. Os mais delicados ficam bloqueados até você pedir.
@@ -18,7 +18,9 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **Restaurar:** histórico de 30 dias, desfazer de cada item e pontos de restauração do Windows.
 - **Inicialização:** escolha o que abre junto com o Windows. É o mesmo interruptor do Gerenciador de Tarefas e não desinstala nada.
 - **Monitor:** avisa quando a tela está abaixo da taxa máxima e troca com um clique, voltando sozinho se você não confirmar em 15 segundos.
-- **Backup:** salva ajustes, presets, cores, miras favoritas, Modo Jogo e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
+- **Relatório da partida:** com o Modo Jogo ligado, lê a cada 10 segundos o uso e a temperatura da placa, o processador e a memória. No fim, diz o que limitou o FPS. Não mede FPS e não toca no jogo.
+- **O que muda por baixo:** cada ajuste mostra as chaves do registro, os serviços e os comandos, com o valor de antes e o de agora.
+- **Backup:** salva ajustes, presets, cores, miras favoritas, Modo Jogo, guias marcados, comparações e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
 - **Conexão:** mede ping, oscilação e perda até o roteador, a internet e os servidores do CS2, do VALORANT (estimativa, pela Amazon de São Paulo) e do Fortnite, e diz em que trecho está o problema.
 - **Utilitários:** consertos do Windows, plano de energia e DNS.
 - **Aplicativos:** instala programas pelo winget e desinstala os que você tem.

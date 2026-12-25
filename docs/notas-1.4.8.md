@@ -1,11 +1,18 @@
 ## Novidades
 
-- **Botão de FPS que se adapta ao seu PC.** Ele olha o processador, a placa e a memória e só ativa o que rende neles. Os outros ajustes continuam na aba Ajustes.
-- **Avisos por hardware.** Em Ryzen de dois chips, Intel com dois tipos de núcleo e notebook, o programa avisa quando um ajuste pode tirar FPS.
-- **Aba Modo Jogo no lugar de Jogos.** Ao abrir o jogo, ele fecha os programas que você escolher e abre de novo no fim.
-- **Ladrões de FPS.** Procura gravação ligada, cabo do monitor na placa-mãe, monitor abaixo da taxa, energia errada, RAM cheia e mais.
-- **Guias de FPS** para CS2, VALORANT, Fortnite, Apex, Rainbow Six, PUBG e Call of Duty, do que mais pesa para o que menos pesa, com o que você perde em cada um.
-- **Antes e depois.** Cole o resultado do teste do jogo e veja se ganhou FPS ou se foi só variação.
+- **Uma análise só.** Um botão no Início olha Windows, hardware, BIOS e o que rouba FPS, e mostra uma lista do que mais pesa para o que menos pesa.
+- **Mais FPS neste PC.** Escolhe os ajustes pelas suas peças. Agora mostra o que muda por baixo e deixa escolher cada opção da NVIDIA.
+- **Modo Jogo.** Fecha os programas que você escolher e abre de novo no fim.
+- **Relatório da partida.** Diz se a placa ou o processador limitou o FPS e se algo esquentou.
+- **Guias de FPS** para 7 jogos, e **Antes e depois** para medir o ganho.
+- **Primeiros passos** no Início e **Copiar relatório** para pedir ajuda.
+
+## Correções
+
+- A busca dos Ajustes encontra tudo, inclusive o que fica em Hardware.
+- A limpeza automática apaga só o que não faz falta.
+- A cfg do CS2 não muda mais a sua sensibilidade se você não escolher uma.
+- O backup leva o Modo Jogo, os guias e as comparações.
 
 ## Bom saber
 
