@@ -1,6 +1,6 @@
 // extras.js - ajustes que entraram depois da 1.3.3. Nome, descrição e lugar de cada um ficam em catalogo.js.
 // lv: g = seguro, y = cuidado, r = arriscado. ask = mesmo sendo seguro, você perde algo e o programa pergunta antes. must = precisa marcar "Li e entendi".
-module.exports = ({ ovOrig, mark, planTune, R, D, regGet, out, runx, regHas, plan, svc, ps, wt, mine }) => {
+module.exports = ({ ovOrig, nvSel, mark, planTune, R, D, regGet, out, runx, regHas, plan, svc, ps, wt, mine }) => {
   const NV = require('./nvidia');
   const LM = 'HKLM\\SOFTWARE\\', POL = LM + 'Policies\\Microsoft\\Windows\\', CV = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\', ADV = CV + 'Explorer\\Advanced', CT = 'HKLM\\SYSTEM\\CurrentControlSet\\Control\\', DK = 'HKCU\\Control Panel\\Desktop', IN = 'HKCU\\Control Panel\\International', KB = 'HKCU\\Control Panel\\Keyboard', CL = 'HKCU\\Software\\Classes\\CLSID\\';
   const w11 = c => c.build >= 22000 ? null : 'Disponível só no Windows 11.', dw = (k, v, d) => R(k, v, 'REG_DWORD', d), sz = (k, v, d) => R(k, v, 'REG_SZ', `"${d}"`);
@@ -10,7 +10,7 @@ module.exports = ({ ovOrig, mark, planTune, R, D, regGet, out, runx, regHas, pla
   const pw = (sub, set, on, off) => {
     const read = async () => { const h = (await out('powercfg', ['/qh', 'SCHEME_CURRENT', sub, set])).match(/0x[0-9a-f]{8}/gi); return h && h.length >= 2 ? h.slice(-2).map(x => parseInt(x, 16)) : null; };
     const write = async (p, ac, dc) => { for (const c of [`powercfg /setacvalueindex ${p} ${sub} ${set} ${ac}`, `powercfg /setdcvalueindex ${p} ${sub} ${set} ${dc}`]) { const r = await runx(c); if (!r.ok) return r; } return p === 'SCHEME_CURRENT' ? runx('powercfg /setactive SCHEME_CURRENT') : { ok: true }; };
-    return { chkFn: async () => { const v = await read(); return v ? v[0] === on : null; }, cap: async () => { const g = await plan(), v = await read(); return g && v ? { g, v } : null; },
+    return { pw: { sub, set, on, read }, chkFn: async () => { const v = await read(); return v ? v[0] === on : null; }, cap: async () => { const g = await plan(), v = await read(); return g && v ? { g, v } : null; },
       res: async o => { const l = (await out('powercfg', ['/list'])).toLowerCase(); if (l && !l.includes(String(o.g).toLowerCase())) return { ok: true }; const r = await write(o.g, o.v[0], o.v[1]); return r.ok ? runx('powercfg /setactive ' + await plan()) : r; }, on: [() => write('SCHEME_CURRENT', on, on)], off: [() => write('SCHEME_CURRENT', off, off)] };
   };
   const ULT = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', setPlan = async g => { const r = await runx('powercfg /setactive ' + g); return !r.ok ? r : String(await plan()).toLowerCase() === g ? r : { ok: false, err: 'Este PC não aceita esse plano de energia.' }; };
@@ -29,7 +29,7 @@ module.exports = ({ ovOrig, mark, planTune, R, D, regGet, out, runx, regHas, pla
   const mma = on => psOk(`${on ? 'Enable' : 'Disable'}-MMAgent -MemoryCompression`, 'O Windows recusou. O serviço SysMain precisa estar ligado para mudar isto.');
   const rsv = on => runx(`dism /Online /Set-ReservedStorageState /State:${on ? 'Enabled' : 'Disabled'} /Quiet /NoRestart`);
   const nvRead = async () => { const o = NV.parse((await wt.ps(NV.script(NV.readArg))).out); return o && Object.keys(NV.WANT).every(k => k in o) ? o : null; };
-  const nvOn = async () => { const c = await nvRead(); if (!c) return { ok: false, err: 'Não consegui ler o perfil da NVIDIA, então nada foi mudado.' }; const r = await nvSet(NV.need(c)); if (r.ok) mark('nvV', 1); return r; };
+  const nvOn = async () => { const c = await nvRead(); if (!c) return { ok: false, err: 'Não consegui ler o perfil da NVIDIA, então nada foi mudado.' }; const w = NV.need(c, nvSel && nvSel()), r = Object.keys(w).length ? await nvSet(w) : { ok: true }; if (r.ok) mark('nvV', 1); return r; };
   const nvSet = async o => { const r = (await wt.ps(NV.script(NV.arg(o)))).out; return NV.parse(r) ? { ok: true } : { ok: false, err: 'O driver da NVIDIA recusou a mudança. Nada foi salvo.' }; };
   const ramKB = Math.round(require('os').totalmem() / 1024);
   return [
@@ -120,7 +120,7 @@ module.exports = ({ ovOrig, mark, planTune, R, D, regGet, out, runx, regHas, pla
     { id: 'oldstart', admin: 1, reboot: 1, lv: 'y', compat: w11, win: 'Menu Iniciar menor, com o botão "Todos os apps".', lose: 'Só funciona em parte das versões. Nas mais novas a Microsoft já ignora. Exige reinício.', ...reg([[CT + 'FeatureManagement\\Overrides\\8\\3036241548', 'EnabledState', 1, null], [CT + 'FeatureManagement\\Overrides\\8\\3036241548', 'EnabledStateOptions', 0, null]]) },
     { id: 'wpbt', admin: 1, reboot: 1, lv: 'y', win: 'Programas do fabricante, como o instalador da placa-mãe, param de voltar sozinhos.', lose: 'Rastreadores antifurto de notebook que dependem disso deixam de funcionar.', ...reg([[CT + 'Session Manager', 'DisableWpbtExecution', 1, null]]) },
     { id: 'nvidia', admin: 1, lv: 'g', ask: 1, compat: () => require('fs').existsSync(process.env.SystemRoot + '\\System32\\nvapi64.dll') ? null : 'Só para placas NVIDIA com o driver instalado.', win: 'A placa não baixa o clock no jogo, o monitor usa a maior taxa de atualização e nada limita os quadros. Cache maior evita engasgos.', lose: 'A placa gasta mais energia parada e as texturas distantes ficam um pouco menos nítidas. Sem limite de quadros, ela trabalha e esquenta mais. Muda o perfil global, para todos os jogos.',
-      chkFn: async () => mine('nvidia'), watch: async () => { const c = await nvRead(); return c ? NV.same(c) : null; }, cap: nvRead, res: o => nvSet(o), upgrade: nvOn, read: nvRead, on: [nvOn], off: [() => nvSet(Object.fromEntries(Object.keys(NV.WANT).map(k => [k, 'd'])))] },
+      chkFn: async () => mine('nvidia'), watch: async () => { const c = await nvRead(); return c ? NV.same(c, nvSel && nvSel()) : null; }, cap: nvRead, res: o => nvSet(NV.only(o, nvSel && nvSel())), upgrade: nvOn, read: nvRead, write: nvSet, on: [nvOn], off: [() => nvSet(Object.fromEntries(Object.keys(NV.WANT).map(k => [k, 'd'])))] },
     { id: 'ntfsmem', admin: 1, reboot: 1, lv: 'g', win: 'Abrir pastas com muitos arquivos fica um pouco mais rápido. Não muda o FPS.', ...reg([[CT + 'FileSystem', 'NtfsMemoryUsage', 2, 0]]) },
     { id: 'w32prio', admin: 1, lv: 'g', win: 'A janela em uso ganha mais tempo de processador. No Windows normal o ganho é quase nulo, porque o padrão já faz parecido.', ...reg([[CT + 'PriorityControl', 'Win32PrioritySeparation', 38, 2]]) },
     { id: 'parking', admin: 1, lv: 'y', win: 'Evita o pequeno atraso de acordar um núcleo.', lose: 'Gasta mais energia. Em Ryzen X3D com dois blocos (7900X3D, 7950X3D, 9900X3D, 9950X3D) isso PIORA os jogos.', ...pw('54533251-82be-4824-96c1-47b60b740d00', '0cc5b647-c1df-4637-891a-dec35c318583', 100, 10) },

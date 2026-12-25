@@ -46,7 +46,7 @@ const L = o => o ? (o[S.lang] || o.pt) : '';
 const badge = lv => rselH(lv);
 const loseWord = t => t.lv === 'g' && !t.ask ? 'Atenção' : 'Perde';
 const riskLine = t => { const k = RISK[t.id]; return k.lose ? `<p class="rkl"><b>${loseWord(t)}</b>: <span>${esc(L(k.lose))}</span></p>` : ''; };
-const riskHtml = t => { const k = RISK[t.id]; return `<div class="rkh">${badge(t.lv)}</div>${avd()[t.id] ? `<div class="binfo nh1"><span class="bwi">${ico('warn')}</span><div class="bit"><b>No seu PC, pode piorar</b><p>${esc(tr(avd()[t.id]))}</p></div></div>` : ''}<dl class="rkd"><dt>Ganha</dt><dd>${esc(L(k.win))}</dd>${k.lose ? `<dt>${loseWord(t)}</dt><dd>${esc(L(k.lose))}</dd>` : ''}<dt>Desfazer</dt><dd>${k.undo ? esc(L(k.undo)) : 'Volta ao valor que o seu PC tinha antes de ativar.'}</dd></dl>`; };
+const riskHtml = t => { const k = RISK[t.id]; return `<div class="rkh">${badge(t.lv)}</div>${avd()[t.id] ? `<div class="binfo nh1"><span class="bwi">${ico('warn')}</span><div class="bit"><b>No seu PC, pode piorar</b><p>${esc(tr(avd()[t.id]))}</p></div></div>` : ''}<dl class="rkd"><dt>Ganha</dt><dd>${esc(L(k.win))}</dd>${k.lose ? `<dt>${loseWord(t)}</dt><dd>${esc(L(k.lose))}</dd>` : ''}<dt>Desfazer</dt><dd>${k.undo ? esc(L(k.undo)) : 'Volta ao valor que o seu PC tinha antes de ativar.'}</dd></dl>${t.id === 'nvidia' ? '<button type="button" class="btn alt sm nvb" data-nvo>Escolher opções</button>' : ''}${tecBox(t.id)}`; };
 
 // aviso fixo no topo enquanto uma proteção estiver desligada POR ESTE programa
 function riskBanner() {
@@ -103,38 +103,47 @@ async function toggleTweak(el) {
 let _pf = [];
 const prof = () => (_pf[0] === S.sys ? _pf : (_pf = [S.sys, FPS.profile(S.sys), null]))[1], avd = () => { prof(); return _pf[2] || (_pf[2] = FPS.avoid(_pf[1])); };
 // x: { why: { id: por que serve para este PC }, out: [[nome, motivo]], intro }
+// devolve quantos ajustes ligou
 async function reviewApply(el, title, ids, x = {}) {
-  if (S.twBusy) return toast('Aguarde o ajuste atual terminar.', 'err');
-  if (!S.tst) await refreshState();
+  if (S.rvOpen) return 0; // a lista já está aberta, ou abrindo: um segundo clique não abre outra atrás
+  if (S.twBusy) { toast('Aguarde o ajuste atual terminar.', 'err'); return 0; }
+  S.rvOpen = true; try { return await reviewRun(el, title, ids, x) || 0; } finally { S.rvOpen = false; }
+}
+async function reviewRun(el, title, ids, x) {
+  if (!S.tst) await busy(el, refreshState);
   const todo = [], skip = [], f = FPS.fit(ids, prof()); ids = f.ids; for (const [i, w] of f.drop) { const t = S.tweaks.find(z => z.id === i); if (t && S.tst[i] !== true) skip.push([t, w]); }
   for (const id of ids) {
     const t = S.tweaks.find(x => x.id === id); if (!t || t.lv === 'r') continue;
     const why = S.tcp && S.tcp[id] ? S.tcp[id] : S.tst[id] === true ? 'já está ativo' : t.admin && !S.admin ? 'precisa de administrador' : '';
     why ? skip.push([t, why]) : todo.push(t);
   }
+  const na = skip.filter(k => k[1] === 'precisa de administrador').length, adm = na && x.again ? `<div class="binfo nh1 adb"><span class="bwi">${ico('shield')}</span><div class="bit"><b>${na === 1 ? '1 ajuste ficou de fora' : tf('{0} ajustes ficaram de fora', na)}</b><p>O Windows só deixa mudar com permissão de administrador. O programa reabre e volta para esta lista.</p></div><button type="button" class="btn sm" data-adm1="${x.again}">Reiniciar como administrador</button></div>` : '';
+  if (!todo.length && adm) { modal({ title, html: adm, ok: 'Fechar', single: true }); return 0; }
   if (!todo.length) return toast(x.done && skip.every(k => k[1] === 'já está ativo') ? x.done : skip.some(x => x[1] === 'precisa de administrador') ? 'Os recomendados restantes precisam de administrador.' : 'Nada para aplicar: tudo já está ativo ou não é compatível.', 'err');
   todo.sort((a, b) => a.lv < b.lv ? -1 : a.lv > b.lv ? 1 : 0);
-  const row = t => { const k = RISK[t.id]; return `<label class="rkp"><input type="checkbox" data-pk="${t.id}" ${t.lv === 'g' ? 'checked' : ''}><span><b>${esc(t.n)}</b>${x.why && x.why[t.id] ? `<small class="why">${esc(tr(x.why[t.id]))}</small>` : ''}<small>${esc(L(k.win))}</small>${k.lose ? `<small><b style="display:inline;font-size:inherit">${loseWord(t)}</b>: <span>${esc(L(k.lose))}</span></small>` : ''}</span>${badge(t.lv)}</label>`; };
-  const html = `${x.intro ? `<p>${x.intro}</p>` : ''}<p>Leia e desmarque o que não quiser. Os de <b>Cuidado</b> podem tirar algo que você usa, por isso começam desmarcados. <button type="button" class="lnk" data-pkall>Marcar todos</button></p><div>${todo.map(row).join('')}</div>${skip.length ? `<p style="margin-top:14px"><b>Não serão aplicados</b></p><ul>${skip.map(([t, w]) => `<li><span>${esc(t.n)}</span><small>${esc(tr(w))}</small></li>`).join('')}</ul>` : ''}${x.out && x.out.length ? `<p style="margin-top:14px"><b>O que ficou de fora de propósito</b></p><ul>${x.out.map(([n, w]) => `<li><span>${esc(tr(n))}</span><small>${esc(tr(w))}</small></li>`).join('')}</ul>` : ''}<p class="mu sm" style="margin-top:14px">Ajustes arriscados, como desligar o antivírus, nunca entram aqui. Eles só ativam sozinhos, na aba deles.</p>`;
+  const row = t => { const k = RISK[t.id]; return `<label class="rkp"><input type="checkbox" data-pk="${t.id}" ${t.lv === 'g' ? 'checked' : ''}><span><b>${esc(t.n)}</b>${x.why && x.why[t.id] ? `<small class="why">${esc(tr(x.why[t.id]))}</small>` : ''}<small>${esc(L(k.win))}</small>${k.lose ? `<small><b style="display:inline;font-size:inherit">${loseWord(t)}</b>: <span>${esc(L(k.lose))}</span></small>` : ''}</span>${badge(t.lv)}</label>${t.id === 'nvidia' ? '<button type="button" class="lnk nvl" data-nvo>Escolher as opções da NVIDIA</button>' : ''}`; };
+  const html = `${adm}${x.intro ? `<p>${x.intro}</p>` : ''}<p>Leia e desmarque o que não quiser. Os de <b>Cuidado</b> podem tirar algo que você usa, por isso começam desmarcados. <button type="button" class="lnk" data-pkall>Marcar todos</button></p><div>${todo.map(row).join('')}</div>${skip.length ? `<p style="margin-top:14px"><b>Não serão aplicados</b></p><ul>${skip.map(([t, w]) => `<li><span>${esc(t.n)}</span><small>${esc(tr(w))}</small></li>`).join('')}</ul>` : ''}${x.out && x.out.length ? `<p style="margin-top:14px"><b>O que ficou de fora de propósito</b></p><ul>${x.out.map(([n, w]) => `<li><span>${esc(tr(n))}</span><small>${esc(tr(w))}</small></li>`).join('')}</ul>` : ''}<p class="mu sm" style="margin-top:14px">Ajustes arriscados, como desligar o antivírus, nunca entram aqui. Eles só ativam sozinhos, na aba deles.</p>`;
   const pick = await modal({ title, html, ok: 'Ativar selecionados', get: m => { const l = [...m.querySelectorAll('[data-pk]:checked')].map(x => x.dataset.pk); return l.length ? l : (toast('Marque ao menos um ajuste.', 'err'), null); } });
-  if (!pick || !(await ensureRestore())) return;
-  S.twBusy = true;
+  if (!pick || !(await ensureRestore())) return 0;
+  if (S.twBusy) { toast('Aguarde o ajuste atual terminar.', 'err'); return 0; }
+  S.twBusy = true; let done = 0;
   try {
     await busy(el, async () => {
       const r = await api.tweaks(pick, true); setMine(r.mine);
-      const bad = pick.filter(i => !r.r[i]);
+      const bad = pick.filter(i => !r.r[i]); done = pick.length - bad.length;
       toast(tf('{0} de {1} ajustes aplicados', pick.length - bad.length, pick.length), bad.length ? 'err' : '');
       if (bad.length) failList('Alguns ajustes falharam', 'Estes ajustes não foram ativados:', bad.map(i => ({ n: todo.find(t => t.id === i).n, err: r.e[i] })));
       else if (pick.some(i => todo.find(t => t.id === i).reboot)) toast('Pronto! Reinicie o PC para finalizar.');
       await refreshState();
     });
   } finally { S.twBusy = false; }
+  return done;
 }
 const failList = (title, intro, l) => modal({ title: tr(title), html: `<p>${intro}</p><ul>${l.map(x => `<li><span>${esc(x.n)}</span><small>${esc(x.err || '')}</small></li>`).join('')}</ul>`, ok: 'Entendi', single: true });
 
 const runPreset = (k, el) => { const p = CAT.PRESETS.find(x => x.id === k); return reviewApply(el, tr(p.n), p.ids); };
 const fpsPack = () => FPS.pack(prof()), nOf = i => (CAT.TXT[i] || [i])[0];
-const applyRecommended = el => { const p = fpsPack(); return reviewApply(el, tr('Mais FPS neste PC'), p.ids, { why: p.why, out: p.out.map(o => [nOf(o.id), o.why]), intro: 'Aqui só entra o que mexe nos quadros, escolhido para as peças do seu PC. O ganho varia de um PC para outro: use o "Antes e depois", na aba Modo Jogo, para medir o seu.', done: 'Tudo o que dá FPS neste PC já está ativo.' }); };
+const applyRecommended = async el => { const p = fpsPack(), n = await reviewApply(el, tr('Mais FPS neste PC'), p.ids, { why: p.why, out: p.out.map(o => [nOf(o.id), o.why]), intro: 'Aqui só entra o que mexe nos quadros, escolhido para as peças do seu PC. O ganho varia de um PC para outro: use o "Antes e depois", na aba Modo Jogo, para medir o seu.', done: 'Tudo o que dá FPS neste PC já está ativo.', again: 'rec' }); if (n) { stSet({ b: 1 }); redraw(page); await modeOffer(); } return n; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-pkall]'); if (b) b.closest('.mbox').querySelectorAll('[data-pk]').forEach(x => { x.checked = true; }); });
 
 const restoreClick = el => busy(el, async () => {

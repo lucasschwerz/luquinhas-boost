@@ -9,13 +9,15 @@ module.exports = function (X) {
   const psT = (c, ms) => new Promise(r => execFile('powershell', ['-NoProfile', '-Command', c], { windowsHide: true, maxBuffer: 1 << 26, timeout: ms }, (e, o) => r({ ok: !e, out: (o || '').trim() })));
 
   // ---------- Limpeza automática + bandeja ----------
-  const ITEMS = ['temp', 'prefetch', 'wu', 'thumbs', 'wer', 'dopt', 'bin'], DAYS = { daily: 1, d3: 3, weekly: 7, d15: 15, monthly: 30 };
-  const autoGet = () => ({ freq: 'never', items: ['temp', 'thumbs'], binAuth: false, startup: false, background: true, last: 0, ...(load().auto || {}) });
+  // Sozinha, a limpeza só apaga o que não faz falta nem deixa nada mais lento: temporários com mais de 1 dia, relatórios de erro e cache de entrega.
+  // Prefetch, miniaturas e instaladores do Windows Update ficam para quando a pessoa manda, porque o Windows precisa refazer ou baixar tudo de novo.
+  const ITEMS = ['temp', 'wer', 'dopt', 'bin'], SAFE = ITEMS.slice(0, 3), DAYS = { daily: 1, d3: 3, weekly: 7, d15: 15, monthly: 30 };
+  const autoGet = () => { const a = { freq: 'never', items: SAFE, binAuth: false, startup: false, background: true, last: 0, ...(load().auto || {}) }, l = (Array.isArray(a.items) ? a.items : SAFE).filter(i => ITEMS.includes(i) && i !== 'bin'); return { ...a, items: (l.length ? l : [...SAFE]).concat(a.binAuth ? ['bin'] : []) }; };
   let tray = null, timer = null;
   const monitorOn = () => autoGet().freq !== 'never';
   async function runAuto() {
     const a = autoGet(), items = a.items.filter(i => ITEMS.includes(i) && (i !== 'bin' || a.binAuth)), res = {};
-    for (const i of items) { try { res[i] = await clean[i](); } catch { res[i] = false; } }
+    for (const i of items) { try { res[i] = await clean[i](i === 'temp'); } catch { res[i] = false; } }
     const ok = Object.values(res).filter(Boolean).length, c = load(); c.auto = { ...autoGet(), last: Date.now() }; save(c);
     c.lastClean = Date.now(); save(c); act('clean', `Limpeza rápida: ${ok} ${ok === 1 ? 'item' : 'itens'}`, true);
     log(`limpeza automática: ${ok}/${items.length} ${JSON.stringify(res)}`);
@@ -247,7 +249,7 @@ module.exports = function (X) {
     if (!m || m[1] !== '2') { log('driver: ' + r.out.slice(0, 300)); const n = load(); if (n.drv && n.drv.upd[key]) { n.drv.upd[key].bad = 1; save(n); } return { ok: false, bad: true, err: 'O Windows Update recusou esse driver e nada mudou. Tente pelo próprio Windows Update.' }; }
     const n = load(); if (n.drv) { delete n.drv.upd[key]; save(n); } act('drivers', `Atualizou o driver "${u.n}"`); return { ok: true, reboot: m[2] === 'True', rp };
   });
-  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).length; if (k) try { new Notification({ title: 'Luquinhas Boost', body: k === 1 ? fala('1 driver tem versão nova. Nada foi instalado.') : fala('{0} drivers têm versão nova. Nada foi instalado.', k) }).show(); } catch {} }
+  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).filter(i => Drv.main((l.find(d => d.key === i) || {}).cls)).length; /* som, bluetooth e o resto não viram aviso */ if (k) try { new Notification({ title: 'Luquinhas Boost', body: k === 1 ? fala('1 driver de vídeo, chipset ou rede tem versão nova. Nada foi instalado.') : fala('{0} drivers de vídeo, chipset ou rede têm versão nova. Nada foi instalado.', k) }).show(); } catch {} }
   setInterval(() => drvDue().catch(() => {}), 60 * 60 * 1000); setTimeout(() => drvDue().catch(() => {}), 3 * 60 * 1000);
 
   // ---------- Análise de BIOS / hardware ----------
@@ -284,7 +286,7 @@ module.exports = function (X) {
     if (dg) add('above4g', 'Above 4G Decoding', bar === 'on' ? 'on' : 'unknown', bar === 'on' ? 'estimate' : 'bios', bar === 'on' ? 'Inferido: o Resizable BAR só funciona com Above 4G Decoding ligado.' : 'O Windows não informa essa opção da BIOS.', 'Fica na BIOS (PCI / Advanced). É pré-requisito do Resizable BAR.');
     const rate = Math.max(0, ...gpus.map(g => g.CurrentRefreshRate || 0));
     const mons = X.monitors ? await X.monitors().catch(() => null) : null, slow = (mons || []).find(m => m.low);
-    if (mons && mons.length) add('refresh', 'Taxa de atualização do monitor', slow ? 'off' : 'on', 'windows', (m => `Monitor ${m.n || m.i}: ${m.cur} Hz agora, ${m.max} Hz no máximo.`)(slow || mons.find(m => m.main) || mons[0]), slow ? 'Em Hardware, na aba Monitor, você passa para a taxa máxima com um clique.' : '');
+    if (mons && mons.length) add('refresh', 'Taxa de atualização do monitor', slow ? 'off' : 'on', 'windows', (m => `Monitor ${m.n || m.i}: ${m.cur} Hz agora, ${m.max} Hz no máximo.`)(slow || mons.find(m => m.main) || mons[0]), '');
     else if (rate) add('refresh', 'Taxa de atualização do monitor', 'unknown', 'windows', `Taxa atual informada pelo Windows: ${rate} Hz.`, 'Se o seu monitor suporta mais, ajuste em Configurações → Sistema → Tela → Tela avançada.');
 
     send(3, 'Recursos do Windows');
@@ -368,5 +370,5 @@ module.exports = function (X) {
     if (!pending || sha !== pending.sha) return false; spawn(pending.dest, [], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => app.quit(), 600); return true; });
   ipcMain.handle('update:cancel', () => { if (pending) { try { fs.rmSync(pending.dir, { recursive: true, force: true }); } catch {} pending = null; } return true; });
 
-  return { fetchText, trayMenu, trayTip, monitorOn, bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
+  return { fetchText, trayMenu, trayTip, monitorOn, trayUp: () => !!(tray && !tray.isDestroyed()), bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
 };

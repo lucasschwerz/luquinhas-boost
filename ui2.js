@@ -486,7 +486,6 @@ async function ui2Init() {
   loadIcons(['game_cs2', 'game_valorant']);
   api.hubList().then(l => { S.hub = S.hub || l; loadIcons(l.map(h => h.id)); }).catch(() => {}); // ícones da Central prontos antes de abrir a página
   try { S.auto = await api.autoGet(); } catch {}
-  api.onHealth(d => { const p = $('#hp'); if (p) { p.textContent = `${d.n}/${d.total} · ${d.l}`; const b = $('#hpb'); if (b) b.style.width = (d.n / d.total * 100) + '%'; } });
   api.onUpd(d => { const b = $('#upb'); if (b && d.t) { b.style.width = Math.min(100, d.g / d.t * 100) + '%'; const t = $('#upt'); if (t) t.textContent = (d.g / 1048576).toFixed(1) + ' / ' + (d.t / 1048576).toFixed(1) + ' MB'; } });
   try { await refreshState(); } catch {}
 }

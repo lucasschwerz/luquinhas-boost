@@ -3,7 +3,7 @@
 const { app, ipcMain, dialog, shell } = require('electron'), fs = require('fs'), path = require('path'), os = require('os'), { execFile } = require('child_process');
 const Reg = require('./registro');
 
-module.exports = function ({ onLang, restartExplorer, run, runx, ps, psx, out, load, save, log, act, regGet, wipe, dirStat, isAdmin, clearSys, ver, logPath, T }) {
+module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx, ps, psx, out, load, save, log, act, regGet, wipe, dirStat, isAdmin, clearSys, ver, logPath, T }) {
   const NEED = { ok: false, err: 'Abra o programa como administrador para usar isto.' }, UD = app.getPath('userData'), BK = path.join(UD, 'backup-registro');
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { log(ch + ': ' + e.message); return { ok: false, err: 'Algo falhou. Veja o log do programa.' }; } });
   const upd = f => { const c = load(); f(c); save(c); }, regx = a => new Promise(r => execFile('reg', a, { windowsHide: true }, (e, _o, se) => r({ ok: !e, err: e ? String(se || e.message).trim().slice(0, 200) : '' })));
@@ -40,7 +40,7 @@ module.exports = function ({ onLang, restartExplorer, run, runx, ps, psx, out, l
 
   // ---------- memória ----------
   on('ram:clean2', async o => {
-    if (!isAdmin()) return NEED; const b = os.freemem(), cmds = [o.work && 2, o.modified && 3, o.standby && 4, o.low && 5].filter(Boolean); if (!cmds.length) return { ok: false, err: 'Marque ao menos uma área.' };
+    if (!isAdmin()) return NEED; if (gameOn && gameOn()) return { ok: false, err: 'Um jogo está aberto. Limpar a memória agora pode dar engasgos: espere fechar.' }; const b = os.freemem(), cmds = [o.work && 2, o.modified && 3, o.standby && 4, o.low && 5].filter(Boolean); if (!cmds.length) return { ok: false, err: 'Marque ao menos uma área.' };
     const r = await psx(`$ErrorActionPreference='Stop';Add-Type -Namespace LB -Name M -MemberDefinition '[DllImport("ntdll.dll")]public static extern int RtlAdjustPrivilege(int p,bool e,bool t,out bool o);[DllImport("ntdll.dll")]public static extern int NtSetSystemInformation(int c,ref int v,int l);';$x=$false;[void][LB.M]::RtlAdjustPrivilege(13,$true,$false,[ref]$x);[void][LB.M]::RtlAdjustPrivilege(5,$true,$false,[ref]$x);foreach($c in ${cmds.join(',')}){$v=[int]$c;$s=[LB.M]::NtSetSystemInformation(80,[ref]$v,4);if($s -ne 0){Write-Output ('ERR '+$s);exit 1}};'OK'`);
     if (!r.ok || !/OK$/.test(r.out)) { log('RAM: ' + r.out); return { ok: false, err: 'O Windows recusou a limpeza da memória.' }; }
     const freed = Math.max(0, os.freemem() - b); upd(c => { c.lastC = { ...c.lastC, ram: Date.now() }; }); act('clean', `Limpou a memória RAM: ${(freed / 2 ** 20).toFixed(0)} MB`); return { ok: true, freed };
@@ -88,10 +88,8 @@ module.exports = function ({ onLang, restartExplorer, run, runx, ps, psx, out, l
   on('cfg:sys', () => { clearSys(); return { ok: true }; });
   on('cfg:logs', () => { shell.openPath(UD); return { ok: true }; });
   on('cfg:set', p => { if (p.lang) setImmediate(onLang); upd(c => { if (['pt', 'en', 'es'].includes(p.lang)) c.lang = p.lang; if (typeof p.tray === 'boolean') c.tray = p.tray; if (typeof p.diag === 'boolean') { c.diag = p.diag; if (!p.diag) delete c.use; } }); return { ok: true }; });
-  on('cfg:report', async sys => { // nada é enviado: a pessoa salva o arquivo e manda se quiser
+  on('cfg:report', async x => { // nada é enviado: a pessoa salva o arquivo e manda se quiser
     const { filePath } = await dialog.showSaveDialog({ defaultPath: 'relatorio-luquinhas-boost.txt', filters: [{ name: 'Texto', extensions: ['txt'] }] }); if (!filePath) return { ok: false, cancel: true };
-    const c = load(), hide = s => String(s).split(os.userInfo().username).join('usuario'); let lg = ''; try { lg = fs.readFileSync(logPath(), 'utf8').split('\n').slice(-120).join('\n'); } catch {}
-    const n = i => (T.find(t => t.id === i) || { n: i }).n, l = [`Luquinhas Boost ${ver}`, new Date().toLocaleString('pt-BR'), `Windows ${os.release()}`, `Processador: ${sys && sys.cpu || ''}`, `Placa de vídeo: ${sys && sys.gpu || ''}`, `RAM: ${(os.totalmem() / 2 ** 30).toFixed(0)} GB`, `Administrador: ${isAdmin() ? 'sim' : 'não'}`, '', 'Ajustes ativos pelo programa:', ...(c.applied || []).map(i => '- ' + n(i)), '', 'Últimas ações:', ...(c.acts || []).slice(-40).map(a => new Date(a.t).toLocaleString('pt-BR') + ' ' + a.m), '', 'Erros:', lg];
-    fs.writeFileSync(filePath, hide(l.join('\r\n'))); return { ok: true };
+    fs.writeFileSync(filePath, (await report(x)).replace(/\n/g, '\r\n')); return { ok: true };
   });
 };

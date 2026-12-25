@@ -1,4 +1,4 @@
-// nvidia.js - lê e grava 8 opções do perfil global do driver da NVIDIA pela própria API do driver (nvapi64.dll).
+// nvidia.js - lê e grava opções do perfil global do driver da NVIDIA pela própria API do driver (nvapi64.dll).
 // Regra: grava tudo ou nada. Se uma leitura ou escrita falhar, a sessão é fechada sem salvar.
 const CS = `using System;using System.Text;using System.Runtime.InteropServices;
 public static class LBNV{
@@ -31,10 +31,22 @@ const WANT = {
   0x007BA09E: 0, 0x10835000: 0, 0x0005F543: 0, // Modo de latência baixa: desligado (as três partes dele)
   0x00AC8497: 0x2800, // Cache de shader: 10 GB
 };
+// As seis escolhas que a pessoa vê, e as opções do driver que cada uma muda
+const OPTS = { pow: [0x1057EB71], tex: [0x00CE2691], hz: [0x0064B541], cap: [0x10835002], lat: [0x007BA09E, 0x10835000, 0x0005F543], cache: [0x00AC8497] }, ALL = Object.keys(OPTS);
+const sel = l => { const r = Array.isArray(l) ? ALL.filter(k => l.includes(k)) : ALL; return r.length ? r : ALL; }; // sem escolha guardada, valem todas
+const keys = l => sel(l).flatMap(k => OPTS[k].map(String)), only = (o, l) => { const k = keys(l); return Object.fromEntries(Object.entries(o).filter(([i]) => k.includes(i))); };
+const good = (v, x) => x === String(v) || (v === 0 && x === 'd');
 // opção que já está no padrão do driver, e o padrão é o que queremos (desligado), não precisa ser gravada
-const need = cur => Object.fromEntries(Object.entries(WANT).filter(([k, v]) => !(v === 0 && cur[k] === 'd')));
-const same = cur => !!cur && Object.entries(WANT).every(([k, v]) => cur[k] === String(v) || (v === 0 && cur[k] === 'd'));
+const need = (cur, l) => Object.fromEntries(Object.entries(only(WANT, l)).filter(([k, v]) => !(v === 0 && cur[k] === 'd')));
+const same = (cur, l) => !!cur && Object.entries(only(WANT, l)).every(([k, v]) => good(v, cur[k]));
+// troca a escolha com o ajuste já ligado: o que saiu volta ao que era antes, o que entrou é gravado e tem o valor de agora guardado
+function change(cur, orig, was, now) {
+  const a = keys(was), b = keys(now), write = {}, o = { ...orig };
+  for (const k of a) if (!b.includes(k)) write[k] = orig[k] === undefined ? 'd' : orig[k];
+  for (const k of b) if (!a.includes(k)) { o[k] = cur[k]; if (!good(WANT[k], cur[k])) write[k] = WANT[k]; }
+  return { write, orig: o };
+}
 const parse = s => { const o = {}; for (const x of String(s).trim().split(',')) { const m = x.match(/^(\d+)=(d|\d+)$/); if (!m) return null; o[m[1]] = m[2]; } return Object.keys(o).length ? o : null; };
 const arg = o => Object.entries(o).map(([k, v]) => `${k}=${v}`).join(',');
 const script = a => `$ErrorActionPreference='Stop';try{Add-Type -TypeDefinition @'\n${CS}\n'@;[LBNV]::Run('${a}')}catch{'ERR '+$_.Exception.GetBaseException().Message}`;
-module.exports = { CS, WANT, need, same, parse, script, readArg: Object.keys(WANT).join(','), arg };
+module.exports = { CS, WANT, OPTS, ALL, sel, only, change, need, same, parse, script, readArg: Object.keys(WANT).join(','), arg };

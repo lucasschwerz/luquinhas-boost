@@ -7,7 +7,7 @@ const GAMES = { 'cs2.exe': 'Counter-Strike 2', 'valorant-win64-shipping.exe': 'V
 // Navegadores, lojas e sincronização. Discord, música, OBS e programas de trabalho ficam de fora de propósito.
 const BG = new Set(['chrome.exe', 'msedge.exe', 'firefox.exe', 'brave.exe', 'opera.exe', 'vivaldi.exe', 'msedgewebview2.exe', 'steamwebhelper.exe', 'epicgameslauncher.exe', 'epicwebhelper.exe', 'eadesktop.exe', 'battle.net.exe', 'onedrive.exe', 'dropbox.exe', 'googledrivefs.exe', 'phoneexperiencehost.exe', 'widgets.exe', 'searchhost.exe']);
 const SERVICES = { search: 'WSearch', update: 'wuauserv' };
-const DEFAULTS = { auto: false, power: true, bg: true, search: false, update: false, extra: [], close: [] };
+const DEFAULTS = { auto: false, power: true, bg: true, search: false, update: false, report: true, extra: [], close: [] };
 
 // "nome","pid",... -> [{ name, pid }]; null se a leitura falhou
 function parseTasks(csv) {
@@ -104,7 +104,7 @@ module.exports = function ({ load, save, log, io }) {
     tick, end: () => seq(end),
     start: o => seq(async () => { if (session()) return; const procs = await io.tasks() || [], map = games(), hit = procs.find(p => map[p.name]); await begin(hit ? map[hit.name] : (o && o.name) || '', true, procs, o && o.wait); if (hit) update(c => { c.gameSession.seen = true; }); }),
     state: () => ({ conf: conf(), session: session(), last: load().gameLast || null, games: [...new Set(Object.values(GAMES))] }),
-    set: p => { update(c => { const g = { ...DEFAULTS, ...(c.game || {}) }; for (const k of ['auto', 'power', 'bg', 'search', 'update']) if (p && typeof p[k] === 'boolean') g[k] = p[k]; if (p && Array.isArray(p.extra)) g.extra = p.extra.filter(x => x && /^[^\\/:*?"<>|]{1,80}\.exe$/i.test(x.exe)).map(x => ({ exe: x.exe, n: String(x.n || x.exe).slice(0, 60) })).slice(0, 30); if (p && Array.isArray(p.close)) g.close = Fechar.clean(p.close); c.game = g; }); },
+    set: p => { update(c => { const g = { ...DEFAULTS, ...(c.game || {}) }; for (const k of ['auto', 'power', 'bg', 'search', 'update', 'report']) if (p && typeof p[k] === 'boolean') g[k] = p[k]; if (p && Array.isArray(p.extra)) g.extra = p.extra.filter(x => x && /^[^\\/:*?"<>|]{1,80}\.exe$/i.test(x.exe)).map(x => ({ exe: x.exe, n: String(x.n || x.exe).slice(0, 60) })).slice(0, 30); if (p && Array.isArray(p.close)) g.close = Fechar.clean(p.close); c.game = g; }); },
     known: e => !!games()[String(e).toLowerCase()], isOff: e => (conf().off || []).includes(String(e).toLowerCase()),
     setOff: (e, n, off) => update(c => { const g = { ...DEFAULTS, ...(c.game || {}) }; e = String(e).toLowerCase(); g.off = (g.off || []).filter(x => x !== e); if (off) g.off.push(e); else if (!GAMES[e] && !(c.gameLib || {})[e] && !g.extra.some(x => x.exe.toLowerCase() === e)) g.extra = g.extra.concat({ exe: e, n: String(n || e).slice(0, 60) }).slice(-60); c.game = g; }),
     originalPlan: () => { const s = session(); return s && s.power ? s.power : null; },

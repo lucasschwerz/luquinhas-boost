@@ -53,7 +53,8 @@ function wipe(dir, filter = () => true) {
   return true;
 }
 const clean = {
-  temp: async () => (wipe(os.tmpdir()), wipe('C:\\Windows\\Temp')),
+  // old: só o que não muda há mais de 1 dia, para não apagar o que um programa aberto ou uma instalação ainda usa
+  temp: async old => { const f = old !== true ? undefined : d => n => { try { return Date.now() - fs.statSync(path.join(d, n)).mtimeMs > 864e5; } catch { return false; } }; for (const d of [os.tmpdir(), 'C:\\Windows\\Temp']) wipe(d, f && f(d)); return true; },
   prefetch: async () => wipe('C:\\Windows\\Prefetch'),
   bin: async () => (await ps('Clear-RecycleBin -Force -ErrorAction SilentlyContinue')).ok,
   wu: async () => { await run('net stop wuauserv'); wipe('C:\\Windows\\SoftwareDistribution\\Download'); return run('net start wuauserv'); },
@@ -125,7 +126,7 @@ const T = [
   { id: 'winmode', fps: 1, n: 'Otimizar Jogos em Janela e Sem Bordas', d: 'Ativa as otimizações do Windows 11 para jogos em janela (22H2 ou mais novo).', c: ['Desempenho'],
     compat: c => c.build >= 22621 ? null : 'Exige Windows 11 22H2 ou mais novo.',
     chkFn: async () => /SwapEffectUpgradeEnable=1/.test(String(await regGet(UGP, 'DirectXUserGlobalSettings') || '')),
-    keys: [{ k: UGP, v: 'DirectXUserGlobalSettings' }], on: [setDx(1)], off: [setDx(0)] },
+    keys: [{ k: UGP, v: 'DirectXUserGlobalSettings', to: 'SwapEffectUpgradeEnable=1;' }], on: [setDx(1)], off: [setDx(0)] },
   { id: 'gamesgen', fps: 1, star: 1, admin: 1, n: 'Otimizações Gerais para Jogos (prioridade multimídia)', d: 'Dá prioridade de CPU/GPU às tarefas de jogo no agendador multimídia do Windows.', c: ['Desempenho'], chk: [[SYSP, 'SystemResponsiveness', 10], [GAMES, 'Priority', 6]],
     on: [R(SYSP, 'SystemResponsiveness', 'REG_DWORD', 10), R(GAMES, 'GPU Priority', 'REG_DWORD', 8), R(GAMES, 'Priority', 'REG_DWORD', 6), R(GAMES, 'Scheduling Category', 'REG_SZ', 'High'), R(GAMES, 'SFIO Priority', 'REG_SZ', 'High')],
     off: [R(SYSP, 'SystemResponsiveness', 'REG_DWORD', 20), R(GAMES, 'GPU Priority', 'REG_DWORD', 8), R(GAMES, 'Priority', 'REG_DWORD', 2), R(GAMES, 'Scheduling Category', 'REG_SZ', 'Medium'), R(GAMES, 'SFIO Priority', 'REG_SZ', 'Normal')] },
@@ -223,7 +224,7 @@ const wt = { // perfil padrão do Terminal do Windows. O arquivo aceita comentá
   set: v => { try { let s = fs.readFileSync(wtFile(), 'utf8'); if (v === null) s = s.replace(WTR, ''); else if (WTR.test(s)) s = s.replace(WTR, (_m, a, _b, c) => `${a}"${v}"${c}`); else s = s.replace('{', `{\n    "defaultProfile": "${v}",`); fs.writeFileSync(wtFile(), s); return { ok: true }; } catch { return { ok: false, err: 'Não consegui gravar a configuração do Terminal.' }; } },
   ps: c => new Promise(r => execFile('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from("$ProgressPreference='SilentlyContinue';" + c, 'utf16le').toString('base64')], { windowsHide: true, timeout: 90000, maxBuffer: 1 << 24 }, (e, o) => r({ ok: !e, out: String(o || '').trim() }))),
 };
-for (const t of Extras({ ovOrig: () => game.originalOv(), mark: (k, v) => { const c = load(); c[k] = v; save(c); }, planTune, R, D, regGet, out, runx, regHas, plan: async () => game.originalPlan() || plan0(), svc: { cap: svcCapOf, res: svcRes }, ps, wt, mine: id => (load().applied || []).includes(id) })) { T.push(t); RISK[t.id] = { lv: t.lv, ask: t.ask, win: { pt: t.win }, lose: t.lose && { pt: t.lose }, undo: t.undo && { pt: t.undo } }; }
+for (const t of Extras({ ovOrig: () => game.originalOv(), nvSel: () => load().nvSel, mark: (k, v) => { const c = load(); c[k] = v; save(c); }, planTune, R, D, regGet, out, runx, regHas, plan: async () => game.originalPlan() || plan0(), svc: { cap: svcCapOf, res: svcRes }, ps, wt, mine: id => (load().applied || []).includes(id) })) { T.push(t); RISK[t.id] = { lv: t.lv, ask: t.ask, win: { pt: t.win }, lose: t.lose && { pt: t.lose }, undo: t.undo && { pt: t.undo } }; }
 for (const t of T) { const x = CAT.TXT[t.id]; if (x) [t.n, t.d, t.c] = x; t.hw = CAT.hwOf[t.id]; t.star = CAT.star.has(t.id) ? 1 : 0; t.old = !CAT.shown.has(t.id); }
 let sysCache;
 async function sys() {
@@ -246,10 +247,11 @@ async function stateOf(t) {
   } catch {}
   return null;
 }
+const readReg = async list => { const r = await ps(readScript(list)); return r.ok ? parseRead(list, r.out) : null; };
 const engine = require('./engine')({ T, RISK, load, save, log, io: {
   run: runx, state: stateOf,
   reg: a => new Promise(r => execFile('reg', a, { windowsHide: true }, (e, _o, se) => r({ ok: !e, err: e ? String(se || e.message).trim().slice(0, 200) : '' }))),
-  read: async list => { const r = await ps(readScript(list)); return r.ok ? parseRead(list, r.out) : null; },
+  read: readReg,
 } });
 // ---------- Modo Jogo ----------
 const Energia = require('./energia'), Fechar = require('./fechar'), FPS = require('./fps');
@@ -266,7 +268,7 @@ const game = Game({ load, save, log, io: {
   svcRunning: async n => /:\s*4\s+RUNNING/i.test(await out('sc', ['query', n])), svcStop: async n => (await runx(`net stop ${n} /y`)).ok, svcStart: async n => (await runx(`net start ${n}`)).ok,
 } });
 const gameOut = () => ({ ...game.state(), admin: adminNow }), sendAll = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
-const gameTick = async () => { try { const w = load().gameSession; if (await game.tick()) { const n = load().gameSession; if (!w !== !n) act('games', `${n ? 'Ligou' : 'Desligou'} o Modo Jogo${(n || w).name ? ` (${(n || w).name})` : ''}`, true); sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); } } catch (e) { log('Modo Jogo: ' + e.message); } };
+const gameTick = async () => { try { const w = load().gameSession; if (await game.tick()) { const n = load().gameSession; if (!w !== !n) act('games', `${n ? 'Ligou' : 'Desligou'} o Modo Jogo${(n || w).name ? ` (${(n || w).name})` : ''}`, true); sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); } if (novos6) novos6.tick(); await sleepWin(); } catch (e) { log('Modo Jogo: ' + e.message); } };
 const gameDo = f => async (_e, a) => { let r; try { r = await f(a); } catch (e) { log('Modo Jogo: ' + e.message); } if (mod) mod.trayTip(game.active()); return { ...gameOut(), res: r }; };
 ipcMain.handle('game:get', gameDo(() => {})); ipcMain.handle('game:start', gameDo(() => { act('games', 'Ligou o Modo Jogo'); return game.start(); })); ipcMain.handle('game:end', gameDo(() => { act('games', 'Desligou o Modo Jogo'); return game.end(); }));
 ipcMain.handle('game:set', gameDo(p => { game.set(p); gameTick(); }));
@@ -311,7 +313,14 @@ ipcMain.handle('init', async () => ({
   applied: (load().applied || []).filter(id => T.some(t => t.id === id)), lastClean: load().lastClean || null,
   admin: await run('net session >nul 2>&1'), alwaysAdmin: !!load().alwaysAdmin, up: os.uptime(), sys: await sys(), miras: novos4.miras(),
 }));
-ipcMain.handle('tweaks', async (_e, ids, en) => { const r = await engine.apply(ids, en); for (const id of ids) if (r.r[id]) { const t = T.find(x => x.id === id); act(t.hw ? 'hw' : 'opt', `${en ? 'Aplicou' : 'Desfez'} o ajuste "${t.n}"`); } return r; });
+// Uma mudança por vez. Dois pedidos quase juntos entram em fila, e o que já está ligado não é aplicado nem anotado de novo
+let twQ = Promise.resolve(); const twSeq = f => (twQ = twQ.then(f, f));
+ipcMain.handle('tweaks', (_e, ids, en) => twSeq(async () => {
+  const had = []; if (en) { const on = load().applied || []; for (const id of ids) { const t = T.find(x => x.id === id); if (t && on.includes(id) && await stateOf(t) === true) had.push(id); } }
+  const r = await engine.apply(ids.filter(i => !had.includes(i)), en); for (const i of had) { r.r[i] = true; r.s[i] = true; }
+  for (const id of ids) if (r.r[id] && !had.includes(id)) { const t = T.find(x => x.id === id); act(t.hw ? 'hw' : 'opt', `${en ? 'Aplicou' : 'Desfez'} o ajuste "${t.n}"`); }
+  return r;
+}));
 // Varredura assíncrona (em lotes): não bloqueia o processo principal, então a janela não congela enquanto a Limpeza calcula os tamanhos.
 const fsp = fs.promises, BATCH = 16;
 async function walk(p, st) {
@@ -451,7 +460,7 @@ function liveBegin(wc) {
 }
 ipcMain.handle('live:start', e => { liveWanted = true; liveWC = e.sender; liveSync(); return true; });
 ipcMain.handle('live:stop', () => { liveStop(); return true; });
-ipcMain.handle('elevate', () => doElevate());
+ipcMain.handle('elevate', async (_e, k) => { const put = v => { const c = load(); if (v) c.after = v; else delete c.after; save(c); }; if (k === 'rec') put({ k, t: Date.now() }); const ok = await doElevate(); if (!ok) put(null); return ok; });
 ipcMain.handle('adm:set', (_e, on) => { const c = load(); c.alwaysAdmin = !!on; save(c); return c.alwaysAdmin; });
 ipcMain.handle('theme', (e, o) => { try { const ok = /^#[0-9a-f]{6}$/i, w = BrowserWindow.fromWebContents(e.sender); if (o && ok.test(o.bg) && ok.test(o.sym)) { w.setTitleBarOverlay({ color: o.bg, symbolColor: o.sym, height: 36 }); w.setBackgroundColor(o.bg); } } catch {} });
 ipcMain.handle('health', async () => {
@@ -526,15 +535,25 @@ ipcMain.handle('bloat:remove', async (_e, ids) => {
 });
 ipcMain.handle('link', () => DISCORD && shell.openExternal(DISCORD));
 
-let win = null, mod = null, novos = null, novos3 = null, novos4 = null;
-function createWindow() {
-  if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); return win; }
-  win = new BrowserWindow({ width: 1240, height: 800, minWidth: 1000, minHeight: 640, backgroundColor: '#0a0a0a', autoHideMenuBar: true, titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0a', symbolColor: '#c4b5fd', height: 36 }, icon: path.join(__dirname, 'icon.png'),
+let win = null, mod = null, novos = null, novos3 = null, novos4 = null, novos6 = null;
+function createWindow(min) {
+  min = min === true; if (win && !win.isDestroyed()) { if (min) return win; if (win.isMinimized()) win.restore(); win.show(); win.focus(); return win; }
+  if (!min) slept = false; win = new BrowserWindow({ show: !min, width: 1240, height: 800, minWidth: 1000, minHeight: 640, backgroundColor: '#0a0a0a', autoHideMenuBar: true, titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0a', symbolColor: '#c4b5fd', height: 36 }, icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, backgroundThrottling: true } });
-  win.loadFile('index.html'); win.on('closed', () => { win = null; liveStop(); });
+  if (min) win.minimize(); win.loadFile('index.html'); win.on('closed', () => { win = null; liveStop(); });
   for (const ev of ['focus', 'blur', 'show', 'hide', 'minimize', 'restore']) win.on(ev, liveSync);
   win.webContents.once('did-finish-load', () => setTimeout(lowPriority, 2500));
   return win;
+}
+// Com um jogo aberto, a janela minimizada sai da memória (é a parte mais pesada do programa). Ela volta minimizada quando o jogo fecha.
+// Janela à vista, ou com algo pela metade, nunca é fechada.
+let slept = false;
+async function sleepWin() {
+  const s = load().gameSession, play = !!(s && !s.stuck && s.name && (s.seen || !s.manual));
+  if (!play) { if (slept) { slept = false; if (!win && !quitting) createWindow(true); } return; }
+  if (slept || !win || win.isDestroyed() || !win.isMinimized() || !mod || !mod.bgOn() || !mod.trayUp()) return;
+  const ok = await win.webContents.executeJavaScript('typeof canSleep==="function"&&canSleep()').catch(() => false); if (ok !== true || !win || win.isDestroyed() || !win.isMinimized()) return;
+  slept = true; win.destroy();
 }
 // Reabre o programa como administrador (UAC). Se der certo, grava "sempre administrador" e fecha esta instancia.
 let adminNow = false;
@@ -563,9 +582,10 @@ else {
     if (!adminNow && load().alwaysAdmin && !process.argv.includes('--hidden') && await doElevate()) return; // escondido no logon: sem janela de UAC
     planUpgrade().catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}); // só depois de saber se há permissão de administrador
     mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow });
-    novos = require('./novos')({ fala, game, gameSend: () => { sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); }, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysCache = null; }, ver: app.getVersion(), logPath, T });
+    novos = require('./novos')({ fala, game, gameSend: () => { sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); }, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.active(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysCache = null; }, ver: app.getVersion(), logPath, T });
     novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log });
+    novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();
     mod.start(); setInterval(gameTick, 15000); gameTick(); // devolve também o que uma queda de energia tenha deixado
     if (!process.argv.includes('--hidden') || !mod.bgOn()) createWindow(); // sem segundo plano não há bandeja para reabrir: mostra a janela
   });
@@ -573,9 +593,9 @@ else {
 let quitting = false;
 let ended = false;
 app.on('before-quit', e => {
-  quitting = true; liveStop(); if (novos) novos.stop(); if (novos3) novos3.stop();
+  quitting = true; liveStop(); if (novos) novos.stop(); if (novos3) novos3.stop(); if (novos6) novos6.stop();
   if (game.active() && !ended) { e.preventDefault(); ended = true; game.end().catch(() => {}).finally(() => app.quit()); } // sair no meio do Modo Jogo também devolve tudo
 });
 // Fechar a janela NAO encerra o programa (se "Executar em segundo plano" estiver ligado): ele continua na bandeja (setinha perto do relogio).
 // Para fechar de verdade: botao direito no icone da bandeja -> Encerrar.
-app.on('window-all-closed', () => { liveStop(); if (!mod) return app.quit(); if (quitting) return; if (mod.bgOn()) mod.onHidden(); else app.quit(); });
+app.on('window-all-closed', () => { liveStop(); if (!mod) return app.quit(); if (quitting) return; if (mod.bgOn()) { if (!slept) mod.onHidden(); } else app.quit(); });

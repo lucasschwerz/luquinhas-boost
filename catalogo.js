@@ -91,7 +91,7 @@
     reserved: ['Desativar Armazenamento Reservado', 'Libera cerca de 7 GB que o Windows separa para atualizações.', [G, D]],
   };
   const OPT = [
-    ['rec', 'RECOMENDADOS', 'star', ['bloat', 'activity', 'copilot', 'delivery', 'location', 'telemetry', 'dark', 'endtask', 'startrec', 'visualfx', 'ctxmenu', 'svcmanual', 'showext']],
+    ['rec', 'PARA UM WINDOWS MAIS LEVE', 'star', ['bloat', 'activity', 'copilot', 'delivery', 'location', 'telemetry', 'dark', 'endtask', 'startrec', 'visualfx', 'ctxmenu', 'svcmanual', 'showext']],
     ['ok', 'SEGURO', 'shield', ['clock24', 'taskbar', 'bsod', 'storebg', 'lockscreen', 'locktips', 'logonblur', 'recall', 's0net', 'wifisense', 'snap', 'gamemode', 'bgrec', 'longpaths', 'winmode', 'verbose', 'setthome', 'searchbox', 'widgets', 'menudelay', 'netopt', 'ipv4', 'homegal', 'bing', 'ps7', 'utc', 'battery', 'hidden', 'seconds']],
     ['care', 'CUIDADO', 'warn', ['xbox', 'onedrive']],
     ['lock', 'ATENÇÃO', 'lock', ['consumer', 'defender', 'fso', 'dvr', 'ipv6', 'notif', 'rdp', 'storesearch', 'teredo', 's3', 'oldstart', 'wpbt']],
@@ -102,10 +102,9 @@
   };
   const REC = ['telemetry', 'delivery', 'ctxmenu', 'widgets', 'w32prio', 'copilot', 'endtask', 'location', 'locktips', 'netopt', 'svcmanual', 'wpbt', 'showext', 'sticky'];
   const PRESETS = [
-    { id: 'rec', n: 'Recomendados', d: 'A base para o dia a dia: menos coleta de dados e menos coisa rodando à toa.', ids: REC },
-    { id: 'recgame', n: 'Recomendados + Gaming', d: 'A base mais o que mexe com jogos: mouse, atraso e plano de energia.', ids: [...REC, 'gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
-    { id: 'recpriv', n: 'Recomendados + Privacidade', d: 'A base mais o bloqueio de histórico, Bing e apps em segundo plano.', ids: [...REC, 'activity', 'bing', 'wifisense', 'storebg', 'storesearch'] },
-    { id: 'cs2', n: 'Gaming e Desempenho', d: 'Só o que pode mudar FPS ou atraso no CS2 e em outros competitivos.', ids: ['gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'w32prio', 'netopt', 'ipv4', 'visualfx', 'sticky', 'svcmanual', 'ultimate'] },
+    { id: 'rec', n: 'Windows leve', d: 'Menos coleta de dados e menos coisa rodando à toa. Não é para ganhar FPS.', ids: REC },
+    { id: 'recgame', n: 'Windows leve + Jogos', d: 'O Windows leve mais o que mexe com jogos: mouse, atraso e plano de energia.', ids: [...REC, 'gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
+    { id: 'recpriv', n: 'Windows leve + Privacidade', d: 'O Windows leve mais o bloqueio de histórico, Bing e apps em segundo plano.', ids: [...REC, 'activity', 'bing', 'wifisense', 'storebg', 'storesearch'] },
     { id: 'clean', n: 'Interface Limpa', d: 'Tira sugestões, anúncios e botões que sobram no Iniciar, na barra e no Explorador.', ids: ['startrec', 'searchbox', 'setthome', 'homegal', 'widgets', 'ctxmenu', 'showext', 'hidden', 'locktips', 'menudelay', 'logonblur'] },
     { id: 'luquinhas', n: 'Configs do Luquinhas', d: 'A seleção do criador: jogos, privacidade e aparência.', ids: ['ultimate', 'gamemode', 'dvr', 'storebg', 'gamesgen', 'netopt', 'delivery', 'mouse', 'sticky', 'visualfx', 'winmode', 'usbsusp', 'ntfs', 'svcmanual', 'telemetry', 'copilot', 'activity', 'recall', 'consumer', 'startrec', 'endtask', 'showext', 'hidden', 'ctxmenu', 'taskbar', 'hibernate'] },
   ];

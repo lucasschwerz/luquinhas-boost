@@ -103,5 +103,7 @@ module.exports = function ({ T, RISK, load, save, log, io }) {
     if (rest.length && rest.length < ids.length) { const y = await apply(rest, false); Object.assign(x.r, y.r); for (const i of rest) if (y.r[i]) delete x.e[i]; else x.e[i] = y.e[i]; x.mine = y.mine; }
     return { ok: ids.every(i => x.r[i]), total: ids.length, failed: ids.filter(i => !x.r[i]).map(i => ({ id: i, n: T.find(t => t.id === i).n, err: x.e[i] })), mine: x.mine };
   }
-  return { apply, revertAll };
+  // quem pediu depois espera quem pediu antes: dois pedidos ao mesmo tempo leriam e gravariam por cima um do outro
+  let q = Promise.resolve(); const seq = f => (...a) => (q = q.then(() => f(...a), () => f(...a)));
+  return { apply: seq(apply), revertAll: seq(revertAll), exclusive: f => seq(f)() };
 };
