@@ -12,6 +12,7 @@ const mk = (n, f) => Array.from({ length: n }, (_, i) => ({ g: 97, gt: 70, vm: 6
 test('partida: quem segurou os quadros', () => {
   assert.equal(sum(mk(60, () => ({}))).limit, 'gpu'); assert.equal(sum(mk(60, () => ({ g: 60, m: 98 }))).limit, 'cpu'); assert.equal(sum(mk(60, () => ({ g: 60 }))).limit, 'free'); assert.equal(sum(mk(60, i => ({ g: i % 2 ? 97 : 80 }))).limit, 'mix');
   const menu = sum(mk(60, i => ({ g: i < 30 ? 5 : 97 }))); assert.equal(menu.limit, 'gpu'); assert.equal(menu.act, 30); // menu não conta
+  const z = sum(mk(60, () => ({ g: 0 }))); assert.equal(z.g, null); assert.equal(z.act, 60); assert.equal(z.c.avg, 40); const leve = sum(mk(60, () => ({ g: 18 }))); assert.equal(leve.act, 60); assert.equal(leve.limit, 'free');
   const s = sum(mk(10, () => ({}))); assert.ok(s.short && s.limit === null); const no = sum(mk(60, () => ({ g: null, gt: null, vm: null }))); assert.equal(no.limit, null); assert.equal(no.g, null); assert.equal(sum(mk(60, () => ({ g: undefined, m: 99 }))).limit, 'cpu');
 });
 test('partida: avisos de calor, clock e memória', () => {

@@ -23,7 +23,7 @@
     for (const x of health || []) {
       if (x.state === 'on' && !T[x.id] && !['faststart', 'memint', 'refresh', 'power', 'channels', 'above4g'].includes(x.id)) ok.push({ id: x.id, t: [x.title], d: x.ev ? [x.ev] : null });
       if (x.id === 'stability' && x.state === 'unknown') ok.push({ id: x.id, t: ['Nenhum erro de hardware nos últimos 30 dias'], d: null });
-      if (x.state === 'unknown' && (x.src === 'bios' || x.id === 'rebar' || x.id === 'xmp')) only.push({ id: x.id, t: [x.title], d: [x.adv || x.ev] });
+      if (x.state === 'unknown' && (x.src === 'bios' || (x.id === 'rebar' && x.adv) || (x.id === 'xmp' && x.src === 'estimate'))) only.push({ id: x.id, t: [x.title], d: [x.adv || x.ev] });
     }
     const w = x => (W[x.id] || [50, 30])[x.lv === 'bad' ? 0 : 1];
     return { todo: o.map((x, i) => [x, i]).sort((a, b) => w(b[0]) - w(a[0]) || a[1] - b[1]).map(x => x[0]), ask, ok, bios: only };

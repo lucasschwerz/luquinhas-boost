@@ -22,7 +22,11 @@ const thin = (l, n = 72) => { if (l.length <= n) return l.map(r0); const o = [];
 
 // s: [{ g, gt, vm, c, m, p, mhz, r }], uma a cada 10 segundos
 function summary(s, { name, at, end }) {
-  const has = s.some(x => num(x.g) !== null), on = has ? s.filter(x => pos(x.g) !== null && x.g >= 30) : s.filter(x => pos(x.c) !== null), col = (k, l = on) => l.map(x => pos(x[k])).filter(x => x !== null); // menu e tela de carregamento quase não usam a placa: ficam de fora
+  // sem contador de placa, o Windows responde 0 o tempo todo: aí a placa conta como não medida
+  const has = s.some(x => pos(x.g) > 0); if (!has) s = s.map(x => ({ ...x, g: null }));
+  // menu e carregamento quase não usam a placa. O corte acompanha o jogo: um jogo leve em placa forte pode ficar em 20% o tempo todo
+  const gs = s.map(x => pos(x.g)).filter(x => x !== null).sort((a, b) => a - b), cut = Math.min(30, (gs[Math.floor(gs.length * .9)] || 0) / 2);
+  const on = has ? s.filter(x => pos(x.g) !== null && x.g >= cut) : s.filter(x => pos(x.c) !== null), col = (k, l = on) => l.map(x => pos(x[k])).filter(x => x !== null);
   const g = col('g'), gt = col('gt', s), c = col('c'), m = col('m'), p = col('p'), z = col('mhz'), ram = col('r', s), vm = col('vm', s), o = { name: String(name || '').slice(0, 60), at, end, n: s.length, act: on.length, limit: null, notes: [] };
   o.g = g.length ? { avg: r0(avg(g)), hi: r0(share(g, x => x >= 93) * 100) } : null; o.gt = gt.length ? { avg: r0(avg(gt)), max: r0(top(gt)) } : null;
   o.c = c.length ? { avg: r0(avg(c)), max: r0(top(c)), core: r0(avg(m)) } : null; o.mhz = z.length ? { avg: r0(avg(z)), min: Math.min(...z), max: top(z) } : null; o.r = ram.length ? { avg: r0(avg(ram)), max: r0(top(ram)) } : null; o.vm = vm.length ? { max: r0(top(vm)) } : null;
