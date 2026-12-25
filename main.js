@@ -52,9 +52,11 @@ function wipe(dir, filter = () => true) {
   try { for (const f of fs.readdirSync(dir)) if (filter(f)) try { fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } catch {} } catch {}
   return true;
 }
+// verdadeiro se nada ali dentro mudou no último dia
+function stale(p) { try { const s = fs.lstatSync(p); if (Date.now() - s.mtimeMs <= 864e5) return false; return !s.isDirectory() || fs.readdirSync(p).every(f => stale(path.join(p, f))); } catch { return false; } }
 const clean = {
   // old: só o que não muda há mais de 1 dia, para não apagar o que um programa aberto ou uma instalação ainda usa
-  temp: async old => { const f = old !== true ? undefined : d => n => { try { return Date.now() - fs.statSync(path.join(d, n)).mtimeMs > 864e5; } catch { return false; } }; for (const d of [os.tmpdir(), 'C:\\Windows\\Temp']) wipe(d, f && f(d)); return true; },
+  temp: async old => { const f = old !== true ? undefined : d => n => stale(path.join(d, n)); for (const d of [os.tmpdir(), 'C:\\Windows\\Temp']) wipe(d, f && f(d)); return true; },
   prefetch: async () => wipe('C:\\Windows\\Prefetch'),
   bin: async () => (await ps('Clear-RecycleBin -Force -ErrorAction SilentlyContinue')).ok,
   wu: async () => { await run('net stop wuauserv'); wipe('C:\\Windows\\SoftwareDistribution\\Download'); return run('net start wuauserv'); },
