@@ -39,7 +39,7 @@ module.exports = function ({ T, RISK, load, save, log, io }) {
   // que o antigo guardou, e o antigo deixa de cuidar daquele valor. Assim desfazer continua devolvendo o que o PC tinha.
   function adopt(t, old, o, c) {
     const oo = (c.orig || {})[old.id] || guess(old);
-    if (t.takes === old.id) { const g = oo.x || (String((old.off || [])[0]).match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [])[0]; if (g) o.x = g; return { id: old.id, orig: null }; } // plano de energia: volta ao que havia antes do antigo
+    if (t.takes === old.id) { const g = oo.x || (String((old.off || [])[0]).match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [])[0]; if (g) o.x = o.x && typeof o.x === 'object' && 'g' in o.x ? { ...o.x, g: typeof g === 'object' ? g.g : g } : g; return { id: old.id, orig: null }; } // plano de energia: volta ao que havia antes do antigo
     o.reg = o.reg.map(r => { const h = oo.reg.find(z => same(z, r)); return h ? { ...r, t: h.t, d: h.d } : r; });
     oo.reg = oo.reg.filter(r => !o.reg.some(z => same(z, r)));
     if (t.svcs && oo.x) for (const s of Object.keys(oo.x)) if (o.x && s in o.x) { o.x[s] = oo.x[s]; delete oo.x[s]; }

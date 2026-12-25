@@ -75,6 +75,10 @@ test('leitura dos ladrões', () => {
   assert.equal(La.parse(''), null); assert.equal(La.parse('{"ms":2500,"h":1,"ac":0}').dvr, 0, 'captura desligada não grava'); assert.equal(La.parse('{"ms":2500}').nv, null);
   assert.equal(La.steamMode('"UserLocalConfigStore"\n{\n"GameRecording"\n{\n"BackgroundRecordPath" "D:\\\\x"\n"BackgroundRecordMode"\t\t"1"\n}\n}'), 1); assert.equal(La.steamMode('"GameRecording"\n{\n"x" "2"\n}\n"Outro"\n{\n"BackgroundRecordMode" "1"\n}'), null); assert.equal(La.steamMode(''), null);
 });
+test('modo de energia toma o lugar do plano da 1.3.3 e guarda o plano de antes', async () => {
+  let c = { applied: ['power'], orig: { power: { reg: [], x: 'meu' } } }, got; const T = [{ id: 'power', old: 1, n: 'p', cap: async () => 0, res: async () => ({ ok: true }), on: [], off: [] }, { id: 'pmode', n: 'm', group: 'plan', takes: 'power', cap: async () => ({ g: 'agora', ov: 'x' }), res: async x => { got = x; return { ok: true }; }, on: [async () => ({ ok: true })], off: [] }];
+  const E = Engine({ T, RISK: { pmode: { lv: 'g' } }, load: () => JSON.parse(JSON.stringify(c)), save: x => { c = x; }, log() {}, io: { state: async () => true, run: async () => ({ ok: true }) } }); await E.apply(['pmode'], true); assert.deepEqual(c.applied, ['pmode']); await E.apply(['pmode'], false); assert.deepEqual(got, { g: 'meu', ov: 'x' });
+});
 test('energia: alvo por processador e identificadores do Windows', () => {
   assert.equal(En.MAX, 'ded574b5-45a0-4f42-8737-46345c09c238'); assert.equal(En.goal({ kind: 'uni' }), null); assert.deepEqual(En.goal({ kind: 'x3d2' }), { g: En.BAL, force: true }); assert.equal(En.goal({ kind: 'hyb' }).ov, En.MAX); assert.equal(En.goal({ kind: 'uni', lap: true }).ov, En.MAX); assert.equal(En.norm(null), En.MID); assert.equal(En.norm('{DED574B5-45A0-4F42-8737-46345C09C238}'), En.MAX); assert.throws(() => En.script("x'; calc"));
 });
