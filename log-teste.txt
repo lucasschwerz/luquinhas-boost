@@ -1,0 +1,3 @@
+2026-12-26T15:13:25.614Z memcomp aplicar FALHOU: O Windows recusou. O serviço SysMain precisa estar ligado para mudar isto. Nada ficou alterado.
+2026-12-26T15:17:58.153Z Modo Jogo ligado: Counter-Strike 2
+2026-12-26T15:18:52.708Z Modo Jogo desligado

@@ -1,0 +1,752 @@
+
+> luquinhas-boost@1.5.0 test
+> node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js test/versao.test.js test/backup.test.js test/hags.test.js test/fps.test.js test/achados.test.js test/sensi.test.js test/hidnativo.test.js
+
+TAP version 13
+# Subtest: extras: ids únicos, textos completos e todo valor alterado pode ser desfeito
+ok 1 - extras: ids únicos, textos completos e todo valor alterado pode ser desfeito
+  ---
+  duration_ms: 9.1075
+  type: 'test'
+  ...
+# Subtest: verificador: vereditos
+ok 2 - verificador: vereditos
+  ---
+  duration_ms: 2.7512
+  type: 'test'
+  ...
+# Subtest: ajustes por jogo não mexem nas outras opções
+ok 3 - ajustes por jogo não mexem nas outras opções
+  ---
+  duration_ms: 0.9593
+  type: 'test'
+  ...
+# Subtest: biblioteca: lê a Steam, ignora utilitários e acha o executável
+ok 4 - biblioteca: lê a Steam, ignora utilitários e acha o executável
+  ---
+  duration_ms: 17.2666
+  type: 'test'
+  ...
+# Subtest: limpeza avançada: só caches; senhas, cookies e histórico ficam
+ok 5 - limpeza avançada: só caches; senhas, cookies e histórico ficam
+  ---
+  duration_ms: 8.8428
+  type: 'test'
+  ...
+# Subtest: análise única: ordem por peso, sem repetir assunto
+ok 6 - análise única: ordem por peso, sem repetir assunto
+  ---
+  duration_ms: 2.6488
+  type: 'test'
+  ...
+# Subtest: partida: quem segurou os quadros
+ok 7 - partida: quem segurou os quadros
+  ---
+  duration_ms: 3.8888
+  type: 'test'
+  ...
+# Subtest: partida: avisos de calor, clock e memória
+ok 8 - partida: avisos de calor, clock e memória
+  ---
+  duration_ms: 1.3072
+  type: 'test'
+  ...
+# Subtest: partida: leitura das duas fontes
+ok 9 - partida: leitura das duas fontes
+  ---
+  duration_ms: 0.6327
+  type: 'test'
+  ...
+# Subtest: por baixo dos ajustes: lê dos próprios comandos
+ok 10 - por baixo dos ajustes: lê dos próprios comandos
+  ---
+  duration_ms: 1.0607
+  type: 'test'
+  ...
+# Subtest: NVIDIA: cada opção à parte, e trocar devolve o que saiu
+ok 11 - NVIDIA: cada opção à parte, e trocar devolve o que saiu
+  ---
+  duration_ms: 0.6377
+  type: 'test'
+  ...
+# Subtest: relatório de ajuda não leva nada pessoal
+ok 12 - relatório de ajuda não leva nada pessoal
+  ---
+  duration_ms: 24.4795
+  type: 'test'
+  ...
+# Subtest: backup: lista de fechar, guias e comparações voltam conferidos
+ok 13 - backup: lista de fechar, guias e comparações voltam conferidos
+  ---
+  duration_ms: 3.0362
+  type: 'test'
+  ...
+# Subtest: drivers: componentes do Windows não contam como importantes
+ok 14 - drivers: componentes do Windows não contam como importantes
+  ---
+  duration_ms: 1.3493
+  type: 'test'
+  ...
+# Subtest: motor: dois pedidos ao mesmo tempo entram em fila
+ok 15 - motor: dois pedidos ao mesmo tempo entram em fila
+  ---
+  duration_ms: 34.7546
+  type: 'test'
+  ...
+# Subtest: presets: um só caminho para FPS
+ok 16 - presets: um só caminho para FPS
+  ---
+  duration_ms: 0.3931
+  type: 'test'
+  ...
+# Subtest: catálogo: 56 ajustes, contagem por categoria e tamanho dos presets
+ok 17 - catálogo: 56 ajustes, contagem por categoria e tamanho dos presets
+  ---
+  duration_ms: 2.128
+  type: 'test'
+  ...
+# Subtest: todo ajuste mostrado existe, e nenhum preset tem ajuste arriscado
+ok 18 - todo ajuste mostrado existe, e nenhum preset tem ajuste arriscado
+  ---
+  duration_ms: 0.5228
+  type: 'test'
+  ...
+# Subtest: dois ajustes no mesmo valor não ligam juntos
+ok 19 - dois ajustes no mesmo valor não ligam juntos
+  ---
+  duration_ms: 2.1416
+  type: 'test'
+  ...
+# Subtest: registro: só aceita os lugares conhecidos
+ok 20 - registro: só aceita os lugares conhecidos
+  ---
+  duration_ms: 0.7161
+  type: 'test'
+  ...
+# Subtest: drivers: versão da NVIDIA, driver mais antigo ignorado e falha não vira "em dia"
+ok 21 - drivers: versão da NVIDIA, driver mais antigo ignorado e falha não vira "em dia"
+  ---
+  duration_ms: 15.6101
+  type: 'test'
+  ...
+# Subtest: NVIDIA: resposta incompleta é recusada
+ok 22 - NVIDIA: resposta incompleta é recusada
+  ---
+  duration_ms: 0.3941
+  type: 'test'
+  ...
+# Subtest: aplicativos: ids únicos, endereços https e busca pelo nome válida
+ok 23 - aplicativos: ids únicos, endereços https e busca pelo nome válida
+  ---
+  duration_ms: 0.8797
+  type: 'test'
+  ...
+# Subtest: BIOS: guia segue o processador e a placa
+ok 24 - BIOS: guia segue o processador e a placa
+  ---
+  duration_ms: 1.3453
+  type: 'test'
+  ...
+# Subtest: ajuste antigo com valor guardado: o novo herda, e desfazer os dois devolve o original
+ok 25 - ajuste antigo com valor guardado: o novo herda, e desfazer os dois devolve o original
+  ---
+  duration_ms: 4.9309
+  type: 'test'
+  ...
+# Subtest: ajuste da 1.3.3, sem valor guardado: usa o padrão do Windows e some quando o novo assume tudo
+ok 26 - ajuste da 1.3.3, sem valor guardado: usa o padrão do Windows e some quando o novo assume tudo
+  ---
+  duration_ms: 1.6685
+  type: 'test'
+  ...
+# Subtest: marca antiga que não vale mais não impede guardar o valor original
+ok 27 - marca antiga que não vale mais não impede guardar o valor original
+  ---
+  duration_ms: 0.4838
+  type: 'test'
+  ...
+# Subtest: acesso negado vira uma explicação que dá para entender
+ok 28 - acesso negado vira uma explicação que dá para entender
+  ---
+  duration_ms: 0.684
+  type: 'test'
+  ...
+# Subtest: Widgets não usa mais a chave que o Windows protege
+ok 29 - Widgets não usa mais a chave que o Windows protege
+  ---
+  duration_ms: 0.677
+  type: 'test'
+  ...
+# Subtest: desfazer tudo tenta de novo o que dependia de outro ajuste
+ok 30 - desfazer tudo tenta de novo o que dependia de outro ajuste
+  ---
+  duration_ms: 0.5303
+  type: 'test'
+  ...
+# Subtest: as animações do app não dependem das animações do Windows
+ok 31 - as animações do app não dependem das animações do Windows
+  ---
+  duration_ms: 2.0737
+  type: 'test'
+  ...
+# Subtest: o plano de energia tem o mesmo nome em todas as telas
+ok 32 - o plano de energia tem o mesmo nome em todas as telas
+  ---
+  duration_ms: 0.5229
+  type: 'test'
+  ...
+# Subtest: MPO saiu das telas, mas quem já tinha ligado ainda consegue desfazer
+ok 33 - MPO saiu das telas, mas quem já tinha ligado ainda consegue desfazer
+  ---
+  duration_ms: 0.2
+  type: 'test'
+  ...
+# Subtest: saída em português do Windows não perde os acentos
+ok 34 - saída em português do Windows não perde os acentos
+  ---
+  duration_ms: 0.3967
+  type: 'test'
+  ...
+# Subtest: opções de inicialização: só sai o que está ligado, com o +exec no fim e sem comando que não existe no CS2
+ok 35 - opções de inicialização: só sai o que está ligado, com o +exec no fim e sem comando que não existe no CS2
+  ---
+  duration_ms: 2.1408
+  type: 'test'
+  ...
+# Subtest: monitor: junta 143/144, acha o nome certo e só avisa quando falta taxa de verdade
+ok 36 - monitor: junta 143/144, acha o nome certo e só avisa quando falta taxa de verdade
+  ---
+  duration_ms: 2.1697
+  type: 'test'
+  ...
+# Subtest: monitor: o comando só aceita um monitor e uma taxa de verdade
+ok 37 - monitor: o comando só aceita um monitor e uma taxa de verdade
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  ...
+# Subtest: backup: vai e volta igual
+ok 38 - backup: vai e volta igual
+  ---
+  duration_ms: 1.8783
+  type: 'test'
+  ...
+# Subtest: backup: arquivo de outra pessoa não traz comando, tecla nem ajuste estranho
+ok 39 - backup: arquivo de outra pessoa não traz comando, tecla nem ajuste estranho
+  ---
+  duration_ms: 0.6894
+  type: 'test'
+  ...
+# Subtest: backup: recusa o que não é backup, o que é grande demais e o de versão mais nova
+ok 40 - backup: recusa o que não é backup, o que é grande demais e o de versão mais nova
+  ---
+  duration_ms: 0.3091
+  type: 'test'
+  ...
+# Subtest: miras.txt: todas as linhas valem, e uma linha errada não derruba a lista
+ok 41 - miras.txt: todas as linhas valem, e uma linha errada não derruba a lista
+  ---
+  duration_ms: 4.7843
+  type: 'test'
+  ...
+# Subtest: desfazer devolve o valor que estava antes, e apaga o que não existia
+ok 42 - desfazer devolve o valor que estava antes, e apaga o que não existia
+  ---
+  duration_ms: 6.3482
+  type: 'test'
+  ...
+# Subtest: plano de energia volta ao que a pessoa usava, não ao Equilibrado
+ok 43 - plano de energia volta ao que a pessoa usava, não ao Equilibrado
+  ---
+  duration_ms: 0.492
+  type: 'test'
+  ...
+# Subtest: reativar não troca o original pelo valor do ajuste
+ok 44 - reativar não troca o original pelo valor do ajuste
+  ---
+  duration_ms: 0.7597
+  type: 'test'
+  ...
+# Subtest: ajuste ativado por versão antiga usa o padrão do Windows
+ok 45 - ajuste ativado por versão antiga usa o padrão do Windows
+  ---
+  duration_ms: 0.4376
+  type: 'test'
+  ...
+# Subtest: falha no meio desfaz o que já tinha mudado
+ok 46 - falha no meio desfaz o que já tinha mudado
+  ---
+  duration_ms: 0.7509
+  type: 'test'
+  ...
+# Subtest: sem conseguir ler o original, não altera nada
+ok 47 - sem conseguir ler o original, não altera nada
+  ---
+  duration_ms: 0.2627
+  type: 'test'
+  ...
+# Subtest: vermelho é recusado em lote e aceito sozinho
+ok 48 - vermelho é recusado em lote e aceito sozinho
+  ---
+  duration_ms: 0.583
+  type: 'test'
+  ...
+# Subtest: Reverter tudo conta a verdade quando algo falha
+ok 49 - Reverter tudo conta a verdade quando algo falha
+  ---
+  duration_ms: 1.2011
+  type: 'test'
+  ...
+# Subtest: leitura do registro: tipos, -1 e valor ausente
+ok 50 - leitura do registro: tipos, -1 e valor ausente
+  ---
+  duration_ms: 0.7821
+  type: 'test'
+  ...
+# Subtest: regTargets entende add e delete
+ok 51 - regTargets entende add e delete
+  ---
+  duration_ms: 1.4281
+  type: 'test'
+  ...
+# Subtest: jogos em janela preserva VRR e HDR automático
+ok 52 - jogos em janela preserva VRR e HDR automático
+  ---
+  duration_ms: 0.3384
+  type: 'test'
+  ...
+# Subtest: cfg do CS2: backup só quando o conteúdo muda, sem sobrescrever backups
+ok 53 - cfg do CS2: backup só quando o conteúdo muda, sem sobrescrever backups
+  ---
+  duration_ms: 9.7259
+  type: 'test'
+  ...
+# Subtest: nomes de valor com espaço são guardados inteiros
+ok 54 - nomes de valor com espaço são guardados inteiros
+  ---
+  duration_ms: 0.2593
+  type: 'test'
+  ...
+# Subtest: todo ajuste do programa tem nível e consequências, e todo valor que ele muda é guardado
+ok 55 - todo ajuste do programa tem nível e consequências, e todo valor que ele muda é guardado
+  ---
+  duration_ms: 2.0418
+  type: 'test'
+  ...
+# Subtest: reconhece o tipo de processador
+ok 56 - reconhece o tipo de processador
+  ---
+  duration_ms: 2.044
+  type: 'test'
+  ...
+# Subtest: placa dedicada ou integrada, e notebook
+ok 57 - placa dedicada ou integrada, e notebook
+  ---
+  duration_ms: 1.3232
+  type: 'test'
+  ...
+# Subtest: botão de FPS: escolhe pela máquina, nunca inclui risco, e todo item tem motivo
+ok 58 - botão de FPS: escolhe pela máquina, nunca inclui risco, e todo item tem motivo
+  ---
+  duration_ms: 8.2778
+  type: 'test'
+  ...
+# Subtest: preset em PC que perde com ele: troca o plano e tira o que atrapalha
+ok 59 - preset em PC que perde com ele: troca o plano e tira o que atrapalha
+  ---
+  duration_ms: 0.4652
+  type: 'test'
+  ...
+# Subtest: ladrões: PC em ordem não acusa nada, e o que não foi lido não vira acusação
+ok 60 - ladrões: PC em ordem não acusa nada, e o que não foi lido não vira acusação
+  ---
+  duration_ms: 1.2156
+  type: 'test'
+  ...
+# Subtest: ladrões: acha cada um
+ok 61 - ladrões: acha cada um
+  ---
+  duration_ms: 0.9129
+  type: 'test'
+  ...
+# Subtest: taxa do mouse
+ok 62 - taxa do mouse
+  ---
+  duration_ms: 18.9762
+  type: 'test'
+  ...
+# Subtest: antes e depois: lê os resultados
+ok 63 - antes e depois: lê os resultados
+  ---
+  duration_ms: 2.0662
+  type: 'test'
+  ...
+# Subtest: antes e depois: só diz que ganhou quando passa da variação
+ok 64 - antes e depois: só diz que ganhou quando passa da variação
+  ---
+  duration_ms: 1.101
+  type: 'test'
+  ...
+# Subtest: guias: sete jogos, ordem do mais pesado para o mais leve, e toda opção diz o que se perde
+ok 65 - guias: sete jogos, ordem do mais pesado para o mais leve, e toda opção diz o que se perde
+  ---
+  duration_ms: 1.4202
+  type: 'test'
+  ...
+# Subtest: fechar programas: nunca o Windows, loja, anti-cheat, antivírus ou jogo
+ok 66 - fechar programas: nunca o Windows, loja, anti-cheat, antivírus ou jogo
+  ---
+  duration_ms: 2.5495
+  type: 'test'
+  ...
+# Subtest: fechar programas: lista, caminhos e como abrir de volta
+ok 67 - fechar programas: lista, caminhos e como abrir de volta
+  ---
+  duration_ms: 1.3788
+  type: 'test'
+  ...
+# Subtest: leitura dos ladrões
+ok 68 - leitura dos ladrões
+  ---
+  duration_ms: 1.7487
+  type: 'test'
+  ...
+# Subtest: modo de energia toma o lugar do plano da 1.3.3 e guarda o plano de antes
+ok 69 - modo de energia toma o lugar do plano da 1.3.3 e guarda o plano de antes
+  ---
+  duration_ms: 1.6421
+  type: 'test'
+  ...
+# Subtest: energia: alvo por processador e identificadores do Windows
+ok 70 - energia: alvo por processador e identificadores do Windows
+  ---
+  duration_ms: 0.7751
+  type: 'test'
+  ...
+# Subtest: dois planos de energia não convivem: o novo desfaz o antigo, e volta se falhar
+ok 71 - dois planos de energia não convivem: o novo desfaz o antigo, e volta se falhar
+  ---
+  duration_ms: 1.0589
+  type: 'test'
+  ...
+# Subtest: Modo Jogo fecha o escolhido, respeita quem pergunta se quer salvar, e abre tudo de volta
+ok 72 - Modo Jogo fecha o escolhido, respeita quem pergunta se quer salvar, e abre tudo de volta
+  ---
+  duration_ms: 3.0036
+  type: 'test'
+  ...
+# Subtest: Modo Jogo: forçar, não abrir de volta, já aberto pela pessoa, e falha ao abrir
+ok 73 - Modo Jogo: forçar, não abrir de volta, já aberto pela pessoa, e falha ao abrir
+  ---
+  duration_ms: 0.7708
+  type: 'test'
+  ...
+# Subtest: Modo Jogo: o PC reiniciou no meio, então nada abre sozinho; e sem saber das janelas, não força ninguém
+ok 74 - Modo Jogo: o PC reiniciou no meio, então nada abre sozinho; e sem saber das janelas, não força ninguém
+  ---
+  duration_ms: 1.1575
+  type: 'test'
+  ...
+# Subtest: Modo Jogo: energia certa por processador, e devolve
+ok 75 - Modo Jogo: energia certa por processador, e devolve
+  ---
+  duration_ms: 1.2205
+  type: 'test'
+  ...
+# Subtest: a lista de fechar passa por conferência ao salvar
+ok 76 - a lista de fechar passa por conferência ao salvar
+  ---
+  duration_ms: 0.3261
+  type: 'test'
+  ...
+# Subtest: cabo do monitor: vale a saída em que ele está, não o que a placa diz da resolução
+ok 77 - cabo do monitor: vale a saída em que ele está, não o que a placa diz da resolução
+  ---
+  duration_ms: 3.0853
+  type: 'test'
+  ...
+# Subtest: HAGS: ligado de fábrica, sem valor no registro, aparece ligado (caso da RTX 5070)
+ok 78 - HAGS: ligado de fábrica, sem valor no registro, aparece ligado (caso da RTX 5070)
+  ---
+  duration_ms: 2.2585
+  type: 'test'
+  ...
+# Subtest: HAGS: só diz que não aceita quando o Windows diz isso
+ok 79 - HAGS: só diz que não aceita quando o Windows diz isso
+  ---
+  duration_ms: 0.7692
+  type: 'test'
+  ...
+# Subtest: HAGS: ligar, desligar e desfazer mostram o estado certo antes de reiniciar
+ok 80 - HAGS: ligar, desligar e desfazer mostram o estado certo antes de reiniciar
+  ---
+  duration_ms: 0.3074
+  type: 'test'
+  ...
+# Subtest: acesso nativo: só Razer, só o que apareceu na busca, só relatório de configuração
+ok 81 - acesso nativo: só Razer, só o que apareceu na busca, só relatório de configuração
+  ---
+  duration_ms: 5.0623
+  type: 'test'
+  ...
+# Subtest: programas das marcas abertos
+ok 82 - programas das marcas abertos
+  ---
+  duration_ms: 1.3165
+  type: 'test'
+  ...
+# Subtest: miras: todo código é válido, sem nome repetido, e desenha algo que cabe na miniatura
+ok 83 - miras: todo código é válido, sem nome repetido, e desenha algo que cabe na miniatura
+  ---
+  duration_ms: 11.244
+  type: 'test'
+  ...
+# Subtest: miras: código do CS2 com uma letra trocada, ou do formato antigo, é recusado
+ok 84 - miras: código do CS2 com uma letra trocada, ou do formato antigo, é recusado
+  ---
+  duration_ms: 1.2304
+  type: 'test'
+  ...
+# Subtest: miras: VALORANT sai nos mesmos pixels da prévia do vcrdb
+ok 85 - miras: VALORANT sai nos mesmos pixels da prévia do vcrdb
+  ---
+  duration_ms: 0.9583
+  type: 'test'
+  ...
+# Subtest: Vanguard: Windows 11 e 10, itens que faltam e o modo só durante o jogo
+ok 86 - Vanguard: Windows 11 e 10, itens que faltam e o modo só durante o jogo
+  ---
+  duration_ms: 1.9064
+  type: 'test'
+  ...
+# Subtest: conexão: VALORANT entra na conta do caminho até o jogo
+ok 87 - conexão: VALORANT entra na conta do caminho até o jogo
+  ---
+  duration_ms: 0.438
+  type: 'test'
+  ...
+# Subtest: BIOS: modo UEFI vem da função do Windows, do Secure Boot ligado ou fica em aberto
+ok 88 - BIOS: modo UEFI vem da função do Windows, do Secure Boot ligado ou fica em aberto
+  ---
+  duration_ms: 0.3499
+  type: 'test'
+  ...
+# Subtest: Epic: launcher novo, com jogo mudado de estado, apagado, expansão e linha cortada
+ok 89 - Epic: launcher novo, com jogo mudado de estado, apagado, expansão e linha cortada
+  ---
+  duration_ms: 16.1759
+  type: 'test'
+  ...
+# Subtest: lojas que ficam no registro: pega o jogo e deixa o lançador de fora
+ok 90 - lojas que ficam no registro: pega o jogo e deixa o lançador de fora
+  ---
+  duration_ms: 2.8166
+  type: 'test'
+  ...
+# Subtest: Xbox: lê o executável do MicrosoftGame.config
+ok 91 - Xbox: lê o executável do MicrosoftGame.config
+  ---
+  duration_ms: 2.7367
+  type: 'test'
+  ...
+# Subtest: vigia: só avisa o que já funcionou, junta com a atualização do Windows e sabe esquecer
+ok 92 - vigia: só avisa o que já funcionou, junta com a atualização do Windows e sabe esquecer
+  ---
+  duration_ms: 1.5033
+  type: 'test'
+  ...
+# Subtest: inicialização: lê o estado do Gerenciador de Tarefas e classifica
+ok 93 - inicialização: lê o estado do Gerenciador de Tarefas e classifica
+  ---
+  duration_ms: 14.023
+  type: 'test'
+  ...
+# Subtest: conexão: contas e onde está o problema
+ok 94 - conexão: contas e onde está o problema
+  ---
+  duration_ms: 1.5702
+  type: 'test'
+  ...
+# Subtest: NVIDIA: as opções pedidas, sem gravar o que já está no padrão
+ok 95 - NVIDIA: as opções pedidas, sem gravar o que já está no padrão
+  ---
+  duration_ms: 0.8679
+  type: 'test'
+  ...
+# Subtest: Modo Jogo: reconhece a biblioteca, respeita quem saiu e soma o tempo de jogo
+ok 96 - Modo Jogo: reconhece a biblioteca, respeita quem saiu e soma o tempo de jogo
+  ---
+  duration_ms: 2.1655
+  type: 'test'
+  ...
+# Subtest: cores: branco, preto e qualquer cor continuam legíveis nos dois temas
+ok 97 - cores: branco, preto e qualquer cor continuam legíveis nos dois temas
+  ---
+  duration_ms: 3.1244
+  type: 'test'
+  ...
+# Subtest: idiomas: ajustes, avisos e presets têm inglês e espanhol, com os mesmos valores
+ok 98 - idiomas: ajustes, avisos e presets têm inglês e espanhol, com os mesmos valores
+  ---
+  duration_ms: 15.7448
+  type: 'test'
+  ...
+# Subtest: liga com o jogo, não toca no jogo/Discord/Word, e devolve tudo ao fechar
+ok 99 - liga com o jogo, não toca no jogo/Discord/Word, e devolve tudo ao fechar
+  ---
+  duration_ms: 5.6513
+  type: 'test'
+  ...
+# Subtest: leitura de processos que falha não encerra a sessão
+ok 100 - leitura de processos que falha não encerra a sessão
+  ---
+  duration_ms: 0.4503
+  type: 'test'
+  ...
+# Subtest: programa fechado no meio: ao reabrir sem o jogo, devolve
+ok 101 - programa fechado no meio: ao reabrir sem o jogo, devolve
+  ---
+  duration_ms: 0.3704
+  type: 'test'
+  ...
+# Subtest: sem administrador, pula os serviços e registra
+ok 102 - sem administrador, pula os serviços e registra
+  ---
+  duration_ms: 0.3092
+  type: 'test'
+  ...
+# Subtest: respeita plano trocado no meio e ajuste permanente de energia
+ok 103 - respeita plano trocado no meio e ajuste permanente de energia
+  ---
+  duration_ms: 0.7567
+  type: 'test'
+  ...
+# Subtest: manual fica ligado sem jogo e desliga depois que o jogo aberto fecha
+ok 104 - manual fica ligado sem jogo e desliga depois que o jogo aberto fecha
+  ---
+  duration_ms: 1.1376
+  type: 'test'
+  ...
+# Subtest: o que não voltou fica guardado para tentar de novo
+ok 105 - o que não voltou fica guardado para tentar de novo
+  ---
+  duration_ms: 1.0085
+  type: 'test'
+  ...
+# Subtest: plano indisponível não vira promessa
+ok 106 - plano indisponível não vira promessa
+  ---
+  duration_ms: 0.8061
+  type: 'test'
+  ...
+# Subtest: jogo adicionado pela pessoa
+ok 107 - jogo adicionado pela pessoa
+  ---
+  duration_ms: 0.9023
+  type: 'test'
+  ...
+# Subtest: tasklist
+ok 108 - tasklist
+  ---
+  duration_ms: 0.5802
+  type: 'test'
+  ...
+# Subtest: vídeo: muda só o pedido, preserva resolução e formato, e volta igual
+ok 109 - vídeo: muda só o pedido, preserva resolução e formato, e volta igual
+  ---
+  duration_ms: 1.9925
+  type: 'test'
+  ...
+# Subtest: sensibilidade: bate com os valores publicados para a mesma volta
+ok 110 - sensibilidade: bate com os valores publicados para a mesma volta
+  ---
+  duration_ms: 3.795
+  type: 'test'
+  ...
+# Subtest: sensibilidade: ida e volta em todos os jogos
+ok 111 - sensibilidade: ida e volta em todos os jogos
+  ---
+  duration_ms: 11.2729
+  type: 'test'
+  ...
+# Subtest: sensibilidade: outro DPI, régua e números errados
+ok 112 - sensibilidade: outro DPI, régua e números errados
+  ---
+  duration_ms: 2.2541
+  type: 'test'
+  ...
+# Subtest: sensibilidade: ids únicos e textos completos
+ok 113 - sensibilidade: ids únicos e textos completos
+  ---
+  duration_ms: 0.3387
+  type: 'test'
+  ...
+# Subtest: sensibilidade: vai no backup conferida
+ok 114 - sensibilidade: vai no backup conferida
+  ---
+  duration_ms: 2.0466
+  type: 'test'
+  ...
+# Subtest: sensibilidade: jogos novos batem com as tabelas publicadas
+ok 115 - sensibilidade: jogos novos batem com as tabelas publicadas
+  ---
+  duration_ms: 0.6046
+  type: 'test'
+  ...
+# Subtest: sensibilidade: cada nome instalado cai em um jogo só
+ok 116 - sensibilidade: cada nome instalado cai em um jogo só
+  ---
+  duration_ms: 3.2556
+  type: 'test'
+  ...
+# Subtest: versão: sem novidade, não gasta consulta da API
+ok 117 - versão: sem novidade, não gasta consulta da API
+  ---
+  duration_ms: 1.5962
+  type: 'test'
+  ...
+# Subtest: versão: ao abrir o programa, avisa sem usar a API
+ok 118 - versão: ao abrir o programa, avisa sem usar a API
+  ---
+  duration_ms: 0.9418
+  type: 'test'
+  ...
+# Subtest: versão: com o limite da API estourado, ainda atualiza e confere o arquivo
+ok 119 - versão: com o limite da API estourado, ainda atualiza e confere o arquivo
+  ---
+  duration_ms: 0.9183
+  type: 'test'
+  ...
+# Subtest: versão: sem SHA256.txt, ou com nome estranho nele, não oferece instalação automática
+ok 120 - versão: sem SHA256.txt, ou com nome estranho nele, não oferece instalação automática
+  ---
+  duration_ms: 1501.5099
+  type: 'test'
+  ...
+# Subtest: versão: a API responde, vale a impressão digital dela
+ok 121 - versão: a API responde, vale a impressão digital dela
+  ---
+  duration_ms: 0.72
+  type: 'test'
+  ...
+# Subtest: versão: sem internet devolve nada; só a API de pé também serve
+ok 122 - versão: sem internet devolve nada; só a API de pé também serve
+  ---
+  duration_ms: 0.3383
+  type: 'test'
+  ...
+# Subtest: versão: comparação de números
+ok 123 - versão: comparação de números
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+1..123
+# tests 123
+# suites 0
+# pass 123
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2069.7509

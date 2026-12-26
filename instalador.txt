@@ -1,0 +1,3 @@
+instalou 1.3.3 na tentativa 1, espera de 0 s, codigo 0
+instalou 1.5.0 na tentativa 1, espera de 0 s, codigo 0
+programa instalado abriu

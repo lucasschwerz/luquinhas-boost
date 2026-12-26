@@ -1,0 +1,16 @@
+dist:
+total 120500
+drwxr-xr-x 1 runneradmin 197121         0 Dec 26 15:10 .
+drwxr-xr-x 1 runneradmin 197121         0 Dec 26 15:10 ..
+-rwxr-xr-x 1 runneradmin 197121 123231823 Dec 26 15:10 Luquinhas Boost Setup 1.5.0.exe
+-rw-r--r-- 1 runneradmin 197121    130430 Dec 26 15:10 Luquinhas Boost Setup 1.5.0.exe.blockmap
+-rw-r--r-- 1 runneradmin 197121      7789 Dec 26 15:10 builder-debug.yml
+drwxr-xr-x 1 runneradmin 197121         0 Dec 26 15:10 win-unpacked
+
+dist/win-unpacked/resources:
+total 7000
+drwxr-xr-x 1 runneradmin 197121       0 Dec 26 15:10 .
+drwxr-xr-x 1 runneradmin 197121       0 Dec 26 15:10 ..
+-rw-r--r-- 1 runneradmin 197121 7051335 Dec 26 15:10 app.asar
+drwxr-xr-x 1 runneradmin 197121       0 Dec 26 15:10 app.asar.unpacked
+-rwxr-xr-x 1 runneradmin 197121  107520 Jun 17  2019 elevate.exe

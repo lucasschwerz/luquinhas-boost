@@ -1,0 +1,262 @@
+inicio D:\a\luquinhas-boost\luquinhas-boost
+plano antigo Power Scheme GUID: 7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11  (Ultimate Performance)
+tela pronta em 3556 ms
+PASS plano de quem ja usava foi renomeado Power Scheme GUID: 7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11  (Luquinhas Boost) * | monitor 0x00000000 0x0000012c
+PASS letras suaves de volta para quem ja usava 2 0x2 0 9012038010000000 0 0x1 0x0 0x3
+PASS ajustes da 1.3.3 continuam marcados 
+PASS logo logo_faceit data:image/png;base64,iVBORw0KGgoAAAANSU
+PASS logo logo_gclub data:image/png;base64,iVBORw0KGgoAAAANSU
+PASS aba home 
+PASS tela visivel: home 0 invisiveis, foco true
+PASS aba health 
+PASS aba cs2 
+PASS aba val 
+PASS aba sens 
+PASS aba mouse 
+PASS aba opt 
+PASS tela visivel: opt 0 invisiveis, foco true
+PASS aba hw 
+PASS aba bios 
+PASS tela visivel: bios 0 invisiveis, foco true
+PASS aba clean 
+PASS aba games 
+PASS aba drivers 
+PASS aba rest 
+PASS aba start 
+PASS aba net 
+PASS aba utils 
+PASS aba apps 
+PASS aba cfg 
+PASS analise reconhece o plano {"id":"power","title":"Plano de energia","state":"on","src":"windows","ev":"Plano ativo: Luquinhas Boost.","adv":"Os planos Luquinhas Boost e Alto Desempenho evitam que a CPU reduza o clock durante o jogo."}
+PASS troca de aba anima 32 quadros
+PASS tela visivel: verificador 0 invisiveis, foco true
+ajustes no teste 53 ctxmenu activity recall bing startrec dark endtask menudelay seconds clock24 searchbox widgets snap lockscreen logonblur setthome verbose bsod longpaths utc pmode bgrec pcie gtimer sysmain pagingexec svchost usbsusp kbrepeat numlock storsense copilot delivery telemetry svcmanual showext hidden storebg locktips wifisense homegal consumer fso notif teredo oldstart wpbt ntfsmem w32prio parking memcomp inputq n83
+  nao ligou memcomp -> O Windows recusou. O serviço SysMain precisa estar ligado para mudar isto. Nada ficou alterado.
+ligaram 52 de 53
+PASS maioria ligou 
+PASS tela visivel: restaurar 0 invisiveis, foco false
+PASS desfazer tudo []
+PASS nada ficou marcado []
+PASS efeitos: so as letras ficam {} 2 0x2 1 9E3E078012000000 1 0x0 0x1 0x0 => 2 0x2 0 9012038010000000 0 0x0 0x0 0x3
+PASS efeitos voltam {} 2 0x2 1 9E3E078012000000 1 0x0 0x1 0x0
+PASS plano de antes voltou e o nosso saiu Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+PASS plano novo ligou {}
+PASS plano novo Power Scheme GUID: 7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11  (Luquinhas Boost) * | monitor 0x00000000 0x0000012c
+PASS plano novo desligou {}
+DiagTrack 0x2 AllowTelemetry 
+PASS vigia percebe {"ok":true,"on":true,"t":1798298039825,"n":2,"gone":["dark"],"win":false}
+PASS vigia religa {"ok":true,"on":true,"t":1798298040074,"n":2,"gone":[],"win":false,"res":{"dark":""},"applied":["dark","mouse"]}
+inicializacao [["hklm|AzureArcSetup","AzureArcSetup",true,""],["hkcu|Teste do LB (1) & cia","Notepad",true,""],["dirall|Service Fabric Local Cluster Manager.lnk","ServiceFabricLocalClusterManager",true,""],["hklm|SecurityHealth","Windows Security notification icon",true,"sec"],["app|Microsoft.WindowsTerminal_8wekyb3d8bbwe\\StartTerminalOnLoginTask","Windows Terminal",false,""]]
+PASS lista da inicializacao 
+PASS desliga undefined 0300000073DE06BD4B95DD01
+PASS religa 020000000000000000000000
+rede {"ok":true,"res":{"t":1798298125738,"long":false,"s":{"fn":{"n":75,"dead":true},"gw":{"n":75,"dead":true},"cf":{"n":75,"dead":true},"gg":{"n":75,"dead":true},"val":{"n":38,"avg":122,"min":117,"max":132,"jit":4.4,"loss":0}},"code":"ok","gw":{"gw":"10.1.0.1","name":"Ethernet 3","wifi":false,"speed":"200 Gbps"},"near":[],"pop":""}}
+PASS teste de conexao termina 
+PASS mede o VALORANT por São Paulo {"n":38,"avg":122,"min":117,"max":132,"jit":4.4,"loss":0}
+PASS servidores do CS2 [{"id":"cs2:atl","n":"Atlanta","h":"162.254.199.170"},{"id":"cs2:eze","n":"Buenos Aires","h":"155.133.255.98"},{"id":"cs2:fra","n":"Frankfurt","h":"155.133.226.68"},{"id":"cs2:gru","n":"São Paulo","h":"155.133.227.35"},{"id":"cs2:iad","n":"Virgínia","h":"162.254.192.88"},{"id":"cs2:lax","n":"Los Angeles","h":"162.254.195.52"},{"id":"cs2:lhr","n":"Londres","h":"162.254.196.66"},{"id":"cs2:lim","n":"Lima","h":"155.133.244.35"},{"id":"cs2:mad","n":"Madri","h":"155.133.246.34"},{"id":"cs2:par","n":"Paris","h":"185.25.182.18"},{"id":"cs2:scl","n":"Santiago","h":"155.133.249.163"},{"id":"cs2:sto","n":"Estocolmo","h":"162.254.198.41"},{"id":"cs2:waw","n":"Varsóvia","h":"155.133.230.100"}]
+PASS acha o Fortnite [{"key":"epic:Fortnite","store":"Epic","n":"Fortnite","size":0,"last":0,"exe":"D:\\a\\_temp\\dados\\jogos\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe","play":0,"know":true,"drive":"D","st":{"fse":false,"dpi":false,"gpu":false}}]
+PASS dados do jogo {"ok":true,"dir":"D:\\a\\_temp\\dados\\jogos\\Fortnite","exe":"D:\\a\\_temp\\dados\\jogos\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe","size":0,"ms":0,"n":0,"last":0,"know":true,"off":false,"free":234894196736,"total":236205371392}
+PASS ajuste do jogo liga e desliga [{"ok":true,"st":{"fse":false,"dpi":false,"gpu":true}},{"ok":true,"st":{"fse":false,"dpi":false,"gpu":false}}]
+PASS pagina do Fortnite aparece Fortnite
+
+O que mudar dentro do jogo para ganhar FPS
+
+0 de 10 feitos
+Do que mais pesa para o que menos pesa
+
+Você muda no menu do próprio jogo e marca aqui o que já fez. O programa não mexe nos arquiv
+PASS tela visivel: fortnite 0 invisiveis, foco false
+PASS copia a mira do CS2 CSUxjvBKxbaTKG5sfdufqzDvzeAiaTuveQmT6XFOvWmvAc
+PASS tela visivel: cs2 0 invisiveis, foco false
+PASS copia a mira do VALORANT 0;P;c;5;o;1;d;1;z;3;f;0;0b;0;1b;0
+PASS tela visivel: valorant 0 invisiveis, foco false
+vanguard {"v":"no","w":true,"i":["win:ok","uefi:ok","tpm:unknown","sb:bad","hvci:bad","iommu:bad"],"h":false,"b":26100}
+PASS verificador do Vanguard 
+PASS le o modo da BIOS {"v":"no","w":true,"i":["win:ok","uefi:ok","tpm:unknown","sb:bad","hvci:bad","iommu:bad"],"h":false,"b":26100}
+PASS lista de erros VAN 
+PASS tela visivel: vanguard 0 invisiveis, foco false
+hags "A|0|0|0\nA|0|0|0\n\r\n" {"sup":false,"on":false,"def":false} {"id":"hags","title":"Agendamento de GPU por Hardware (HAGS)","state":"unknown","src":"windows","ev":"O Windows informa que esta placa de vídeo, ou o driver dela, não aceita o HAGS.","adv":""} [false,"O Windows informa que esta placa de vídeo, ou o driver dela, não aceita o HAGS."]
+PASS Windows responde sobre o HAGS 
+PASS HAGS: tela e analise combinam com o Windows [{"id":"hags","title":"Agendamento de GPU por Hardware (HAGS)","state":"unknown","src":"windows","ev":"O Windows informa que esta placa de vídeo, ou o driver dela, não aceita o HAGS.","adv":""},[false,"O Windows informa que esta placa de vídeo, ou o driver dela, não aceita o HAGS."]]
+PASS logo do VALORANT no menu 
+PASS copia so as opcoes ligadas +fps_max 0 -fullscreen -nojoy -forcenovsync +exec nomedacfg
+PASS tela visivel: opcoes 0 invisiveis, foco false
+monitores [{"dev":"\\\\.\\DISPLAY1","id":"display\\msh062e\\5&1a097cd8&0&uid5527112","n":"HyperVMonitor","i":1,"w":1024,"h":768,"cur":64,"max":64,"rates":[64],"main":true,"low":false}] \\.\DISPLAY1|\\?\DISPLAY#MSH062E#5&1a097cd8&0&UID5527112#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}|1024|768|64|1|64
+NAME|DISPLAY\MSH062E\5&1a097cd8&0&UID5527112_0|HyperVMonitor
+PASS le o monitor {"ok":true,"list":[{"dev":"\\\\.\\DISPLAY1","id":"display\\msh062e\\5&1a097cd8&0&uid5527112","n":"HyperVMonitor","i":1,"w":1024,"h":768,"cur":64,"max":64,"rates":[64],"main":true,"low":false,"skip":false}],"pend":null}
+PASS troca de teste aceita 
+tela temporaria 0 800x600 volta 0 1024x768
+PASS troca temporaria vale e volta [{"dev":"\\\\.\\DISPLAY1","id":"display\\msh062e\\5&1a097cd8&0&uid5527112","n":"HyperVMonitor","i":1,"w":800,"h":600,"cur":64,"max":64,"rates":[64],"main":true,"low":false},{"dev":"\\\\.\\DISPLAY1","id":"display\\msh062e\\5&1a097cd8&0&uid5527112","n":"HyperVMonitor","i":1,"w":1024,"h":768,"cur":64,"max":64,"rates":[64],"main":true,"low":false}]
+PASS aba Monitor HyperVMonitor
+
+1024 × 768 · Tela principal
+
+No máximo
+64Hz
+É a maior taxa que o Windows oferece nesta resolução.
+Seu monitor tem mais Hz do que aparece aqui?
+Confira o cabo
+Use DisplayPort ou o HDMI que veio com o monitor. Cabo antigo segura a taxa em 60 Hz.
+Confira onde o cabo está ligado
+Ele precisa ir na placa de vídeo, não na placa-mãe.
+Confira o menu do próprio monitor
+Alguns vêm com a taxa alta desligada, com nomes como Overclock ou DisplayPort 1.4.
+PASS tela visivel: monitor 0 invisiveis, foco false
+PASS salva o backup {"app":"luquinhas-boost","v":1,"ver":"45.8.2","at":"2026-12-26T15:15:58.000Z","prefs":{"nick":"","cfgName":"","sens":"","binds":{"console":"`","molotov":"c","he":"4","smoke":"z","flash":"mouse4","rada
+PASS abre o backup 
+PASS tela visivel: backup 0 invisiveis, foco false
+miras do GitHub {"ok":true,"n":100}
+PASS miras: responde e mantem a lista 
+PASS aba Mouse procurou Mouse
+
+DPI, polling rate, sensor, botões e luzes, sem o programa da marca
+
+Nenhum mouse compatível encontrado
+
+Confira se o cabo ou o receptor está bem encaixado e se o mouse está ligado. Mouse simples, sem programa da marca, não tem o que ajustar.
+
+Procurar de novo
+Mouses compatíveis
+351 modelos
+Pr
+PASS node-hid no Windows {"ok":true,"razer":[],"mice":[{"vid":1118,"pid":1569,"name":""}]}
+mouses do servidor {"ok":true,"razer":[],"mice":[{"vid":1118,"pid":1569,"name":""}]}
+PASS navigator.hid no Windows 
+PASS o quadro recebe a lista da janela 
+PASS programas das marcas 
+PASS tela visivel: mouse_real 0 invisiveis, foco false
+PASS le um OP1 8K v2 simulado Mouse
+
+DPI, polling rate, sensor, botões e luzes, sem o programa da marca
+
+Endgame Gear
+Endgame Gear OP1 8K v2
+
+Mude o que quiser. Nada vai para o mouse até você clicar em Aplicar.
+
+Com fio
+Modelo confirmado
+Ler de novo
+Visão geral
+Desempenho
+Botões
+Avançado
+Testes
+Sensibilidade
+Outro
+DPIs em uso
+1 / 4
+1
+2
+3
+4
+Uma linha por DPI pronto. Marque uma (ou clique no número) para usar esse DPI. As outras
+PASS explicacoes em Filtros e Processamento 
+PASS a explicacao abre 
+PASS foto do mouse <i></i><img src="https://img.openmouse.app/endgame-gear-op1-8k.png" alt="Endgame Gear Endgame Gear OP1 8K v2" draggable="false">
+PASS tela visivel: mouse_simulado 0 invisiveis, foco false
+PASS mudancas esperando, nada gravado 2 mudanças para aplicarSensor no FPS máximo: ligado · 8.000 HzDescartarAplicar no mouse
+PASS tela visivel: mouse_mudancas 0 invisiveis, foco false
+PASS grava e confere [1,1,2]
+PASS tela visivel: mouse_botoes 0 invisiveis, foco false
+firmware Configuração atualLido do mouseSensibilidade800DPIPolling rate8.000HzAtualização de firmwareSem informaçãoVerificarEndgame Gear OP1 8K v2Firmware V1.20Lista de versões de 5 de dez. de 2026
+PASS tela visivel: mouse_geral 0 invisiveis, foco false
+PASS sair solta o mouse 
+PASS node-hid dentro do instalador 
+PASS interface e licenca no instalador LEIA-ME.txt LICENSE README.md achados.js apps.js bios.js catalogo.js cfg conexao.js copia.js cs2-icon.png drivers.js energia.js engine.js extras.js fala.js fechar.js fps.js game.js guias.js hags.js hidnativo.js icon.ico icon.png icons idiomas.js index.html inicio.js jogos.js ladroes.js limpeza.js logo-icon.svg logo-wide.svg logo.svg main.js miras.js miras.txt modules.js monitor.js mouse mouse-ids.json node_modules novos.js novos2.js novos3.js novos4.js novos5.js novos6.js nvidia.js opcoes.js package.json partida.js preload.js preset-luquinhas.jpg registro.js relatorio.js risk.js saidas.js sensi.js tecnico.js telas.css telas.js telas10.js telas2.js telas3.js telas4.js telas5.js telas6.js telas7.js telas8.js telas9.js ui2.js ui3.js undo.js valorant-icon.png versao.js video.js vigia.js
+PASS sem mouses de demonstracao no instalador 
+PASS sem ferramentas de montagem no instalador 
+PASS converte a sensibilidade VOLTA INTEIRA
+40,8cm
+EDPI
+1018
+VELOCIDADE
+Média
+Meia-volta: 20,4 cm
+Volta inteira: 40,8 cm
+Em um mousepad de 45 cm
+PASS copia a do VALORANT 
+PASS tela visivel: sensibilidade 0 invisiveis, foco false
+PASS primeiros passos no Inicio 
+PASS tela visivel: inicio 0 invisiveis, foco false
+PASS Configuracoes visivel no menu 
+analise levou 8045 ms
+achados {"todo":[{"id":"tw","lv":"bad","t":["{0} ajustes de FPS desligados",3],"d":["Plano de Energia: Luquinhas Boost, Ativar Modo de Jogo, Desativar Apps da Microsoft Store em Segundo Plano"],"how":null,"fix":{"k":"rec","t":"Ver e ativar"}},{"id":"gm","lv":"warn","t":["O Modo Jogo está desligado"],"d":["Ele prepara o PC quando o jogo abre e devolve tudo quando ele fecha."],"how":null,"fix":{"k":"gm","t":"Ligar"}},{"id":"ac","lv":"warn","t":["Falta para o anti-cheat: {0}","Secure Boot"],"d":["Não muda o FPS. Só importa se você joga na FACEIT, na Gamers Club ou VALORANT, que podem não abrir sem isso."],"how":null,"fix":{"k":"go","id":"ver","t":"Ver o que falta"}}],"ask":[],"ok":[{"id":"plan","t":["Plano de energia sem problema"],"d":null},{"id":"dvr","t":["O Windows não está gravando em segundo plano"],"d":null},{"id":"hz","t":["Monitor na taxa máxima"],"d":null},{"id":"ram","t":["RAM com folga ({0}% em uso)",19],"d":null},{"id":"cpu","t":["Nenhum programa pesando no processador agora"],"d":null},{"id":"stability","t":["Nenhum erro de hardware nos últimos 30 dias"],"d":null}],"bios":[{"id":"memtrain","t":["Treinamento de memória / Memory Context Restore"],"d":["Em placas AM5, \"Memory Context Restore\" acelera o boot, mas pode esconder instabilidade ao testar overclock de memória."]},{"id":"fastboot","t":["Fast Boot da BIOS"],"d":["Pula etapas na inicialização. Pode dificultar entrar na BIOS e testar memória."]}]}
+PASS analise em uma lista so 
+PASS tela visivel: analise 0 invisiveis, foco false
+PASS todo ajuste mostra o que muda por baixo []
+PASS antes e agora [{"k":"HKCU\\Control Panel\\Accessibility\\StickyKeys","v":"Flags","to":"506","cur":"510"},{"k":"HKCU\\Control Panel\\Accessibility\\StickyKeys","v":"Flags","to":"506","cur":"506","old":"510"}]
+relatorio Luquinhas Boost 45.8.2 / 26/12/2026, 15:16:55 /  / Windows: Microsoft Windows Server 2025 Datacenter, 24H2, 10.0.26100 / Processador: AMD EPYC 9V45 96-Core Processor / Placa de vídeo: Microsoft Hyper-V Video / Memória: 16 GB , ? MHz de ?, 2 pente(s) / Disco: Virtual_Disk NVME Premium, NVMe / Monitores: 1024x768 64 Hz / Cabos de vídeo: HyperVMonitor em saída virtual de Microsoft Hyper-V Video / Plano de energia: Equilibrado / Administrador: sim / Modo Jogo: manual, fecha 0 programa(s) /  / Últimas ações / - 26/12/2026, 15:13 Aplicou o ajuste "Reverter Layout do Menu Iniciar" / - 26/12/2026, 15:13 Aplicou o ajuste "Desativar WPBT" / - 26/12/2026, 15:13 Aplicou o ajuste "Otimização de Armazenamento" / - 26/12/2026, 15:13 Aplicou o ajuste "Definir Separação de Prioridade Win32" / - 26/12/2026, 15:13 Aplicou o ajuste "Desativar Estacionamento de Núcleos" / - 26/12/2026, 15:13 Aplicou o ajuste "Reduzir Tamanho da Fila de Entrada" / - 
+PASS texto de ajuda sem nome da conta nem do PC 
+PASS pedido repetido entra uma vez so [[true,true],1]
+PASS limpeza automatica so com o seguro temp,wer,dopt
+processador AMD EPYC 9V45 96-Core Processor 2 4 {"cpu":"AMD EPYC 9V45 96-Core Processor","kind":"uni","lap":false,"gpu":"Microsoft Hyper-V Video","gv":"","ded":false,"vram":0,"ram":16,"power":"ultimate"} ["ultimate","bgrec","gamemode","hags","storebg"]
+sem melhor desempenho 00000000-0000-0000-0000-000000000000
+PASS o registro mostra o modo de energia 00000000-0000-0000-0000-000000000000
+modo de energia 00000000-0000-0000-0000-000000000000 -> ded574b5-45a0-4f42-8737-46345c09c238 power scheme guid: 381b4222-f694-41f0-9685-ff5bb260df2e  (balanced) {}
+PASS modo de energia liga {"r":{"pmode":true},"e":{},"s":{"pmode":true},"mine":["pmode"]}
+PASS plano agressivo toma o lugar [{},"00000000-0000-0000-0000-000000000000",["ultimate"]]
+PASS e volta, sem deixar o plano para tras {}
+PASS modo de energia volta ao que era [{},"00000000-0000-0000-0000-000000000000","power scheme guid: 381b4222-f694-41f0-9685-ff5bb260df2e  (balanced)"]
+PASS gravacao em segundo plano [{"r":{"bgrec":true},"e":{},"s":{"bgrec":true},"mine":["bgrec"]},"0x0",{"r":{"bgrec":true},"e":{},"s":{"bgrec":true},"mine":[]}]
+programas [["lbbandeja.exe","lbbandeja",true,21,true],["lbcarga.exe","lbcarga",true,21,true],["lbnormal.exe","lbnormal",true,21,true],["lbpergunta.exe","lbpergunta",true,21,true],["esbuild.exe","esbuild",false,53,true],["runner.worker.exe","Runner.Worker",false,39,true],["runner.listener.exe","Runner.Listener",false,27,true],["servicefabriclocalclustermanager.exe","ServiceFabricLocalClusterManager",false,25,true],["timeout.exe","timeout",false,11,true],["bash.exe","bash",false,7,true],["openconsole.exe","Console Window and PTY Host (Open Source)",false,3,true]]
+PASS lista os programas abertos 
+saidas de video OUT|\\.\DISPLAY1|-1|1|1|\\?\VMBUS#{da0a7802-e377-4aac-8e77-0558eb1073f8}#{5620e0c7-8062-4dce-aeb7-520c7ef76171}#{5b45201d-f2f2-4f3b-85bb-30ff1f953599}|HyperVMonitor
+GPU|VMBUS\{DA0A7802-E377-4AAC-8E77-0558EB1073F8}\{5620E0C7-8062-4DCE-AEB7-520C7EF76171}|Microsoft Hyper-V Video [{"dev":"\\\\.\\DISPLAY1","port":"","on":true,"edid":true,"gpu":"Microsoft Hyper-V Video","n":"HyperVMonitor"}]
+PASS le a saida de cada monitor [{"dev":"\\\\.\\DISPLAY1","port":"","on":true,"edid":true,"gpu":"Microsoft Hyper-V Video","n":"HyperVMonitor"}]
+PASS saidas batem com os monitores ["\\\\.\\DISPLAY1"]
+PASS sabe a placa de cada saida OUT|\\.\DISPLAY1|-1|1|1|\\?\VMBUS#{da0a7802-e377-4aac-8e77-0558eb1073f8}#{5620e0c7-8062-4dce-aeb7-520c7ef76171}#{5b45201d-f2f2-4f3b-85bb-30ff1f953599}|HyperVMonitor
+GPU|VMBUS\{DA0A7802-E377-4AAC-8E77-0558EB1073F8}\{5620E0C7-8062-4DCE-AEB7-520C7EF76171}|Microsoft Hyper-V Video
+ladroes {"ok":true,"at":1798298237841,"gpus":[{"Name":"Microsoft Hyper-V Video"}],"outs":[],"nv":null,"dvr":0,"plan":"381b4222-f694-41f0-9685-ff5bb260df2e","ov":"00000000-0000-0000-0000-000000000000","steam":null,"bat":false,"pcie":null,"ram":{"pct":19,"top":[]},"cpu":[{"n":"lbcarga","exe":"lbcarga.exe","p":25}],"mem":{"run":0,"rated":0,"mods":2}}
+PASS leitura dos ladroes 
+PASS acha o programa pesando [{"n":"lbcarga","exe":"lbcarga.exe","p":25}]
+PASS tela dos ladroes 
+PASS tela visivel: ladroes 0 invisiveis, foco false
+mouse a 1000 mediu 1000 [[611,489],1,{"x":554,"y":384},{"x":9,"y":1,"width":1006,"height":710},true,{"pointerrawupdate":3820,"pointermove":291,"mousemove":291},1,true]
+mouse a 4000 mediu 4000 [[611,489],1,{"x":521,"y":384},{"x":9,"y":1,"width":1006,"height":710},true,{"pointerrawupdate":29472,"pointermove":580,"mousemove":580},1,true]
+mouse a 8000 mediu 4000 [[611,624],1,{"x":510,"y":384},{"x":9,"y":1,"width":1006,"height":710},true,{"pointerrawupdate":30429,"pointermove":828,"mousemove":828},1,true]
+sessao {"name":"Counter-Strike 2","manual":false,"at":1798298267822,"svc":[],"skipped":[],"bg":[{"name":"searchhost.exe","pid":1840}],"power":"381b4222-f694-41f0-9685-ff5bb260df2e","closed":[{"exe":"lbnormal.exe","n":"LBNormal","back":true,"path":"D:\\a\\_temp\\dados\\progs\\LBNormal.exe"},{"exe":"lbbandeja.exe","n":"LBBandeja","back":true,"path":"D:\\a\\_temp\\dados\\progs\\LBBandeja.exe"}],"stay":["LBPergunta"]} power scheme guid: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (high performance)
+PASS fechou os que podia {"name":"Counter-Strike 2","manual":false,"at":1798298267822,"svc":[],"skipped":[],"bg":[{"name":"searchhost.exe","pid":1840}],"power":"381b4222-f694-41f0-9685-ff5bb260df2e","closed":[{"exe":"lbnormal.exe","n":"LBNormal","back":true,"path":"D:\\a\\_temp\\dados\\progs\\LBNormal.exe"},{"exe":"lbbandeja.exe","n":"LBBandeja","back":true,"path":"D:\\a\\_temp\\dados\\progs\\LBBandeja.exe"}],"stay":["LBPergunta"]}
+PASS energia do jogo power scheme guid: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (high performance)
+PASS tela visivel: modojogo 0 invisiveis, foco false
+PASS janela minimizada sai da memoria 
+memoria com janela 277 MB, sem janela 154 MB [["Browser",124],["GPU",19],["Utility",11]]
+PASS janela volta minimizada 
+PASS abriu de volta {"name":"Counter-Strike 2","at":1798298267822,"end":1798298332707,"failed":[]}
+PASS energia devolvida power scheme guid: 381b4222-f694-41f0-9685-ff5bb260df2e  (balanced)
+partida {"name":"Counter-Strike 2","at":1798298278155,"end":1798298332710,"n":54,"act":53,"limit":"free","notes":[],"g":{"avg":2,"hi":0},"gt":null,"c":{"avg":5,"max":35,"core":8},"mhz":{"avg":3780,"min":3660,"max":3894},"r":{"avg":18,"max":20},"vm":null,"ser":0}
+PASS relatorio da partida mediu {"name":"Counter-Strike 2","at":1798298278155,"end":1798298332710,"n":54,"act":53,"limit":"free","notes":[],"g":{"avg":2,"hi":0},"gt":null,"c":{"avg":5,"max":35,"core":8},"mhz":{"avg":3780,"min":3660,"max":3894},"r":{"avg":18,"max":20},"vm":null,"ser":0}
+PASS tela do relatorio 
+PASS tela visivel: partida 0 invisiveis, foco true
+powershell ainda abertos 1
+PASS tela mode 
+PASS tela visivel: modo_mode 0 invisiveis, foco true
+PASS tela cmp 
+PASS tela visivel: modo_cmp 0 invisiveis, foco true
+PASS tela c:cs2 
+PASS tela visivel: modo_c_cs2 0 invisiveis, foco true
+PASS tela c:fn 
+PASS tela visivel: modo_c_fn 0 invisiveis, foco true
+PASS tela c:cod 
+PASS idioma en Tweaks
+
+Change how Windows behaves, one tweak at a time or in groups
+
+MORE FPS I
+PASS tela visivel: ingles 0 invisiveis, foco true
+PASS idioma es Ajustes
+
+Cambia el comportamiento de Windows, un ajuste a la vez o en grupo
+
+MÁS
+PASS idioma pt Ajustes
+
+Mude o comportamento do Windows, um ajuste por vez ou em grupo
+
+MAIS FP
+PASS consulta de atualizacao {"ok":true,"cur":"45.8.2","latest":"v1.4.9","newer":false,"notes":"","url":"https://github.com/lucasschwerz/luquinhas-boost/releases/tag/v1.4.9","canAuto":false,"asset":null}
+  baixou 200 https://raw.githubusercontent.com/lucasschwerz/luquinhas-boost/v1.4.9/docs/notas-1.4.9.md
+  baixou 200 https://github.com/lucasschwerz/luquinhas-boost/releases/download/v1.4.9/SHA256.txt
+PASS atualizacao sem a API do GitHub [{"v":"v1.4.9","url":"https://github.com/lucasschwerz/luquinhas-boost/releases/tag/v1.4.9"},{"v":"v1.4.9","notes":"## Correções\n\n- **Ladrões de FPS e Análise do PC:** o programa dizia que um monitor estava ligado na placa-mãe em PCs com um monitor só, ligado direto na placa de vídeo. Agora ele lê 
+novidades da versao 382 letras
+fim 0

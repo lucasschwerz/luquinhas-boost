@@ -1,0 +1,4 @@
+inicio D:\a\luquinhas-boost\v133
+tela pronta em 3111 ms
+PASS 1.3.3 ligou os ajustes dela {}
+fim 0
