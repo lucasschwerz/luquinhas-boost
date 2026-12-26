@@ -537,12 +537,12 @@ ipcMain.handle('bloat:remove', async (_e, ids) => {
 });
 ipcMain.handle('link', () => DISCORD && shell.openExternal(DISCORD));
 
-let win = null, mod = null, novos = null, novos3 = null, novos4 = null, novos6 = null;
+let win = null, mod = null, novos = null, novos3 = null, novos4 = null, novos6 = null, hidn = null;
 function createWindow(min) {
   min = min === true; if (win && !win.isDestroyed()) { if (min) return win; if (win.isMinimized()) win.restore(); win.show(); win.focus(); return win; }
   if (!min) slept = false; win = new BrowserWindow({ show: !min, width: 1240, height: 800, minWidth: 1000, minHeight: 640, backgroundColor: '#0a0a0a', autoHideMenuBar: true, titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0a', symbolColor: '#c4b5fd', height: 36 }, icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, backgroundThrottling: true } });
-  if (min) win.minimize(); win.loadFile('index.html'); win.on('closed', () => { win = null; liveStop(); });
+  if (min) win.minimize(); win.loadFile('index.html'); win.on('closed', () => { win = null; liveStop(); if (hidn) hidn.closeAll(); });
   for (const ev of ['focus', 'blur', 'show', 'hide', 'minimize', 'restore']) win.on(ev, liveSync);
   win.webContents.once('did-finish-load', () => setTimeout(lowPriority, 2500));
   return win;
@@ -588,6 +588,8 @@ else {
     novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log });
     novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();
+    // aba Mouse: a janela só enxerga aparelhos das marcas que a biblioteca conhece, e só a página do próprio programa
+    hidn = require('./hidnativo')({ log, out }); const MID = require('./mouse-ids.json'), vids = new Set(MID.vids); require('electron').session.defaultSession.setDevicePermissionHandler(d => d.deviceType === 'hid' && String(d.origin).startsWith('file://') && !!d.device && (vids.has(d.device.vendorId) || (d.device.collections || []).some(c => MID.pages.includes(c.usagePage))));
     mod.start(); setInterval(gameTick, 15000); gameTick(); // devolve também o que uma queda de energia tenha deixado
     if (!process.argv.includes('--hidden') || !mod.bgOn()) createWindow(); // sem segundo plano não há bandeja para reabrir: mostra a janela
   });
@@ -595,7 +597,7 @@ else {
 let quitting = false;
 let ended = false;
 app.on('before-quit', e => {
-  quitting = true; liveStop(); if (novos) novos.stop(); if (novos3) novos3.stop(); if (novos6) novos6.stop();
+  quitting = true; liveStop(); if (hidn) hidn.closeAll(); if (novos) novos.stop(); if (novos3) novos3.stop(); if (novos6) novos6.stop();
   if (game.active() && !ended) { e.preventDefault(); ended = true; game.end().catch(() => {}).finally(() => app.quit()); } // sair no meio do Modo Jogo também devolve tudo
 });
 // Fechar a janela NAO encerra o programa (se "Executar em segundo plano" estiver ligado): ele continua na bandeja (setinha perto do relogio).

@@ -45,5 +45,6 @@ contextBridge.exposeInMainWorld('api', {
   steam: k => r.invoke('steam', k),
   tec: id => r.invoke('tec:get', id), nvGet: () => r.invoke('nv:get'), nvSet: l => r.invoke('nv:set', l), helpText: x => r.invoke('help:text', x),
   repList: () => r.invoke('rep:list'), repDel: at => r.invoke('rep:del', at), onRep: f => r.on('rep:new', (_e, d) => f(d)), goPend: () => r.invoke('go:pend'), onGoTo: f => r.on('go:to', (_e, d) => f(d)),
+  hidList: () => r.invoke('hid:list'), hidOpen: id => r.invoke('hid:open', id), hidClose: id => r.invoke('hid:close', id), hidSet: (id, n, b) => r.invoke('hid:set', id, n, b), hidGet: (id, n) => r.invoke('hid:get', id, n), mouseProgs: () => r.invoke('mouse:progs'),
   closeList: () => r.invoke('close:list'), fpsScan: () => r.invoke('fps:scan'), fpsOpen: k => r.invoke('fps:open', k),
 });

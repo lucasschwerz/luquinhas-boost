@@ -1,0 +1,4 @@
+// modelos-gerar.mjs - tira da tabela do OpenMouse os modelos que a biblioteca atende. Uso: node modelos-gerar.mjs <supported-devices-data.ts>
+import { readFileSync, writeFileSync } from 'node:fs';
+const t = readFileSync(process.argv[2], 'utf8'), l = [...t.matchAll(/\{ brand: ("[^"]*"), model: ("(?:[^"\\]|\\.)*"), status: "(\w+)"(?:, pids: \[([^\]]*)\])? \}/g)].filter(m => ['supported', 'pr', 'quickwin', 'likely'].includes(m[3]));
+writeFileSync(new URL('./modelos.ts', import.meta.url), `// GERADO por modelos-gerar.mjs a partir da tabela de modelos do OpenMouse (AGPL-3.0). [marca, modelo, 1 = confirmado em um mouse de verdade, ids USB]\nexport const MODELOS: readonly (readonly [string, string, 0 | 1, readonly number[]])[] = [\n${l.map(m => `  [${m[1]}, ${m[2]}, ${m[3] === 'supported' ? 1 : 0}, [${m[4] || ''}]],`).join('\n')}\n];\n`); console.log(l.length);

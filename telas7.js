@@ -93,7 +93,7 @@ function mouseGo() {
   const ev = 'onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove', mv = e => { if (e.pointerType !== 'mouse') return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const x of l.length ? l : [e]) ts.push(x.timeStamp); if (!t0) t0 = performance.now(); };
   // com o ponteiro preso, o Windows entrega cada sinal do mouse separado; solto, ele junta os que chegam perto. Se não der para prender, mede solto
   const lock = () => { try { const p = b.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => {}); } catch {} }; lock();
-  const stop = () => { if (end) return; end = 1; if (document.pointerLockElement) document.exitPointerLock(); b.removeEventListener(ev, mv); clearInterval(iv); clearTimeout(lim); S.mhz = FPS.mouseHz(ts); if (!S.mhz) { toast('Não deu para medir. Mexa mais rápido e tente de novo.', 'err'); } detCalc(); if (page === 'games' && S.gv === 'det') redraw('games'); };
+  const stop = () => { if (end) return; end = 1; if (document.pointerLockElement) document.exitPointerLock(); b.removeEventListener(ev, mv); clearInterval(iv); clearTimeout(lim); S.mhz = FPS.mouseHz(ts); if (!S.mhz) { toast('Não deu para medir. Mexa mais rápido e tente de novo.', 'err'); } detCalc(); if (page === 'games' && S.gv === 'det') redraw('games'); if (page === 'mouse') { MSE.foot = null; mzR(); } };
   b.addEventListener(ev, mv); const iv = setInterval(() => { if (!b.isConnected) return stop(); const k = t0 ? Math.min(1, (performance.now() - t0) / 3000) : 0; bar.style.width = k * 100 + '%'; if (k >= 1) stop(); }, 60), lim = setTimeout(stop, 10000);
 }
 async function thiefFix(el) {
