@@ -1,6 +1,7 @@
+const Saidas = require('../saidas');
 const test = require('node:test'), assert = require('node:assert');
 const FPS = require('../fps'), Fe = require('../fechar'), La = require('../ladroes'), En = require('../energia'), CAT = require('../catalogo'), RISK = require('../risk'), Engine = require('../engine'), Game = require('../game'), { GUIAS, COMP, compOf } = require('../guias'), fs = require('fs'), path = require('path');
-const pc = (cpu, pcores, cores, x = {}) => FPS.profile({ cpu, pcores, cores, gpus: [{ Name: 'NVIDIA GeForce RTX 4070', CurrentHorizontalResolution: 2560 }], ram: '31.9', vram: 12, ch: [3], ...x });
+const pc = (cpu, pcores, cores, x = {}) => FPS.profile({ cpu, pcores, cores, gpus: [{ Name: 'NVIDIA GeForce RTX 4070' }], ram: '31.9', vram: 12, ch: [3], ...x });
 test('reconhece o tipo de processador', () => {
   const k = (n, p, t) => FPS.cpuKind(n, p, t);
   for (const n of ['AMD Ryzen 9 7950X3D 16-Core Processor', 'AMD Ryzen 9 7900X3D 12-Core Processor', 'AMD Ryzen 9 9950X3D 16-Core Processor', 'AMD Ryzen 9 9955HX3D 16-Core Processor', 'AMD Ryzen 9 9950X3D2 16-Core Processor']) assert.equal(k(n, 16, 32), 'x3d2', n);
@@ -28,14 +29,14 @@ test('preset em PC que perde com ele: troca o plano e tira o que atrapalha', () 
 });
 const ids = (f, p, lv) => FPS.thieves(f, p).filter(i => i.lv === lv).map(i => i.id);
 test('ladrões: PC em ordem não acusa nada, e o que não foi lido não vira acusação', () => {
-  const p = pc('AMD Ryzen 7 7800X3D', 8, 16), ok = { gpus: [{ Name: 'NVIDIA GeForce RTX 4070', CurrentHorizontalResolution: 2560 }, { Name: 'AMD Radeon(TM) Graphics', CurrentHorizontalResolution: null }], plan: '381b4222-f694-41f0-9685-ff5bb260df2e', ov: En.MID, steam: { inst: true, mode: 0 }, dvr: 0, nv: 0, mons: [{ cur: 240, max: 240, low: false }], mem: { run: 6000, rated: 6000, mods: 2 }, ram: { pct: 40, top: [] }, cpu: [], pcie: { cur: 16, max: 16 }, bat: false };
+  const p = pc('AMD Ryzen 7 7800X3D', 8, 16), ok = { gpus: [{ Name: 'NVIDIA GeForce RTX 4070' }, { Name: 'AMD Radeon(TM) Graphics' }], outs: [{ n: 'AOC', port: 'HDMI', gpu: 'NVIDIA GeForce RTX 4070' }], plan: '381b4222-f694-41f0-9685-ff5bb260df2e', ov: En.MID, steam: { inst: true, mode: 0 }, dvr: 0, nv: 0, mons: [{ cur: 240, max: 240, low: false }], mem: { run: 6000, rated: 6000, mods: 2 }, ram: { pct: 40, top: [] }, cpu: [], pcie: { cur: 16, max: 16 }, bat: false };
   assert.deepEqual(ids(ok, p, 'bad'), []); assert.deepEqual(ids(ok, p, 'warn'), []); assert.deepEqual(FPS.thieves({}, p).filter(i => i.lv !== 'ask'), []); assert.deepEqual(FPS.thieves(null, FPS.profile({})), []);
 });
 test('ladrões: acha cada um', () => {
-  const p = pc('AMD Ryzen 9 7950X3D', 16, 32), g = (n, r) => ({ Name: n, CurrentHorizontalResolution: r });
-  const f = { gpus: [g('NVIDIA GeForce RTX 4070', null), g('AMD Radeon(TM) Graphics', 1920)], plan: '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c', steam: { inst: true, mode: 1 }, dvr: 1, nv: 1, mons: [{ cur: 60, max: 165, low: true }], mem: { run: 4800, rated: 6000, mods: 1 }, ram: { pct: 91, top: [{ n: 'Google Chrome', mb: 4096 }] }, cpu: [{ n: 'Google Chrome', p: 18 }], pcie: { cur: 4, max: 16 }, hz: 8000 };
+  const p = pc('AMD Ryzen 9 7950X3D', 16, 32), g = n => ({ Name: n });
+  const f = { gpus: [g('NVIDIA GeForce RTX 4070'), g('AMD Radeon(TM) Graphics')], outs: [{ n: 'AOC', port: 'HDMI', gpu: 'AMD Radeon(TM) Graphics' }], plan: '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c', steam: { inst: true, mode: 1 }, dvr: 1, nv: 1, mons: [{ cur: 60, max: 165, low: true }], mem: { run: 4800, rated: 6000, mods: 1 }, ram: { pct: 91, top: [{ n: 'Google Chrome', mb: 4096 }] }, cpu: [{ n: 'Google Chrome', p: 18 }], pcie: { cur: 4, max: 16 }, hz: 8000 };
   assert.deepEqual(ids(f, p, 'bad'), ['cable', 'plan', 'steam', 'dvr', 'hz', 'xmp', 'ram', 'cpu', 'pcie', 'mouse']); assert.deepEqual(ids(f, p, 'warn'), ['nv', 'chan']);
-  const l = pc('AMD Ryzen 7 7840HS', 8, 16, { ch: [10] }), n = { gpus: [g('NVIDIA GeForce RTX 4070 Laptop GPU', null), g('AMD Radeon 780M Graphics', 2560)], bat: true, plan: '381b4222', ov: '961cc777-2547-4f9d-8174-7d86181b8a7a', mem: { mods: 1 } }; assert.deepEqual(ids(n, l, 'bad'), ['unplug', 'plan']); assert.deepEqual(ids(n, l, 'warn'), ['hybrid']);
+  const l = pc('AMD Ryzen 7 7840HS', 8, 16, { ch: [10] }), n = { gpus: [g('NVIDIA GeForce RTX 4070 Laptop GPU'), g('AMD Radeon 780M Graphics')], outs: [{ n: '', port: 'tela', gpu: 'AMD Radeon 780M Graphics' }], bat: true, plan: '381b4222', ov: '961cc777-2547-4f9d-8174-7d86181b8a7a', mem: { mods: 1 } }; assert.deepEqual(ids(n, l, 'bad'), ['unplug', 'plan']); assert.deepEqual(ids(n, l, 'warn'), ['hybrid']);
   assert.deepEqual(ids({ plan: '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11' }, pc('AMD Ryzen 7 7800X3D', 8, 16), 'ok'), ['plan'], 'o plano do programa é bom em processador de um chip');
   for (const i of FPS.thieves(f, p)) if (i.fix && i.fix.k === 'tw') assert.ok(CAT.TXT[i.fix.id]);
 });
@@ -113,3 +114,21 @@ test('Modo Jogo: energia certa por processador, e devolve', async () => {
   const c = world([], { g: En.BAL, ov: En.MAX }); c.plan = Game.HIGH; c.play = true; await c.g.tick(); assert.equal(c.plan, Game.HIGH, 'em Intel, respeita o plano rápido que a pessoa escolheu'); assert.equal(c.ov, En.MID);
 });
 test('a lista de fechar passa por conferência ao salvar', () => { const w = world([]); w.g.set({ close: [{ exe: 'steam.exe' }, { exe: 'chrome.exe', n: 'Chrome' }, { exe: '..\\x.exe' }] }); assert.deepEqual(w.cfg().game.close.map(x => x.exe), ['chrome.exe']); });
+
+test('cabo do monitor: vale a saída em que ele está, não o que a placa diz da resolução', () => {
+  const NV = 'PCI\\VEN_10DE&DEV_2F04&SUBSYS_89F41043&REV_A1\\4&2283F625&0&0019', IG = 'PCI\\VEN_1002&DEV_13C0&SUBSYS_88771043&REV_C5\\4&1D9C2D3F&0&0041', dp = p => '\\\\?\\' + p.replace(/\\/g, '#').toLowerCase() + '#{5b45201d-f2f2-4f3b-85bb-30ff1f953599}';
+  const gp = `GPU|${NV}|NVIDIA GeForce RTX 5070\nGPU|${IG}|AMD Radeon(TM) Graphics`, out = (n, tech, pnp, name, edid = 1, on = 1) => `OUT|\\\\.\\DISPLAY${n}|${tech}|${on}|${edid}|${dp(pnp)}|${name}`, p = pc('AMD Ryzen 7 9800X3D', 8, 16, { gpus: [{ Name: 'NVIDIA GeForce RTX 5070' }, { Name: 'AMD Radeon(TM) Graphics' }] });
+  const run = (l, q = p) => { const o = Saidas.parse([...l, gp].join('\r\n')); return FPS.thieves({ gpus: [{ Name: 'NVIDIA GeForce RTX 5070', CurrentHorizontalResolution: 2560 }, { Name: 'AMD Radeon(TM) Graphics', CurrentHorizontalResolution: 2560 }], outs: o && Saidas.real(o) }, q).filter(i => i.id === 'cable' || i.id === 'hybrid'); };
+  // o caso relatado: RTX 5070, um monitor só nela, e o Windows dando resolução também ao vídeo do processador
+  let r = run([out(1, 10, NV, 'AOC 24G2W1G4')]); assert.deepEqual(r.map(i => i.lv), ['ok']); assert.deepEqual(r[0].d, ['{0}, na saída {1} da {2}.', 'AOC 24G2W1G4', 'DisplayPort', 'NVIDIA GeForce RTX 5070']);
+  // tela virtual, saída vazia e saída desligada no vídeo do processador não são monitor
+  for (const x of [out(2, 17, IG, 'Virtual'), out(2, 16, IG, 'USB'), out(2, 5, IG, '', 0), out(2, 5, IG, 'LG', 1, 0), out(2, 5, 'ROOT\\DISPLAY\\0000', 'Parsec')]) assert.deepEqual(run([out(1, 5, NV, 'AOC'), x]).map(i => i.lv), ['ok'], x);
+  r = run([out(1, 5, NV, 'AOC'), out(2, 5, IG, 'LG FULL HD')]); assert.equal(r[0].lv, 'warn'); assert.deepEqual(r[0].t, ['O monitor {0} está ligado na placa-mãe', 'LG FULL HD']); assert.equal(r[0].d[1], 'HDMI');
+  r = run([out(1, 5, IG, 'AOC')]); assert.equal(r[0].lv, 'bad'); assert.equal(r[0].d[2], 'NVIDIA GeForce RTX 5070');
+  assert.deepEqual(run([out(1, 5, NV, 'A'), out(2, 10, NV, 'B')])[0].t, ['Monitores ligados na placa de vídeo']);
+  // sem resposta do Windows, o programa não afirma nada
+  for (const x of ['ERR|5', 'ERR|50', '']) assert.deepEqual(run([x]), []); assert.equal(Saidas.parse(''), null); assert.equal(Saidas.parse(null), null); assert.deepEqual(Saidas.real(null), []);
+  // notebook: tela embutida no vídeo do processador, ou direto na dedicada
+  const l = pc('AMD Ryzen 7 7840HS', 8, 16, { ch: [10] }); assert.deepEqual(run([out(1, -2147483648, IG, '', 0)], l).map(i => i.id + i.lv), ['hybridwarn']); assert.deepEqual(run([out(1, 11, NV, '')], l).map(i => i.id + i.lv), ['hybridok']);
+  assert.ok(!/CurrentHorizontalResolution/.test(['ladroes.js', 'main.js', 'novos5.js', 'fps.js', 'saidas.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8')).join('')), 'essa leitura engana e não volta');
+});

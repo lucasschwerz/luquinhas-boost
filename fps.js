@@ -60,13 +60,15 @@
   function thieves(f, p) {
     f = f || {}; const o = [], add = (id, lv, t, d, how, fix) => o.push({ id, lv, t: [].concat(t), d: d ? [].concat(d) : null, how: how ? [].concat(how) : null, fix: fix || null });
     // tela
-    const gs = [].concat(f.gpus || []).filter(g => g && g.Name), dg = gs.find(g => isD(g.Name)), ig = gs.find(g => isI(g.Name)), dOn = dg && +dg.CurrentHorizontalResolution > 0, iOn = ig && +ig.CurrentHorizontalResolution > 0;
-    if (dg && iOn && !p.lap) {
-      if (!dOn) add('cable', 'bad', 'O cabo do monitor está na placa-mãe', ['A tela está ligada no vídeo do processador ({0}), e não na {1}. O jogo perde quadros, ou roda inteiro na placa fraca.', ig.Name, dg.Name], 'Desligue o PC, tire o cabo da saída da placa-mãe e ligue na placa de vídeo, que fica mais embaixo atrás do gabinete.');
-      else add('cable', 'warn', 'Um dos monitores está ligado na placa-mãe', ['Um deles usa a {0} e outro usa o vídeo do processador. Se for o monitor do jogo que está na placa-mãe, você perde quadros.', dg.Name], 'Ligue todos os monitores na placa de vídeo.');
-    } else if (dg && dOn && !p.lap) add('cable', 'ok', 'Monitor ligado na placa de vídeo', null);
-    if (p.lap && dg && iOn) add('hybrid', 'warn', 'Notebook em modo híbrido', ['Cada quadro da {0} passa pelo vídeo do processador antes de chegar na tela. Em testes com vários notebooks, usar só a placa dedicada rendeu de 5 a 15%, e mais em alguns jogos.', dg.Name], 'Se o seu notebook tiver a opção, mude para "somente GPU dedicada" (MUX) no programa da marca: Armoury Crate, Lenovo Vantage, Dell/Alienware, Nitro Sense ou MSI Center. A bateria passa a durar menos. Um monitor externo ligado direto na placa dedicada também resolve.');
-    else if (p.lap && dg && dOn) add('hybrid', 'ok', 'A tela está ligada direto na placa dedicada', null);
+    // f.outs: a saída em que cada monitor está ligado (saidas.js). Sem essa leitura, nada é afirmado sobre o cabo
+    const outs = [].concat(f.outs || []), oD = outs.filter(o => isD(o.gpu)), oI = outs.filter(o => isI(o.gpu)), dg = [].concat(f.gpus || []).map(g => g && g.Name).find(isD) || (oD[0] || {}).gpu;
+    if (dg && !p.lap && oI.length) {
+      const m = oI[0];
+      if (!oD.length) add('cable', 'bad', 'O cabo do monitor está na placa-mãe', ['A tela está ligada no vídeo do processador ({0}), e não na {1}. O jogo perde quadros, ou roda inteiro na placa fraca.', m.gpu, dg], 'Desligue o PC, tire o cabo da saída da placa-mãe e ligue na placa de vídeo, que fica mais embaixo atrás do gabinete.');
+      else add('cable', 'warn', m.n && oI.length === 1 ? ['O monitor {0} está ligado na placa-mãe', m.n] : 'Um dos monitores está ligado na placa-mãe', ['Ele está na saída {0} do vídeo do processador, e outro monitor está na {1}. Se for nele que você joga, você perde quadros.', m.port, dg], 'Ligue todos os monitores na placa de vídeo.');
+    } else if (dg && oD.length && !p.lap) add('cable', 'ok', oD.length === 1 ? 'Monitor ligado na placa de vídeo' : 'Monitores ligados na placa de vídeo', oD.length === 1 && oD[0].n ? ['{0}, na saída {1} da {2}.', oD[0].n, oD[0].port, dg] : null);
+    if (p.lap && dg && oI.length) add('hybrid', 'warn', 'Notebook em modo híbrido', ['Cada quadro da {0} passa pelo vídeo do processador antes de chegar na tela. Em testes com vários notebooks, usar só a placa dedicada rendeu de 5 a 15%, e mais em alguns jogos.', dg], 'Se o seu notebook tiver a opção, mude para "somente GPU dedicada" (MUX) no programa da marca: Armoury Crate, Lenovo Vantage, Dell/Alienware, Nitro Sense ou MSI Center. A bateria passa a durar menos. Um monitor externo ligado direto na placa dedicada também resolve.');
+    else if (p.lap && dg && oD.length) add('hybrid', 'ok', 'A tela está ligada direto na placa dedicada', null);
     // energia
     if (p.lap && f.bat === true) add('unplug', 'bad', 'Notebook fora da tomada', 'Na bateria, o notebook corta a força do processador e da placa de vídeo. Dá para perder de 30 a 50% dos quadros.', 'Ligue o carregador original antes de jogar. Carregador fraco ou por USB-C também limita.');
     else if (p.lap && f.bat === false) add('unplug', 'ok', 'Notebook ligado na tomada', null);

@@ -1,6 +1,7 @@
 // novos6.js - 1.4.8: o que cada ajuste muda por baixo, escolhas do perfil da NVIDIA, relatório da partida e texto de ajuda para copiar.
 const { ipcMain, Notification } = require('electron'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const Tec = require('./tecnico'), NV = require('./nvidia'), P = require('./partida'), Rel = require('./relatorio');
+const Saidas = require('./saidas');
 module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver, logPath, plan, monitors, isAdmin, win, showWindow, send }) => {
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { log(ch + ': ' + e.message); return { ok: false, err: 'Não foi possível concluir.' }; } });
   const upd = f => { const c = load(); f(c); save(c); }, nvT = () => T.find(t => t.id === 'nvidia');
@@ -65,8 +66,8 @@ module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, r
   async function report(x) {
     x = x || {}; const c = load(), nm = i => (T.find(t => t.id === i) || { n: i }).n, dt = t => new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }), g = game.state(), m = list()[0];
     let lg = []; try { lg = fs.readFileSync(logPath(), 'utf8').split('\n').filter(Boolean).slice(-40); } catch {}
-    const [s, pn, mons, drv] = await Promise.all([sys().catch(() => ({})), planName().catch(() => ''), monitors().catch(() => []), out('nvidia-smi', ['--query-gpu=driver_version', '--format=csv,noheader']).catch(() => '')]);
-    return Rel.build({ ver, os: os.release(), user: os.userInfo().username, host: os.hostname(), admin: isAdmin(), sys: s, plan: pn, mons, drv: (String(drv).match(/^\d+\.\d+/m) || [''])[0], game: `${g.conf.auto ? 'automático' : 'manual'}, fecha ${g.conf.close.length} programa(s)`,
+    const [s, pn, mons, drv, sd] = await Promise.all([sys().catch(() => ({})), planName().catch(() => ''), monitors().catch(() => []), out('nvidia-smi', ['--query-gpu=driver_version', '--format=csv,noheader']).catch(() => ''), psx(Saidas.SCRIPT, 45000).then(r => Saidas.parse(r.out)).catch(() => null)]);
+    return Rel.build({ ver, os: os.release(), user: os.userInfo().username, host: os.hostname(), admin: isAdmin(), sys: s, plan: pn, mons, outs: sd, drv: (String(drv).match(/^\d+\.\d+/m) || [''])[0], game: `${g.conf.auto ? 'automático' : 'manual'}, fecha ${g.conf.close.length} programa(s)`,
       tweaks: (c.applied || []).map(i => nm(i) + (i === 'nvidia' && c.nvSel ? ` (${NV.sel(c.nvSel).join(', ')})` : '')), gone: (x.gone || []).map(nm), found: (Array.isArray(x.found) ? x.found : []).slice(0, 40).map(x => String(x).slice(0, 200)),
       match: m ? [`${m.name}, ${Math.round((m.end - m.at) / 60000)} min, limite: ${m.limit || 'não medido'}${m.notes.length ? ', avisos: ' + m.notes.join(', ') : ''}`, m.g && `placa ${m.g.avg}% em média, ${m.g.hi}% do tempo no máximo`, m.gt && `placa até ${m.gt.max} °C`, m.c && `processador ${m.c.avg}% em média`, m.r && `RAM até ${m.r.max}%`].filter(Boolean) : [], acts: (c.acts || []).slice(-25).map(a => dt(a.t) + ' ' + a.m), log: lg });
   }

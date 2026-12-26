@@ -11,6 +11,7 @@ function build(d, now = new Date()) {
   const s = d.sys || {}, l = [`Luquinhas Boost ${d.ver}`, now.toLocaleString('pt-BR'), '',
     line('Windows', [s.os, s.dver, d.os].filter(Boolean).join(', ')), line('Processador', s.cpu), line('Placa de vídeo', [].concat(s.gpus || []).map(g => g.Name).filter(Boolean).join(', ') || s.gpu), line('Driver NVIDIA', d.drv),
     line('Memória', `${Math.round(parseFloat(s.ram) || 0)} GB ${s.memType || ''}, ${s.memMHz || '?'} MHz de ${s.memRated || '?'}, ${s.memMods || '?'} pente(s)`), line('Disco', [s.disk, s.dtype].filter(Boolean).join(', ')), line('Monitores', (d.mons || []).map(m => `${m.w}x${m.h} ${m.cur} Hz${m.low ? ` (aceita ${m.max})` : ''}`).join(', ')),
+    line('Cabos de vídeo', d.outs ? d.outs.map(o => `${o.n || 'monitor sem nome'} em ${o.port || 'saída virtual'} de ${o.gpu || 'placa desconhecida'}${o.on ? '' : ' (desligado)'}`).join(', ') : 'o Windows não informou'),
     line('Plano de energia', d.plan), line('Administrador', d.admin ? 'sim' : 'não'), line('Modo Jogo', d.game)].filter(x => x !== null);
   l.push(...block('Ajustes ligados pelo programa', d.tweaks), ...block('Ajustes que o Windows desfez', d.gone), ...block('Última análise', d.found), ...block('Última partida', d.match), ...block('Últimas ações', d.acts), ...block('Erros anotados', d.log));
   return hide(l.join('\n'), d);
