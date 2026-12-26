@@ -8,8 +8,8 @@ module.exports = ({ log, HID, out }) => {
   let H = HID || null, n = 0; const lib = () => H || (H = require('node-hid')), byPath = new Map(), known = new Map(), open = new Map();
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { return { ok: false, err: e.message }; } });
   const idOf = p => { if (!byPath.has(p)) byPath.set(p, 'h' + ++n); return byPath.get(p); };
-  on('hid:list', () => {
-    let l = []; try { l = lib().devices(); } catch (e) { log('mouses: ' + e.message); return { ok: false, razer: [], mice: [] }; }
+  on('hid:list', async () => {
+    let l = []; try { const h = lib(); l = await (h.devicesAsync ? h.devicesAsync() : h.devices()); } /* fora da linha principal: a janela não trava */ catch (e) { log('mouses: ' + e.message); return { ok: false, razer: [], mice: [] }; }
     known.clear(); const razer = [], mice = new Map();
     for (const d of l) {
       if (d.usagePage === 1 && d.usage === 2) { const k = d.vendorId + ':' + d.productId; if (!mice.has(k)) mice.set(k, { vid: d.vendorId, pid: d.productId, name: [d.manufacturer, d.product].filter(Boolean).join(' ').trim().slice(0, 80) }); }

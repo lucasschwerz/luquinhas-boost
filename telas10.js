@@ -10,7 +10,8 @@ const mzKey = () => { const g = MSE.m && MSE.m.g; return g ? `${g.vid}:${g.pid}:
 
 // a biblioteca é grande (2 MB): só entra na memória quando a aba abre
 const mzLib = () => MSE.lib = MSE.lib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'mouse-lib.js'; s.onload = () => typeof OMLib === 'object' ? ok(OMLib) : no(new Error('lib')); s.onerror = () => no(new Error('lib')); document.head.append(s); }).catch(e => { MSE.lib = null; throw e; });
-const mzSig = async () => { const [w, n] = await Promise.all([mzHid() ? mzHid().getDevices().catch(() => []) : [], mzApi().hidList().catch(() => null)]); return JSON.stringify([w.map(d => `${d.vendorId}:${d.productId}:${d.productName}`).sort(), ((n && n.razer) || []).map(d => d.id).sort(), ((n && n.mice) || []).map(d => d.vid + ':' + d.pid).sort()]); };
+// com um mouse aberto que não é Razer, não precisa perguntar ao Windows a lista inteira de aparelhos a cada volta
+const mzSig = async lite => { const [w, n] = await Promise.all([mzHid() ? mzHid().getDevices().catch(() => []) : [], lite ? null : mzApi().hidList().catch(() => null)]); if (!lite) MSE.nsig = [((n && n.razer) || []).map(d => d.id).sort(), ((n && n.mice) || []).map(d => d.vid + ':' + d.pid).sort()]; return JSON.stringify([w.map(d => `${d.vendorId}:${d.productId}:${d.productName}`).sort(), MSE.nsig]); };
 
 // ---------- procurar, abrir e soltar ----------
 async function mzStart(key) {
@@ -46,7 +47,7 @@ function mzTick(ms = 4000) {
   clearTimeout(MSE.t); if (!MSE.on) return; const g = MSE.gen;
   MSE.t = setTimeout(async () => {
     if (g !== MSE.gen || !MSE.on) return; if (MSE.st === 'save' || MSE.st === 'scan' || MSE.st === 'open') return mzTick();
-    const s = await mzSig().catch(() => MSE.sig); if (g !== MSE.gen) return;
+    const s = await mzSig(MSE.st === 'ok' && MSE.cur && !MSE.cur.nat).catch(() => MSE.sig); if (g !== MSE.gen) return;
     if (s !== MSE.sig || MSE.plug) { const d = mzDirty(); if (d.length && MSE.cur) MSE.keep = { key: MSE.cur.key, w: Object.fromEntries(d.map(k => [k, MSE.w[k]])) }; return mzStart(MSE.st === 'ok' && MSE.cur ? MSE.cur.key : MSE.st === 'pick' ? null : undefined); }
     if (MSE.st === 'ok' && MSE.v && MSE.v.asleep) { try { const v = await MSE.m.again(); if (g === MSE.gen && !v.asleep) mzSet(v); } catch {} if (g !== MSE.gen) return; }
     mzTick();
