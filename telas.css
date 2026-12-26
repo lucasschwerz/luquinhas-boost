@@ -57,8 +57,8 @@ html[data-mode=light] .tg2.g{color:#047857}html[data-mode=light] .tg2.y{color:#9
 .ramg{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;padding:20px}.ramg .rgc{width:150px;height:150px;margin:auto}.ramg .rgc b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 28px/1.1 ui-monospace,Consolas,monospace}.ramg .rgc b small{font:400 12px Inter,'Segoe UI',sans-serif;color:var(--mu);margin-top:5px;white-space:nowrap}
 @media(max-width:1120px){.opbar{flex-wrap:wrap}.opbar .osr{flex:1 1 100%}.opbar .osp{display:none}.opbar .chips{flex-wrap:wrap}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.hwt{gap:7px}.hwb{padding:14px 2px 12px;font-size:11.5px}.hwi1{grid-template-columns:1fr}.st2{border-left:0;padding-left:0;grid-template-columns:repeat(3,1fr)}}
 
-@media(max-height:890px){.lgm{width:64px;height:64px}#nav{gap:1px}#nav .nv{padding:5.500px 12px}#nav .ng{padding:8px 12px 3px}}/* a janela abre com 800 de altura: sem isto, Configurações ficava escondida no fim do menu */
-@media(max-height:760px){.lgm{width:52px;height:52px}.logo{margin-bottom:0}aside{padding-top:12px;padding-bottom:8px}#nav{gap:1px}#nav .nv{padding:5px 12px}#nav .ng{padding:7px 12px 2px}#nav .nbot{padding-top:4px}}
+@media(max-height:930px){.lgm{width:64px;height:64px}#nav{gap:1px}#nav .nv{padding:5.500px 12px}#nav .ng{padding:8px 12px 3px}}/* a janela abre com 800 de altura: sem isto, Configurações ficava escondida no fim do menu */
+@media(max-height:785px){.lgm{width:52px;height:52px}.logo{margin-bottom:0}aside{padding-top:12px;padding-bottom:8px}#nav{gap:1px}#nav .nv{padding:5px 12px}#nav .ng{padding:7px 12px 2px}#nav .nbot{padding-top:4px}}
 
 /* ===== abas da 1.4.0 ===== */
 /* faixa da janela: o conteúdo e a barra de rolagem começam abaixo dos botões de fechar */
@@ -234,3 +234,6 @@ body:has(.lof) #toast{bottom:112px}
 .sng{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}.snc{display:flex;flex-direction:column;padding:16px}.snh{display:flex;align-items:center;gap:11px;min-height:36px}.snh .cv{width:27px;height:36px;border-radius:6px;flex:none;font-size:13px}.snh>b{font-size:14px;line-height:1.3}.snv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0}.snv b{font:700 27px/1.1 Bahnschrift,'Segoe UI';font-variant-numeric:tabular-nums;user-select:text}.snv b small{font-size:16px;color:var(--mu);margin-left:2px}.snv .no{color:var(--mu)}.snc p{margin:9px 0 0;color:var(--mu);font-size:12.5px;line-height:1.45}.snc .sno{color:var(--tx)}.snc .snd{color:#d99a0b}.snc>.btn{margin-top:12px;align-self:flex-start}.snc.dis{opacity:.62}.sne{margin-top:12px;padding:34px 20px}
 @media(max-width:1180px){.snx{grid-template-columns:repeat(3,minmax(0,1fr))}.snx .snl:first-child{grid-column:1/-1}.sns{grid-template-columns:1fr;gap:18px}}
 .snh .cv b{font-size:14px;line-height:1}.gtp>.btn{align-self:center;flex:none;margin-left:auto}#snb[hidden]{display:none}#snb{margin-top:12px}
+/* altura das linhas do menu fixa: com a fonte do Windows elas ficavam mais altas e Configurações saía da tela */
+#nav .nv{line-height:19px}#nav .ng{line-height:14px}
+@media(max-height:930px){#nav .nv{line-height:18px}}@media(max-height:785px){#nav .nv{line-height:17px;padding-top:4.500px;padding-bottom:4.500px}#nav .ng{line-height:13px}}@media(max-height:700px){#nav .nv{line-height:16px;padding-top:4px;padding-bottom:4px}}
