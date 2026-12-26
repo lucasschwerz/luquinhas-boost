@@ -237,3 +237,5 @@ body:has(.lof) #toast{bottom:112px}
 /* altura das linhas do menu fixa: com a fonte do Windows elas ficavam mais altas e Configurações saía da tela */
 #nav .nv{line-height:19px}#nav .ng{line-height:14px}
 @media(max-height:930px){#nav .nv{line-height:18px}}@media(max-height:785px){#nav .nv{line-height:17px;padding-top:4.500px;padding-bottom:4.500px}#nav .ng{line-height:13px}}@media(max-height:700px){#nav .nv{line-height:16px;padding-top:4px;padding-bottom:4px}}
+
+.ddm .ddq{position:sticky;top:0;z-index:1;width:100%;height:38px;margin:0 0 5px;background:var(--elev)}.ddm button[hidden]{display:none}#snb .dpd{flex:none}#snb .osr{flex:1 1 200px}
