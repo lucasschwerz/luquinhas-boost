@@ -1,0 +1,622 @@
+home.mouse|Mouse|Ratón
+fw.checking|Verificando…|Comprobando…
+fw.upToDate|Atualizado|Actualizado
+fw.available|Atualização disponível|Actualización disponible
+fw.unknown|Sem informação|Sin información
+fw.unknownDetail|Este modelo ainda não está na lista de versões.|Este modelo aún no está en la lista de versiones.
+fw.check|Verificar|Comprobar
+fw.retry|Tentar de novo|Reintentar
+fw.later|Depois|Más tarde
+fw.download|Baixar|Descargar
+fw.failed|Não foi possível verificar.|No se pudo comprobar.
+fw.comingSoon|O programa não atualiza o firmware. Use o instalador da marca.|El programa no actualiza el firmware. Usa el instalador de la marca.
+fw.changelog|O que mudou|Novedades
+fw.history|Versões anteriores|Versiones anteriores
+fw.dataFrom|Lista de versões de {date}|Lista de versiones del {date}
+fw.sectionLabel|Atualização de firmware|Actualización de firmware
+fw.receiverIdentity|Não dá para ler a versão do firmware do receptor, por isso ela não é comparada com a lista.|No se puede leer la versión de firmware del receptor, así que no se compara con la lista.
+dpi.stageToggle|Usar este nível de DPI|Usar esta etapa de DPI
+dpi.editorCountNote|Uma linha por nível de DPI. Marque para incluir no botão de DPI, desmarque para tirar e guardar o valor. Clique em um número para começar por ele.|Una fila por etapa de DPI. Marca para incluirla en el botón de DPI, desmarca para quitarla y guardar el valor. Haz clic en un número para empezar por ella.
+dpi.editorFixedNote|Uma linha por nível de DPI, {total} fixos. Mude o valor ou a barra. Clique em um número para usar esse nível agora.|Una fila por etapa de DPI, {total} fijas. Cambia el valor o la barra. Haz clic en un número para usar esa etapa ahora.
+dpi.stagesReadOnly|Este mouse só deixa ler os níveis de DPI. Para mudar, use o programa da marca.|Este ratón solo deja leer las etapas de DPI. Para cambiarlas, usa el programa de la marca.
+dpi.editorGenericNote|Uma linha por DPI pronto. Marque uma (ou clique no número) para usar esse DPI. As outras ficam guardadas para depois.|Una fila por DPI listo. Marca una (o haz clic en el número) para usar ese DPI. Las demás quedan guardadas.
+dpi.singleOverwritesNote|Salvar grava este DPI nos {total} níveis e apaga os valores deles. Os níveis antigos ficam guardados neste PC. Volte para Níveis para recuperar.|Guardar escribe este DPI en las {total} etapas y borra sus valores. Las etapas anteriores quedan guardadas en este PC. Vuelve a Etapas para recuperarlas.
+dpi.viewSlots|Posições|Posiciones
+perf.scanningMode|Modo de leitura do sensor|Modo de lectura del sensor
+perf.scanningNote|HIGH é a taxa de quadros padrão do sensor. ACCEL trava o sensor no desempenho máximo e gasta mais bateria.|HIGH es la tasa de cuadros predeterminada del sensor. ACCEL fija el sensor en alto rendimiento y gasta más batería.
+perf.dynSens|Aceleração de DPI|Aceleración de DPI
+perf.dynSensNote|Muda a sensibilidade conforme a velocidade da mão: movimento lento fica preciso, movimento rápido vai mais longe. Precisa do firmware 57 ou mais novo.|Cambia la sensibilidad según la velocidad de la mano: lento queda preciso, rápido llega más lejos. Necesita el firmware 57 o posterior.
+perf.dynSensCurve|Curva|Curva
+perf.dynSensSpeed|Velocidade|Velocidad
+perf.dynSensGain|Ganho|Ganancia
+perf.dynSensReporting|Informar a velocidade do movimento|Informar la velocidad del movimiento
+perf.dynSensReportingNote|Mostra a velocidade do cursor ao vivo sobre a curva.|Muestra la velocidad del cursor en vivo sobre la curva.
+perf.dynSensSave|Salvar curva própria|Guardar curva propia
+perf.dynSensLoading|Lendo as curvas…|Leyendo las curvas…
+perf.classic|Clássica|Clásica
+perf.natural|Natural|Natural
+perf.jump|Salto|Salto
+perf.custom|Própria|Propia
+perf.auto|Automático|Automático
+perf.liftOffLabel|LOD|LOD
+tab.overview|Visão geral|Resumen
+map.actionCategory|Tipo de ação do botão|Tipo de acción del botón
+map.actionDefault|Padrão|Predeterminado
+map.actionDisabled|Desativar|Desactivar
+map.actionStandard|Comandos comuns|Comandos comunes
+map.actionCombo|Combinação de teclas|Combinación de teclas
+map.actionMacro|Macros|Macros
+map.actionCapture|Pressione uma tecla ou combinação|Pulsa una tecla o combinación
+prof.hostName|PC|PC
+adv.scrollDirection|Direção da rolagem|Dirección de la rueda
+adv.scrollWheel|Roda|Rueda
+adv.scrollStored|Fica salva no mouse e volta quando o programa abre de novo.|Queda guardada en el ratón y vuelve cuando el programa se abre de nuevo.
+conn.forward|Normal|Normal
+conn.reverse|Invertida|Invertida
+macro.build|Criar uma macro|Crear una macro
+macro.lead|Escolha uma posição, adicione as ações e salve. Clique em Aplicar para enviar ao mouse e escolha o botão na aba Botões.|Elige una posición, añade las acciones y guarda. Pulsa Aplicar para enviarla al ratón y elige el botón en la pestaña Botones.
+macro.loading|Preparando as 32 posições de macro…|Preparando las 32 posiciones de macro…
+macro.slotLabel|Posição da macro|Posición de la macro
+macro.option|Macro|Macro
+macro.steps|{n} passos|{n} pasos
+macro.empty|vazia|vacía
+macro.notice|Salvar atualiza as macros guardadas no mouse.|Guardar actualiza las macros del ratón.
+macro.noticeWriteOnly|O mouse não informa as macros que já tem. Salvar grava todas de novo por cima.|El ratón no informa de las macros que ya tiene. Guardar las vuelve a escribir todas.
+macro.recording|Gravando o que você aperta|Grabando lo que pulsas
+macro.addActions|Adicionar ações|Añadir acciones
+macro.recorderHint|Grave apertando ou adicione uma ação à mão.|Graba pulsando o añade una acción a mano.
+macro.eventsHint|{n} ações · Esc para parar|{n} acciones · Esc para detener
+macro.events|{n} ações|{n} acciones
+macro.timing|Tempo entre as ações|Tiempo entre acciones
+macro.timingFast|Rápido · sem espera|Rápido · sin espera
+macro.timingRecorded|Igual ao que foi gravado|Igual que lo grabado
+macro.timingFixed|Espera fixa|Espera fija
+macro.delay|Espera|Espera
+macro.delayAria|Espera fixa em milissegundos|Espera fija en milisegundos
+macro.stopRecording|Parar de gravar|Detener la grabación
+macro.recordInput|Gravar|Grabar
+macro.addManually|Adicionar à mão|Añadir a mano
+macro.liveEvents|Ações ao vivo|Acciones en vivo
+macro.recordingEmpty|Aperte uma tecla ou um botão do mouse para começar.|Pulsa una tecla o un botón del ratón para empezar.
+macro.noActions|Nenhuma ação nesta posição|No hay acciones en esta posición
+macro.noActionsHint|Clique em Gravar ou Adicionar à mão para começar.|Haz clic en Grabar o Añadir a mano para empezar.
+macro.colInput|Tecla ou botão|Tecla o botón
+macro.colAction|Ação|Acción
+macro.colCode|Código|Código
+macro.colDelay|Espera depois|Espera después
+macro.removeStep|Remover o passo {n}|Quitar el paso {n}
+macro.removeStepTitle|Remover ação|Quitar acción
+macro.save|Salvar macro|Guardar macro
+macro.clearSlot|Limpar posição|Vaciar posición
+macro.helpToggle|Ajuda com os códigos|Ayuda con los códigos
+macro.helpBody|A espera depois é a pausa após aquela ação. Os códigos de teclado são os do padrão HID. Teclas de combinação: 1/2/4/8/16/32/64/128. Mouse: 1 esquerdo, 2 direito, 4 meio, 8 voltar, 16 avançar. Espera de 0 ms usa o mínimo do mouse.|La espera después es la pausa tras esa acción. Los códigos de teclado son los del estándar HID. Teclas de combinación: 1/2/4/8/16/32/64/128. Ratón: 1 izquierdo, 2 derecho, 4 central, 8 atrás, 16 adelante. Una espera de 0 ms usa el mínimo del ratón.
+macro.notReady|O editor de macros ainda não abriu. Abra a aba Botões de novo.|El editor de macros aún no está listo. Vuelve a abrir la pestaña Botones.
+macro.whLead|Escolha uma posição, edite os passos e salve. Depois escolha o botão na aba Botões.|Elige una posición, edita los pasos y guarda. Luego elige el botón en la pestaña Botones.
+macro.whLoading|Lendo as 4 posições de macro…|Leyendo las 4 posiciones de macro…
+macro.whStepType|Tipo de passo|Tipo de paso
+macro.whKey|Código HID|Código HID
+macro.whButton|Botão|Botón
+macro.whDirection|Direção|Dirección
+macro.whDown|Para baixo|Abajo
+macro.whAxis|Eixo|Eje
+macro.whDelta|Distância|Distancia
+macro.whAdd|Adicionar passo|Añadir paso
+macro.whMaxSteps|Cada posição guarda até 30 passos.|Cada posición guarda hasta 30 pasos.
+macro.stepMouseDown|Apertar botão|Pulsar botón
+macro.stepMouseUp|Soltar botão|Soltar botón
+macro.atkRead|Ler do mouse|Leer del ratón
+macro.atkReading|Lendo a macro…|Leyendo la macro…
+macro.atkReadEmpty|Esta posição está vazia.|Esta posición está vacía.
+macro.atkReadUnsupported|Esta posição tem uma ação da marca que não dá para editar aqui com segurança.|Esta posición tiene una acción de la marca que no se puede editar aquí con seguridad.
+macro.atkReadFailed|Não foi possível ler esta posição.|No se pudo leer esta posición.
+atk.action.dpiCycle|Trocar DPI|Cambiar DPI
+atk.action.dpiDown|Baixar DPI|Bajar DPI
+atk.action.scrollLeft|Rolar para a esquerda|Desplazar a la izquierda
+atk.action.scrollRight|Rolar para a direita|Desplazar a la derecha
+atk.action.wheelUp|Rolar para cima|Rueda arriba
+atk.action.wheelDown|Rolar para baixo|Rueda abajo
+atk.action.unsupported|Ação sem suporte|Acción no compatible
+atk.button.bottom|Botão de baixo|Botón inferior
+m2nex.controls|Perfis do M2-NEX|Perfiles del M2-NEX
+m2nex.pending|Falta aplicar|Falta aplicar
+m2nex.saved|Salvo|Guardado
+m2nex.apply|Aplicar perfil|Aplicar perfil
+m2nex.save|Salvar na posição|Guardar en la posición
+m2nex.macrosUnavailable|Ainda não dá para ler as macros guardadas no M2-NEX.|Aún no se pueden leer las macros guardadas en el M2-NEX.
+m2nex.switchBlocked|Aplique ou descarte as mudanças antes de trocar de perfil.|Aplica o descarta los cambios antes de cambiar de perfil.
+m2nex.selected|{name} escolhido. Aplique quando quiser.|{name} elegido. Aplícalo cuando quieras.
+m2nex.updated|{name} atualizado. Aplique o perfil para enviar ao mouse.|{name} actualizado. Aplica el perfil para enviarlo al ratón.
+m2nex.saveDone|{name} salvo com os ajustes atuais do mouse.|{name} guardado con los ajustes actuales del ratón.
+m2nex.savedDetail|Botões, DPI, polling rate e macros disponíveis ficam guardados neste PC.|Los botones, el DPI, la tasa de sondeo y las macros disponibles quedan guardados en este PC.
+m2nex.applyBlocked|Aplique ou descarte as mudanças antes de aplicar um perfil.|Aplica o descarta los cambios antes de aplicar un perfil.
+m2nex.incomplete|Esta conexão do M2-NEX ainda não aceita um perfil completo.|Esta conexión del M2-NEX aún no acepta un perfil completo.
+m2nex.applyProgress|Aplicando {name}…|Aplicando {name}…
+m2nex.applyPolling|Aplicando {name}: polling rate…|Aplicando {name}: tasa de sondeo…
+m2nex.applyDone|{name} aplicado no M2-NEX.|{name} aplicado en el M2-NEX.
+m2nex.applied|{name} aplicado|{name} aplicado
+m2nex.appliedDetail|O mouse já está usando este perfil.|El ratón ya usa este perfil.
+m2nex.applyFailed|O perfil não foi aplicado|El perfil no se aplicó
+m2nex.applyError|Não foi possível aplicar o perfil no M2-NEX.|No se pudo aplicar el perfil en el M2-NEX.
+macro.create|Criar|Crear
+macro.addDelay|Adicionar espera|Añadir espera
+macro.m913Lead|Crie uma macro com nome, edite os comandos e escolha o botão na aba Botões. Ela é gravada nesse botão do mouse.|Crea una macro con nombre, edita los comandos y elige el botón en la pestaña Botones. Se graba en ese botón del ratón.
+macro.recordDelay|Gravar a espera|Grabar la espera
+macro.addPress|Adicionar toque|Añadir pulsación
+macro.pressAKey|Aperte uma tecla ou um botão|Pulsa una tecla o un botón
+macro.m913Help|Um comando por linha: key <nome> down¦up, modifier <Ctrl¦Shift¦Alt¦Win> down¦up, mouse <left¦right¦middle¦back¦forward> down¦up, delay <ms>.|Un comando por línea: key <nombre> down¦up, modifier <Ctrl¦Shift¦Alt¦Win> down¦up, mouse <left¦right¦middle¦back¦forward> down¦up, delay <ms>.
+macro.tooLong|A macro passou de 70 ações. Diminua antes de salvar. Nada foi gravado no mouse.|La macro supera las 70 acciones. Redúcela antes de guardar. No se escribió nada en el ratón.
+lighting.mode.buffer|Buffer|Búfer
+hw.driver|Driver|Controlador
+receiver.rates|DPI e polling rate|DPI y tasa de sondeo
+receiver.lighting|Luzes e chaves|Luces e interruptores
+x11.macroCapacity|{n} de {max} ações usadas. Esperas acima de 1270 ms contam como duas.|
+x11.macroBalance|Toda tecla apertada precisa ser solta. Confira a ordem dos passos.|
+x11.macroShortenedRelease|Uma espera foi encurtada para a macro caber no mouse. Confira os tempos.|
+x11.macroStorage|Não foi possível guardar a macro neste PC.|
+magnetic.pairingHint|Escolha de um a três botões para segurar juntos ao parear o receptor.|
+magnetic.liveTravel|Curso do clique ao vivo|
+magnetic.waitingTravel|Esperando o mouse informar o curso do clique.|
+magnetic.scrollStored|A direção da rolagem fica guardada no mouse.|
+magnetic.leftLock|Travar a função do clique esquerdo|
+magnetic.openSystem|Abrir os ajustes de mouse do Windows|Abrir los ajustes de ratón de Windows
+vaxee.trajectorySetting|Mudando a trajetória para {value}.|
+luna.bottomPower|Toque curto: liga e desliga|
+luna.bottomPowerDpi|Segurar: liga e desliga. Toque curto: DPI|
+luna.bottomButtonNote|Fica no perfil atual do mouse. Clique em Aplicar para salvar.|
+luna.receiverLightNote|Vale para o receptor 8K, em qualquer perfil.|
+luna.buttonPollingNote|Não depende do polling rate do USB.|
+luna.lightning|Lightning Trigger|Lightning Trigger
+luna.wheelGuardWindow|Tempo da proteção da roda|
+wl.lodMode|Precisão do LOD|
+wl.bhopWindow|Tempo do filtro|
+wl.dongleScreen|Tela do receptor|
+wl.screenEffect|Efeito da tela|
+wl.resetProfile|Restaurar o perfil ativo|
+wl.resetCard|Restaurar o mouse|
+wl.resetNote|Restaura o perfil atual, ou volta o mouse e o receptor ao padrão de fábrica.|
+wl.factoryConfirm|Voltar o mouse e o receptor ao padrão de fábrica? Todos os perfis, macros e ajustes serão apagados.|
+wl.macrosTitle|Macros no mouse|
+wl.macroAddDelay|Adicionar espera|
+wl.stepDelay|Espera|
+wl.macroSlot|Posição|
+wl.macroOverwrite|Trocar a macro guardada na posição {n}?|
+wl.macroDeleteConfirm|Apagar do mouse a macro da posição {n}?|
+ctl.deviceForgetUnsupported|Para tirar este mouse da lista, desconecte ele do PC.|Para quitar este ratón de la lista, desconéctalo del PC.
+dev.status|Situação do mouse|Estado del ratón
+dev.modelAuto|Padrão (informado pelo mouse)|
+dev.modelNote|Vários mouses usam este mesmo código USB. Escolha o seu para mostrar o nome e a foto certos.|
+dev.readOnly|Só dá para ver os ajustes deste mouse. Ainda faltam testes para poder mudar.|
+ov.setupMeta|Lido do mouse|Leído del ratón
+ov.historyEmptyBody|O programa anota a bateria a cada 5 minutos com esta aba aberta. O gráfico aparece depois de algumas leituras.|El programa anota la batería cada 5 minutos con esta pestaña abierta. El gráfico aparece tras algunas lecturas.
+side.connectedMouse|Mouse conectado|Ratón conectado
+perf.bunnyHostNote|Vale na hora, enquanto o mouse está no modo computador. O mouse não informa este ajuste, então aparece o último valor escolhido aqui.|
+tab.gameMode|Modo jogo|
+fw.toastFailedDetail|Confira a internet e tente de novo.|
+test.reportedHz|Polling rate informado|
+hw.subtitle|Confere se o programa lê e grava certo no seu mouse. Um ajuste é gravado, lido de novo e devolvido ao valor de antes.|Comprueba si el programa lee y escribe bien en tu ratón. Se escribe un ajuste, se vuelve a leer y se devuelve al valor anterior.
+hw.start|Começar teste|
+hw.end|Parar teste|
+hw.download|Salvar registro|
+hw.statusNote|Estes são os dados que o mouse está informando agora. Nada é enviado para a internet.|Estos son los datos que el ratón informa ahora. No se envía nada a internet.
+hw.footerNote|Se um teste falhar, salve o registro e mostre à equipe do OpenMouse no {discord}.|Si una prueba falla, guarda el registro y enséñaselo al equipo de OpenMouse en {discord}.
+hw.connect|Procurar mouse|Buscar ratón
+hw.ready|Clique em Começar teste para conferir o mouse conectado.|
+hw.noDeviceDetail|Conecte um mouse para fazer o teste.|
+hw.deviceCard|MOUSE|RATÓN
+hw.panelTitle|TESTE DO MOUSE|PRUEBA DEL RATÓN
+hw.title|Teste do mouse|Prueba del ratón
+hw.stateIdle|Esperando|
+hw.stateRunning|Testando…|
+hw.samplingPrompt|Mexa o mouse em círculos pequenos nesta janela por 5 segundos.|
+hw.flashPrompt|Um ajuste é gravado, conferido e devolvido. O ponteiro pode mudar de velocidade por um instante.|
+hw.deviceChanged|O mouse escolhido mudou durante o teste.|
+hw.testSettingsChanged|O mouse ou os ajustes mudaram durante o teste.|
+hw.flashNotSent|O teste parou antes de gravar no mouse.|
+hw.flashUnconfirmed|O mouse não confirmou a gravação.|
+hw.restoreUnconfirmed|Não deu para confirmar a volta para {value}. Confira esse ajuste no mouse.|
+hw.flashReadbackMismatch|O mouse não devolveu {value}. O valor de antes foi restaurado.|
+hw.flashWriteFailed|A gravação no mouse falhou: {msg}|
+hw.noRestorableTarget|Não dá para gravar outro valor e voltar com segurança.|
+hw.liveHertz|{hz} Hz · {samples} leituras|
+hw.finishTime|Pronto em {s} s|
+hw.transport|Conexão|Conexión
+hw.rates|Taxas aceitas|
+hw.mode|Modo do mouse|Modo del ratón
+hw.verdictIncomplete|INCOMPLETO: teste parado antes do fim|
+pend.region|Mudanças esperando|
+pend.one|1 mudança para aplicar|1 cambio por aplicar
+pend.many|mudanças para aplicar|cambios por aplicar
+pend.revert|Descartar|Descartar
+pend.apply|Aplicar no mouse|Aplicar en el ratón
+toast.dismiss|Fechar aviso|
+bat.untilFull|até encher|
+bat.remainingRated|restante (segundo a marca)|
+artreq.request|Pedir foto|
+common.custom|Outro|
+common.staged|Vai mudar para: {v}|
+lgm.sequenceHint|Uma parte ao apertar, outra enquanto segura e a última ao soltar.|
+lgm.recording|Aperte as teclas agora. O tempo entre elas é mantido.|
+lgm.wait|esperar {ms} ms|
+lgm.toggleNeedsBridge|Este tipo de macro depende do OpenMouse Bridge, que não faz parte deste programa.|Este tipo de macro depende de OpenMouse Bridge, que no forma parte de este programa.
+lgm.saveFailed|Não foi possível salvar a macro neste PC.|No se pudo guardar la macro en este PC.
+lgm.errHoldPart|Este mouse ainda não guarda a parte Enquanto segura. Deixe vazia.|
+lgm.errModifiersOnly|A macro precisa de uma tecla além de Ctrl, Shift, Alt ou Win.|
+lgm.delayNew|Espera dos próximos passos|
+lgm.waitAfter|Espera depois de {step}|
+lgm.waitStart|Espera no começo|
+lgm.removeDelay|Remover espera|
+lgm.delayHint|Clique em uma tecla para definir a espera depois dela. Arraste uma espera para mudar de lugar.|
+common.done|Pronto|
+dpi.presetsInUse|DPIs em uso|
+dpi.slotsInUse|Posições em uso|
+dpi.makeStarting|Começar por este|
+dpi.linkXY|Juntar X e Y da posição {n}|
+dpi.linkedHint|X e Y juntos. Clique para separar|
+dpi.unlinkedHint|X e Y separados. Clique para juntar|
+dpi.slotLiftOff|LOD da posição {n}|
+dpi.liftOffTitle|Escolher LOD|
+dpi.slotReadonly|Só leitura. Gravar as posições de DPI no perfil ainda não foi confirmado em um mouse de verdade.|
+dpi.makeActive|Usar este nível agora|
+dpi.viewSingle|Um só|
+dpi.viewSlotsToggle|Usar posições de DPI ou um valor só|
+dpi.viewToggle|Usar níveis de DPI ou um valor só|
+perf.sharedNote|Fica neste perfil, até {max} Hz.|
+perf.splitNote|Fica neste perfil, um valor por conexão. Até {wireless} Hz sem fio e {wired} Hz no cabo.|
+perf.eggNote|Quanto maior, mais vezes por segundo o mouse informa o movimento, e mais o processador trabalha. Em PC fraco, 8000 Hz pode derrubar FPS.|Cuanto mayor, más veces por segundo informa el ratón y más trabaja el procesador. En un PC débil, 8000 Hz puede bajar los FPS.
+perf.note|Quanto maior, mais vezes por segundo o mouse informa o movimento, e mais bateria e processador ele gasta.|Cuanto mayor, más veces por segundo informa el ratón, y más batería y procesador gasta.
+perf.gamingSurface|Mousepad gamer|
+perf.surfaceNote|Ajusta o sensor para mousepads gamer. No automático o mouse decide. Desligue se o cursor falhar em mesa comum.|
+perf.liftOffMode|Modo do LOD|
+perf.asymmetric|Separado|
+perf.landing|Pouso|
+perf.lodNeedSurface|Ligue Mousepad gamer ou deixe no automático para mudar o LOD.|
+perf.lodNote|A altura em que o mouse para de ler ao ser levantado. Menor é melhor para quem levanta muito o mouse. Se o cursor falhar no seu mousepad, aumente.|La altura a la que el ratón deja de leer al levantarlo. Menor es mejor si lo levantas mucho. Si el cursor falla en tu alfombrilla, súbela.
+perf.bunnyReadonly|Este formato de perfil ainda não foi confirmado em um mouse de verdade, por isso é só leitura.|
+perf.bunnyNote|Ignora um toque sozinho na roda, a não ser que venha outro dentro deste tempo. Evita pulo sem querer para quem pula na roda. Não muda os cliques. {min} a {max} ms, de {step} em {step}.|
+perf.lightforceNote|Híbrido gasta menos bateria. Só óptico é mais constante, mas gasta mais.|
+perf.opticalOnly|Só óptico|
+light.zoneTitle|Luz: {zone}|
+light.writeOnly|O mouse não informa|El ratón no informa
+light.stripLeds|LEDs da faixa|
+light.offWhenMoving|Apagar ao mexer|
+light.writeOnlyNote|O mouse não informa o efeito atual. Aqui aparece o último que você gravou.|
+light.zoneNote|Escolhe o efeito da luz {zone}.|
+mx.haptics|Vibração|
+mx.hapticFeedback|Vibração ao usar|
+mx.hapticStrength|Força da vibração|
+mx.friendlyName|Nome do mouse|
+mx.friendlyNameAria|Nome do mouse|
+mx.stageName|Usar nome|
+mx.chars|{n}/{max} letras|
+mx.switchThreshold|Força para soltar a roda|
+mx.switchConfirm|Passar para o computador {n}? O mouse sai deste PC na hora. Aperte o botão embaixo dele para voltar.|
+mx.lockedOne|{names} é travado pelo mouse e não dá para mudar.|
+mx.lockedMany|{names} são travados pelo mouse e não dá para mudar.|
+mx.divertedOne|{name} está sendo usado por outro programa, por isso não faz nada aqui.|
+mx.divertedMany|{names} estão sendo usados por outro programa, por isso não fazem nada aqui.|
+mx.restoreHardware|Devolver ao controle do mouse|
+mx.forceSensing|Sensor de força|
+mx.persistentRemapping|Troca de botões no mouse|
+mx.onboardNote|Fica guardado no próprio mouse.|
+razer.scrollAccel|Aceleração da rolagem|
+razer.primaryLocked|O clique principal fica travado para você não perder o controle do mouse.|
+adv.sleepMin|O menor tempo de suspensão é 1 minuto.|
+adv.sleepTimeout|Suspender depois de|
+adv.debounceDelay|Tempo do debounce|
+adv.antiMistouchMode|Proteção da roda contra toque|
+adv.antiMistouchWindow|Tempo da proteção|
+adv.sensorRotation|Giro do sensor|
+adv.sensorSampling|Modo de leitura do sensor|
+adv.lowPowerNote|Deixa o mouse mais lento para poupar bateria abaixo deste nível.|
+adv.lowPowerCeiling|Não funciona acima de {max} Hz. Diminua o polling rate para mudar.|
+adv.angleSnapping|Correção de linha reta (Angle Snapping)|Corrección de línea recta (Angle Snapping)
+adv.scanRate20k|Leitura do sensor em 20K FPS|
+adv.longDistanceMode|Modo de longa distância|
+adv.ultraRange|Alcance extra longo|
+adv.angleTune|Ângulo do sensor|
+adv.competitive|Modo competitivo|
+adv.perfMode|Modo de desempenho|
+adv.ecoNote|Eco poupa bateria de 125 a 1000 Hz sem fio. High usa o sensor no desempenho máximo.|
+adv.dpiIndicator|Luz de DPI|
+adv.dpiStageNote|Usa a cor do nível de DPI atual, guardada no mouse.|
+adv.opticalNote|Escolha entre desempenho e economia do sensor. Optical Engine fica travado no modo Ultra.|
+adv.clickBehavior|Resposta do clique|
+adv.clickNote|HyperClick diminui o atraso do clique. Slam-Click evita clique sem querer ao bater o mouse na mesa.|
+adv.dongleTournament|Receptor e modo torneio|
+adv.dongleLed|Luz do receptor|
+adv.solidWhite|Branco fixo|
+adv.customColor|Cor escolhida|
+adv.tournamentScroll|Rolagem de torneio|
+adv.passthrough|Tempo de passagem|
+adv.halfSeconds|1,5 segundo|
+adv.fireKeyTimes|Cliques por toque|
+tmr.title|Acionamento TMR-DS|
+tmr.actuation|Ponto de acionamento|
+tmr.release|Ponto de soltura|
+tmr.intentTrigger|Disparo por intenção|
+tmr.srtNote|Segue o modo do clique: analógico liga o rapid trigger, mecânico clica normal.|
+tmr.uncalibrated|Este lado não está calibrado, por isso o modo analógico não funciona aqui.|
+pp.latency|Atraso total, do clique ao PC|
+pp.body|Modo fixo da Finalmouse: resposta de 8000 Hz com gasto de bateria de uma taxa menor. Não há o que ajustar aqui.|
+adv.slamclickFilter|Filtro de slamclick|
+adv.jitterFilter|Filtro de motion-jitter|
+adv.glassMode|Modo vidro|Modo cristal
+adv.gxMode|Modo dos switches GX|
+adv.dividerTitle|Divisor de polling rate|
+adv.dividerWarning|Um divisor fora do padrão pode se comportar diferente em cada versão do firmware.|
+adv.cpiStages|Níveis de DPI por eixo|Etapas de DPI por eje
+adv.stageCount|{n} em uso|{n} en uso
+adv.enabledStages|Quantos níveis usar|
+adv.applyStage|Usar nível|
+adv.mapping|Função|
+adv.razerLocked|{name} é fixo na camada Standard e não dá para mudar nem desativar.|
+adv.razerLayerUnknown|Não lido|
+adv.multiclick|Clique duplo (ms)|Doble clic (ms)
+adv.eggButtonTitle|Filtro de clique duplo e função dos botões|Filtro de doble clic y función de los botones
+adv.eggSensor|Ajustes finos do sensor|
+adv.eggAngleTuning|Ângulo do sensor|
+adv.eggAngleTuningNote|Gira a leitura do sensor de −127 a +127, para combinar com o seu jeito de segurar. Em 0 não gira.|
+adv.eggForceMaxFps|Travar o sensor no FPS máximo|
+adv.eggLedLiftOff|Apagar o LED ao levantar o mouse|
+adv.eggCpiDownshift|Redução de DPI (Downshift)|
+adv.eggSmoothingTuning|Suavização (Smoothing)|
+adv.eggDownshiftMediumTimer|Só o temporizador médio|
+adv.eggDownshiftLightTimer|Só o temporizador leve|
+adv.eggDownshiftForceOff|Sempre desligado|
+adv.eggSmoothingForceOff|Sempre desligada|
+adv.eggSmoothingRippleOff|Ripple control desligado|
+adv.eggSmoothingRippleOn|Ripple control ligado|
+adv.eggHandedTitle|Mão que usa o mouse|
+adv.eggHandedNote|Troca o clique esquerdo com o direito, para quem usa a mão esquerda.|
+adv.eggHandedReset|Mudar isto volta os dois cliques principais ao padrão trocado. O que você tiver escolhido neles se perde.|
+adv.eggMotionSync8k|Este mouse não usa Motion Sync em 8000 Hz. Diminua o polling rate primeiro.|
+adv.angleTuning|Ângulo do sensor|
+prof.profileStores|Cada perfil tem os próprios níveis de DPI e polling rate. Ao trocar de perfil, eles mudam junto.|
+map.remap|Trocar função|
+map.rival650Note|As funções são lidas do mouse quando ele informa. Usar as de fábrica troca as sete de uma vez. Em 2,4 GHz os botões podem voltar ao padrão ao reconectar, mesmo com a tela mostrando outra coisa.|
+map.rival650KeepLeftClick|Deixe pelo menos um botão como clique esquerdo.|
+map.rival650SwitchDpi|Trocar o nível de DPI|
+map.defaultNote|Padrão devolve a função de fábrica do botão.|
+key.backspace|Backspace|
+key.insert|Insert|
+key.delete|Delete|
+key.home|Home|
+key.end|End|
+key.pageUp|Page Up|
+key.pageDown|Page Down|
+diag.details|Detalhes do mouse|
+diag.deviceDiag|Diagnóstico do mouse|
+diag.rawSnapshot|Leitura crua|
+diag.noneHost|Nenhum no modo computador|
+diag.linkedXY|X/Y juntos|
+misc.devTesting|Testes de desenvolvimento|
+misc.devTestingBody|Anote o código do mouse, a versão e o ajuste que falhou. Não use a restauração de fábrica no primeiro teste.|
+prof.deleteReset|Apagar e refazer todos os perfis do mouse|
+prof.restoreDefaults|Voltar todos os perfis ao padrão da Logitech, sem volta|
+prof.noProfiles|Este mouse ainda não tem perfis guardados. O G HUB cria na primeira vez que abre com ele.|
+prof.noProfilesSetup|Criar perfis grava agora os perfis de fábrica no mouse.|
+prof.noProfilesGhub|Abra o G HUB uma vez com o mouse ligado e depois leia os perfis de novo aqui.|
+prof.openHost|Abrir os ajustes do modo computador|
+prof.hostAlready|O mouse já está no modo computador|
+prof.switchHost|Passar o mouse para o modo computador|
+prof.switchHostAria|Passar para o modo computador|
+prof.layoutUnverified|Este formato de perfil ainda não foi confirmado em um mouse de verdade|
+prof.contentUnverified|Gravar neste perfil ainda não foi confirmado em um mouse de verdade|
+prof.runningProfile|O mouse está usando este perfil|
+prof.switchProfile|Usar este perfil no mouse|
+prof.assign|Função dos botões|
+prof.assignBody|Escolha o que cada botão faz neste perfil.|
+prof.assignLayer|Camada dos botões|
+prof.customPreserved|Função própria (mantida)|
+prof.recordTitle|Gravar uma sequência|
+prof.recordBody|Clique em gravar, aperte um atalho ou uma sequência e pare a gravação.|
+prof.macroNote|Esta sequência fica guardada no mouse.|
+prof.assignSeq|Usar sequência|
+prof.assignShortcut|Usar atalho|
+super.actuation|Ponto de acionamento|
+super.both|Os dois botões|
+super.independent|Separados|
+super.bothPrimary|Os dois cliques principais|
+super.bothBody|Usa os mesmos valores nos cliques esquerdo e direito.|
+super.shortClick|1 Clique curto|
+super.off0|0 Desligado|
+super.maxFeedback|{max} Vibração máxima|
+super.clickHaptics|Vibração do clique|
+key.reload|Ler as camadas de novo|
+key.switchLayer|Usar {label} no mouse|
+key.switchTo|Usar {label}|
+key.layersStored|Camadas guardadas no Nape Pro|
+key.inspectHint|Clique em uma camada para ver. Use o círculo para o mouse passar a usar ela.|
+key.layerNote|As mudanças ficam nesta camada até você aplicar. A orientação vai de 45° em 45°. Cada sentido da roda pode ter uma função.|
+key.assignBody|Escolha a orientação do sensor nesta camada e o que cada botão faz.|
+ctl.noDevice|Nenhum mouse conectado|
+ctl.addSidebar|Conecte um mouse compatível para ler os ajustes.|
+ctl.onboardIdle|Os perfis aparecem quando o mouse está usando a própria memória.|
+ctl.waitFlash|Espere a gravação terminar.|
+ctl.alreadyMatches|{label}: o mouse já está assim.|
+ctl.notInGameProfileDetail|Mude na tela do mouse.|
+ctl.stagedFlash|{label}: falta aplicar no mouse.|{label}: falta aplicar en el ratón.
+ctl.discarded|Mudanças descartadas.|
+ctl.badKey|Este código de perfil não é válido|
+ctl.keyMismatch|Este código é de outro mouse|
+ctl.mismatchDetail|O código foi feito em um {brand} {name}.|
+ctl.keyImported|Código de perfil carregado|
+ctl.keyImportedDetail|Confira as mudanças e clique em Aplicar para gravar.|
+ctl.switchingHost|Passando para o computador {n}|
+ctl.switchHostDetail|Aperte o botão embaixo do mouse para voltar.|
+ctl.restoring|Devolvendo os botões ao controle do mouse…|
+ctl.restored|Botões devolvidos ao controle do mouse.|
+ctl.waitRefresh|Esperando o mouse responder…|
+ctl.flashFailed|A gravação falhou|
+ctl.unableFlash|Não foi possível gravar as mudanças. O mouse continua como estava.|No se pudieron escribir los cambios. El ratón sigue como estaba.
+ctl.newDevice|Mouse novo encontrado|Ratón nuevo encontrado
+ctl.preferUsb|Usando o cabo em vez do receptor.|
+ctl.unableSwitchDevices|Não foi possível trocar de mouse.|
+ctl.unableRead|Não foi possível ler o mouse.|
+ctl.requesting|Procurando|Buscando
+ctl.choosePrompt|Procurando os mouses conectados.|Buscando los ratones conectados.
+ctl.notConnected|Nenhum mouse|
+ctl.noSelection|Nenhum mouse novo foi encontrado.|No se encontró ningún ratón nuevo.
+ctl.opening|Abrindo o mouse|
+ctl.receiverSilent|O receptor respondeu, mas o mouse não. Mexa no mouse ou ligue o cabo e tente de novo.|
+ctl.readingPrev|Lendo o mouse que estava aberto.|
+ctl.useAdd|Se o mouse não voltar sozinho, clique em Ler de novo.|Si el ratón no vuelve solo, haz clic en Leer de nuevo.
+ctl.dpiUnsupported|Este mouse não aceita esse DPI.|
+ctl.dpiNotSupported|Este mouse não aceita {dpi} DPI.|
+ctl.axesAdvertised|Os dois eixos precisam de um DPI que o mouse aceite.|
+ctl.unableProfiles|Não foi possível ler os perfis do mouse.|
+ctl.unableMode|Não foi possível trocar o modo do mouse.|
+ctl.runningFrom|Usando {label}. {layers}|
+ctl.runningFromLabel|Usando {label}.|
+ctl.resetting|Refazendo todos os perfis…|
+ctl.writingDefaults|Gravando os perfis de fábrica…|
+ctl.resetDone|Todos os perfis voltaram ao padrão da Logitech.|
+ctl.resetComplete|Pronto. O perfil 1 está ativo e os outros estão desligados.|
+ctl.unableReset|Não foi possível refazer os perfis.|
+ctl.rateSupport|Este mouse aceita {rates} Hz nessa conexão.|
+ctl.noLighting|Este mouse não tem luz para ajustar.|
+ctl.waitingRefresh|Esperando leitura|
+ctl.unableRefresh|Não foi possível ler o mouse de novo.|
+ctl.noWebHid|Não foi possível acessar os mouses.|No se pudo acceder a los ratones.
+ctl.previewNoMouse|Demonstração: nenhum mouse conectado, nada foi gravado.|
+ctl.noLedControl|Este mouse não deixa mudar a luz do receptor.|
+ctl.atkPending|Aplique ou descarte as mudanças antes de trocar de banco.|
+ctl.pairStarting|Abrindo o pareamento do receptor R1 SE+…|
+ctl.pairActive|O receptor já está pareando. Espere terminar e comece de novo.|
+ctl.pairActiveTitle|O receptor já está pareando|
+ctl.pairActiveDetail|A contagem que já estava rodando continua.|
+ctl.pairProgress|Pareando R1 SE+… faltam {n} s.|
+ctl.pairChecking|Conferindo o pareamento…|
+ctl.pairWaiting|Esperando o receptor…|
+ctl.pairDone|Pareamento pronto. O mouse está conectado.|
+ctl.pairDoneDetail|O R1 SE+ está conectado pelo receptor 1K.|
+ctl.pairEnded|O pareamento terminou sem encontrar o mouse (código {s}).|
+ctl.pairExpired|O tempo do pareamento acabou.|
+ctl.pairFailed|O pareamento falhou|
+ctl.cmdRemap|Trocar a função do botão {button}|
+ctl.progRemap|Trocando a função…|
+prof.liveDetail|Ajustes temporários, não ficam no mouse|
+prof.dpiSlots|Posições de DPI: {n}|Posiciones de DPI: {n}
+prof.noSlots|sem posições de DPI|
+tab.unavailable|Este mouse não tem ajustes de {tab}.|
+tab.chooseAnother|Escolha outra aba.|
+macro.incottLead|Crie uma macro e escolha o botão. Cada botão faz só a macro que recebeu.|
+macro.incottNotice|O mouse não informa as macros que tem, por isso elas ficam anotadas neste PC.|El ratón no informa de las macros que tiene, por eso quedan anotadas en este PC.
+macro.incottStoreFailed|Não foi possível guardar esta macro neste PC. Ela some quando você sair desta aba.|
+macro.incottUnreleased|Uma tecla é apertada e nunca solta, então ficaria presa. Adicione o passo de soltar.|
+macro.incottUnassigned|Sem botão|
+macro.incottElsewhere|Uma macro criada em outro programa|
+macro.incottOffDevice|Ainda não está em nenhum botão, por isso não foi para o mouse.|
+macro.incottLoopHold|Enquanto segura|
+macro.incottLoopAny|Até apertar uma tecla|
+macro.incottSummary|{n} de {max} passos · {s} s cada vez|
+macro.xmLead|Escolha um botão e crie uma combinação de teclas ou uma macro. Salvar já grava no mouse.|
+macro.xmLoading|Lendo a função dos oito botões…|
+macro.xmCombo|Combinação própria|
+macro.xmTiming|Tempos|
+macro.xmNoDelay|Sem espera|
+macro.xmWithDelay|Com espera|
+macro.xmModifiers|Teclas de combinação|
+macro.xmDelayBefore|Espera antes de|
+macro.xmAddEvent|Adicionar ação|
+macro.xmRemoveEvent|Remover a ação {n}|
+macro.xmNoEvents|Nenhuma ação nesta macro|
+macro.xmNoEventsHint|Grave ou adicione uma ação à mão para começar.|
+macro.xmRecord|Gravar|
+macro.xmEvents|{n} ações|
+macro.xmRecording|Gravando o que você aperta|
+macro.xmRecorderHint|Grave no teclado ou adicione uma ação à mão.|
+macro.xmEventsHint|{n} ações · Esc para parar|
+macro.xmLiveEvents|Ações ao vivo|
+macro.xmRecordingEmpty|Aperte uma tecla para começar.|
+macro.xmHelpBody|A combinação envia uma tecla com até oito teclas de combinação quando você aperta o botão. A macro é uma lista de teclas apertadas e soltas. No modo com espera, cada ação espera o tempo dela.|
+macro.xmComboHint|Envia a tecla e as teclas de combinação escolhidas quando você aperta o botão.|
+macro.xmMacroHint|Cada ação aperta ou solta uma tecla. No modo com espera, o tempo antes de cada uma é respeitado.|
+macro.leobogLead|Escolha uma posição, dê um nome, edite os passos e salve. Depois escolha o botão na aba Botões.|
+macro.atkLead|Escolha um botão e uma posição, adicione as ações e salve. Salvar já grava no mouse.|
+macro.atkStopImmediately|Parar na hora|
+macro.atkRepeatAny|Repetir até apertar qualquer tecla|
+macro.atkRepeatTrigger|Repetir até apertar o mesmo botão|
+macro.atkLoopCount|Repetir um número de vezes|
+macro.atkNotice|Dá para ler o que está nesta posição. Salvar grava os passos no botão escolhido.|
+map.buttonBackward|Voltar|
+reset.pageConfirm|Voltar os ajustes desta página ao padrão de fábrica?|
+reset.calibrationConfirm|Apagar o registro da calibração deste PC? A calibração do mouse não muda.|
+fw.officialUpdate|Página oficial de atualização|
+lighting.sync.title|Luz junto com outros aparelhos|
+lighting.sync.device|Luz do mouse|
+lighting.sync.deviceNote|A luz do mouse fica em cada perfil. Com o Aura Sync, todos os perfis seguem a luz do sistema.|
+lighting.sync.systemNote|A luz segue o Aura Sync ou o Dynamic Lighting do Windows. Ligue o Dynamic Lighting nas Configurações do Windows antes. Para o Aura Sync, instale o Armoury Crate e dê a ele a maior prioridade.|
+lighting.mode.cyclingFlash|Piscada em ciclo|
+lighting.mode.singleFlash|Piscada única|
+lighting.mode.breathingLoop|Respiração contínua|
+lighting.mode.staticDpi|DPI fixo|
+lighting.mode.breathingDpi|DPI respirando|
+lighting.mode.static|Fixo|
+power.warningNote|A luz pisca quando a bateria chega neste nível.|
+power.idleNote|O mouse suspende depois deste tempo parado.|
+power.fullChargeNote|Ligado, a luz de carga acende (quase sempre verde) quando a bateria enche. Não muda o efeito nem a cor da luz.|
+calib.title|Calibração do mousepad|
+calib.manualNote|Clique em começar e faça um 8 de uns 10 cm no mousepad. O cursor pode parar enquanto calibra. Continue até terminar.|
+calib.tips|Limpe o mousepad antes. Calibre de novo ao trocar de mousepad.|
+calib.statusRecorded|Calibrado em {time} (anotado neste PC)|
+calib.statusUnknown|Nenhuma calibração anotada neste PC|
+calib.recordNote|O mouse não informa qual calibração está usando. Este registro é só deste PC, outro programa pode ter trocado.|El ratón no informa de qué calibración usa. Este registro es solo de este PC, otro programa puede haberla cambiado.
+calib.firmwareNote|Quem calibra é o próprio mouse. Aqui você só começa e vê o resultado. Para as superfícies prontas da marca, use o programa oficial.|
+calib.lodNote|Começar a calibração põe o LOD em Baixo primeiro, como o programa oficial. Mudar depois pode desfazer a calibração.|
+calib.figureAlt|Faça um 8 de 10 cm no mousepad|
+calib.running|Calibrando… continue mexendo|
+calib.failed|A calibração falhou. Tente de novo ou use o programa oficial.|
+calib.pendingBlock|Aplique ou descarte as mudanças antes de calibrar.|
+calib.start|Começar calibração|
+prof.scopeDevice|Mouse todo|
+prof.scopeProfileHint|Guardado em cada perfil|
+prof.scopeDeviceHint|Igual em todos os perfis|
+asus.buttons|Função dos botões|
+asus.unknownNote|Este mouse não informa a função dos botões. Cada linha mostra o que este programa gravou por último. As mudanças vão na hora.|
+asus.pressKey|Aperte uma tecla… (Esc cancela)|
+asus.dpiSwitch|Trocar DPI|
+asus.reset|Voltar tudo ao padrão|
+asus.resetAllConfirm|Voltar todos os botões à função de fábrica? O clique esquerdo travado também é gravado.|
+asus.leftLocked|O clique esquerdo fica travado para você não perder o controle do mouse.|
+asus.saved|Função do botão salva.|
+asus.saveFailed|O mouse não confirmou a função do botão.|
+asus.notSupported|Este mouse não deixa mudar a função dos botões.|
+asus.settingsTest|Ajustes e teste|
+asus.guideHint|Mostra os atalhos do próprio mouse|
+asus.pickButton|Escolha um botão do mouse para editar.|
+asus.keyboardFunctionNote|Escolha uma tecla para este botão. Só uma tecla por vez.|
+asus.keyboardLayoutNote|Só muda as teclas mostradas aqui. A letra digitada segue o teclado do Windows.|
+asus.controlWheelUp|Roda para cima|
+asus.controlWheelDown|Roda para baixo|
+prof.ops.note|Copie ou restaure perfis do mouse. Estas ações gravam na hora.|
+prof.ops.copyConfirm|Copiar tudo do perfil {from} para o perfil {to}? O perfil de destino é trocado.|
+prof.ops.restoreCurrentHint|Voltar o perfil {n} ao padrão de fábrica|
+prof.ops.restoreCurrentConfirm|Voltar o perfil {n} ao padrão de fábrica? DPI, polling rate, botões, luz, energia, ângulo e LOD serão trocados.|
+prof.ops.restored|Perfil {n} de volta ao padrão de fábrica.|
+prof.ops.restoreAllHint|Voltar todos os perfis e a superfície ao padrão|
+prof.ops.restoreAllConfirm|Voltar todos os perfis e a superfície ao padrão de fábrica? Tudo o que você mudou no mouse se perde.|
+prof.ops.restoredAll|Todos os perfis de volta ao padrão de fábrica.|
+prof.ops.pendingBlock|Aplique ou descarte as mudanças primeiro.|
+prof.ops.invalidTarget|Escolha outro perfil.|
+prof.ops.failed|A ação no perfil falhou|
+prof.ops.syncSkipped|O Aura Sync controla a luz, por isso copiar ou restaurar um perfil não muda ela.|
+extra.usbSpeed|Velocidade do USB|
+extra.switches|Switches e rolagem|
+extra.spdtLeft|Modo SPDT do clique esquerdo|
+extra.spdtRight|Modo SPDT do clique direito|
+extra.remoteLeds|Luzes do receptor|
+extra.remoteLed|Luz {n}|
+extra.backlight|Brilho da luz|
+extra.backlightHint|O mouse não informa o nível atual, por isso nenhum aparece marcado.|
+extra.omniPairingHint|Deixa o receptor pronto para se conectar a outro mouse.|
+extra.startPairing|Começar pareamento|
+extra.resetProfile|Restaurar o perfil atual|
+extra.resetProfileConfirm|Voltar o perfil atual ao padrão de fábrica? O que você mudou nele se perde.|
+extra.clearPairing|Apagar o pareamento do receptor|
+extra.clearPairingConfirm|Apagar o pareamento do receptor? O mouse só volta a funcionar sem fio depois de parear de novo.|
+extra.resetButtonMap|Restaurar os botões|
+extra.resetButtonMapConfirm|Voltar os botões ao padrão de fábrica? O que você mudou neles se perde.|
+extra.resetFirmware|Reiniciar o firmware|
+extra.resetFirmwareConfirm|Reiniciar o firmware do mouse? Ele desliga e conecta de novo.|
+ctl.layersCount|Camadas no mouse: {n}|Capas en el ratón: {n}

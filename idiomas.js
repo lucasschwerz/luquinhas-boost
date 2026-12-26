@@ -2984,6 +2984,8 @@ const IDIOMAS = {
   "O mouse respondeu, mas manteve o valor antigo. O que aparece na tela é o que está nele agora.": ["The mouse responded but kept the old value. What you see on screen is what it has now.","El ratón respondió, pero mantuvo el valor anterior. Lo que ves en pantalla es lo que tiene ahora."],
   "Leitura atualizada": ["Reading updated","Lectura actualizada"],
   "Este mouse aceita {0} como valor mais próximo": ["The closest value this mouse accepts is {0}","El valor más cercano que acepta este ratón es {0}"],
+  "Abrir no navegador?": ["Open in the browser?","¿Abrir en el navegador?"],
+  "Este link leva para {0}, fora do programa.": ["This link goes to {0}, outside the app.","Este enlace lleva a {0}, fuera del programa."],
   "Tudo pronto para o seu jogo: inicialização, mira e configs": ["Everything you need for CS2: launch options, crosshairs and configs","Todo listo para tu juego: inicio, mira y configuraciones"],
   "Escreva o nome da sua cfg, ajuste a sensibilidade e as teclas, e instale direto na pasta do jogo.": ["Name your config, set your sensitivity and keys, and install it straight into the game folder.","Escribe el nombre de tu cfg, ajusta la sensibilidad y las teclas, e instálala directamente en la carpeta del juego."],
   "Dica: marque os apps que não usa mais e clique em Desinstalar. Alguns abrem o desinstalador do próprio programa.": ["Tip: select the apps you no longer use and click Uninstall. Some open the app's own uninstaller.","Consejo: marca las apps que ya no usas y haz clic en Desinstalar. Algunas abren el desinstalador del propio programa."],

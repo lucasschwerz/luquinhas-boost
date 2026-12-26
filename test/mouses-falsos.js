@@ -1,5 +1,5 @@
 // mouses-falsos.js - mouses de mentira que respondem byte a byte como os de verdade: Logitech com fio e sem fio, Razer com fio, sem fio e CompX sem fio.
-// Usado pelo teste automático (mouse.test.js) e pela conferência das telas.
+// Usado pelo teste no Windows (windows.js) e pela conferência das telas.
 (function (root, f) { const m = f(); if (typeof module === 'object' && module.exports) module.exports = m; else root.FALSOS = m; })(typeof self !== 'undefined' ? self : this, () => {
   const u8 = d => d instanceof ArrayBuffer ? new Uint8Array(d) : new Uint8Array(d.buffer, d.byteOffset, d.byteLength), col = (usagePage, usage, x = {}) => ({ usagePage, usage, children: [], inputReports: [], outputReports: [], featureReports: [], ...x });
   class Dev { constructor(vid, pid, name, cols) { this.vendorId = vid; this.productId = pid; this.productName = name; this.collections = cols; this.opened = false; this.L = new Set(); this.sent = []; this.mute = false; this.busy = false; } async open() { if (this.busy) throw Object.assign(new Error('Failed to open the device.'), { name: 'NotAllowedError' }); this.opened = true; } async close() { this.opened = false; } addEventListener(t, f) { if (t === 'inputreport') this.L.add(f); } removeEventListener(t, f) { this.L.delete(f); } emit(id, b) { const data = new DataView(Uint8Array.from(b).buffer); setTimeout(() => { for (const f of [...this.L]) f({ device: this, reportId: id, data }); }, 0); } async sendFeatureReport() { throw new Error('Failed to write the feature report.'); } async receiveFeatureReport() { throw new Error('Failed to receive the feature report.'); } }
@@ -43,6 +43,15 @@
     return d;
   }
 
+  // Endgame Gear OP1 8K v2 (com fio): a configuração inteira vai e volta de uma vez, pelos relatórios 0xa0 e 0xa1
+  function endgame(o = {}) {
+    const d = new Dev(0x3367, o.pid || 0x1978, 'OP1 8k v2 Gaming Mouse', [col(0xff01, 2, { featureReports: [{ reportId: 0xa0, items: [{ reportSize: 8, reportCount: 1040 }] }, { reportId: 0xa1, items: [{ reportSize: 8, reportCount: 63 }] }] })]), c = new Uint8Array(1041), w = (i, v) => { c[i] = v & 255; c[i + 1] = v >> 8; };
+    c[1] = 1; c[21] = 8; c[22] = 1; c[24] = 1; c[25] = 3; c[28] = 1; c[30] = 4; [800, 1600, 3200, 6400].forEach((x, i) => { w(52 + i * 5, x); w(54 + i * 5, x); }); let r = new Uint8Array(63); d.mem = c; d.stores = 0; // botões: função do esquerdo e, a cada 7 bytes, o filtro de clique e a função do botão seguinte
+    c.set([0, 1, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0, 0, 8, 0, 4, 0, 0, 0, 0, 8, 0, 16, 0, 0, 0, 0, 8, 0, 8, 0, 0, 0, 0, 8, 9, 0xf1, 0, 0, 0, 0, 8, 1, 1, 0, 0, 0, 0, 8, 1, 0xff, 0, 0, 0, 0], 71);
+    d.sendFeatureReport = async (id, data) => { const b = [...u8(data)]; d.sent.push([id, ...b.slice(0, 8)]); if (!d.opened) throw new Error('The device must be opened first.'); if (d.mute) throw new Error('Failed to write the feature report.'); r = new Uint8Array(63); if (id === 0xa0) { if (b[0] !== 0x11) { r[0] = 7; return; } d.stores++; if (!d.stuck) { c.set(b.slice(0, 1040), 1); c[1] = 1; } r[0] = 1; return; } r[0] = 1; if (b[0] === 2) r.set([0x20, 0x01], 16); };
+    d.receiveFeatureReport = async id => new DataView(id === 0xa1 ? r.slice().buffer : c.slice(1).buffer); return d;
+  }
+
   // SteelSeries com fio: aceita gravação, mas nunca informa o que usa
   function rival3() { const d = new Dev(0x1038, 0x1824, 'SteelSeries Rival 3', [col(0xffc0, 1, { inputReports: [{ reportId: 0, items: [] }], outputReports: [{ reportId: 0, items: [] }] })]); d.sendReport = async (id, data) => { const b = [...u8(data)]; d.sent.push(b); if (b[0] === 0x10 && !d.mute) d.emit(0, [0x25, 0]); }; return d; }
 
@@ -63,11 +72,11 @@
         else if (c === 7 && u.o.wireless) { if (k === 0x80) OK([0, 200]); else if (k === 0x84) OK([0, 0]); else if (k === 0x83 || k === 3) { if (k === 3) u.sleep = a[0] << 8 | a[1]; OK([hi(u.sleep), u.sleep & 255]); } else OK([0x26, 0]); } else NO();
         return { ok: true };
       },
-      async hidGet(id) { const u = by(id); return u && u.pend ? { ok: true, data: [...u.pend] } : { ok: false, err: 'could not get feature report from device' }; },
+      mouseProgs: async () => [], async mouseAbrir(u) { (this.links = this.links || []).push(u); }, async hidGet(id) { const u = by(id); return u && u.pend ? { ok: true, data: [...u.pend] } : { ok: false, err: 'could not get feature report from device' }; },
     };
   }
   const hid = l => ({ l, ev: {}, async getDevices() { return this.l; }, addEventListener(t, f) { (this.ev[t] = this.ev[t] || []).push(f); }, removeEventListener() {}, fire(t) { for (const f of this.ev[t] || []) f({}); } });
   const G502 = L => logitech(L, { pid: 0xc08b, name: 'G502 HERO Gaming Mouse', usb: 'G502 HERO Gaming Mouse', wired: true, fmt: 2, legacy: true, stages: [400, 800, 1600, 3200], max: 25600 });
   const GPX2 = (L, x = {}) => logitech(L, { pid: 0xc54d, name: 'PRO X 2', slot: 1, fmt: 7, stages: [800, 1600, 3200], max: 44000, rates: [125, 250, 500, 1000, 2000, 4000, 8000], hzW: 1000, hzC: 1000, bat: 76, ...x });
-  return { Dev, logitech, compx, rival3, razer, hid, G502, GPX2 };
+  return { Dev, logitech, compx, endgame, rival3, razer, hid, G502, GPX2 };
 });

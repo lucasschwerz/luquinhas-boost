@@ -1,0 +1,1148 @@
+LightForce switches|Switches LightForce|Switches LightForce
+Profile switch|Troca de perfil|Cambio de perfil
+Button assignment|Função do botão|Función del botón
+Other|Outros|Otros
+not reported|não informado|no informado
+Dark|Escuro|Oscuro
+Eco|Econômico|Ahorro
+Paste a profile key first.|Cole um código de perfil primeiro.|Pega antes un código de perfil.
+That doesn't look like a valid profile key.|Este código de perfil não é válido.|Este código de perfil no es válido.
+This key is from an incompatible OpenMouse version.|Este código é de uma versão que não combina com esta.|Este código es de una versión incompatible con esta.
+This profile file has an unsupported format.|O formato deste arquivo de perfil não é aceito.|El formato de este archivo de perfil no es compatible.
+this mouse|este mouse|este ratón
+Profiles imported|Perfis importados|Perfiles importados
+The M2-NEX macro interface is not available.|As macros do M2-NEX não estão disponíveis.|Las macros del M2-NEX no están disponibles.
+The M2-NEX macro interface is no longer connected.|O M2-NEX foi desconectado.|El M2-NEX se ha desconectado.
+Custom ({0})|Próprio ({0})|Propio ({0})
+Custom ({0}|Próprio ({0}|Propio ({0}
+Enabling|Ativando|Activando
+Disabling|Desativando|Desactivando
+Custom DPI acceleration curve|Curva própria de aceleração de DPI|Curva propia de aceleración de DPI
+Write custom DPI acceleration curve|Gravar a curva própria de aceleração de DPI|Escribir la curva propia de aceleración de DPI
+Writing custom DPI acceleration curve…|Gravando a curva de aceleração…|Escribiendo la curva de aceleración…
+Freespin|Giro livre|Giro libre
+SmartShift off|SmartShift desligado|SmartShift desactivado
+Turn SmartShift off|Desligar o SmartShift|Desactivar SmartShift
+Turning SmartShift off…|Desligando o SmartShift…|Desactivando SmartShift…
+Scroll inverted|Rolagem invertida|Rueda invertida
+Scroll normal|Rolagem normal|Rueda normal
+Invert|Inverter|Invertir
+Inverting|Invertendo|Invirtiendo
+Restore|Restaurar|Restaurar
+Restoring|Restaurando|Restaurando
+Thumb wheel inverted|Roda lateral invertida|Rueda lateral invertida
+Thumb wheel normal|Roda lateral normal|Rueda lateral normal
+Unable to request the switch|Não foi possível pedir a troca|No se pudo pedir el cambio
+Basic|Básico|Básico
+the sensor mode|o modo do sensor|el modo del sensor
+Anti-mistouch off|Proteção contra toque acidental desligada|Protección contra toques accidentales desactivada
+Polling|Polling rate|Tasa de sondeo
+Low battery|Bateria fraca|Batería baja
+the dongle light|a luz do receptor|la luz del receptor
+Timed out waiting for the device refresh.|O mouse demorou demais para responder.|El ratón tardó demasiado en responder.
+This Logitech mouse does not report an onboard-profile format|Este Logitech não informa o formato dos perfis internos|Este Logitech no informa del formato de los perfiles integrados
+No driver read this device|Não foi possível ler este mouse|No se pudo leer este ratón
+Build|Versão|Versión
+Last command|Último comando|Último comando
+Last error|Último erro|Último error
+Nothing yet. Change a setting to see what gets sent.|Nada ainda. Mude um ajuste para ver o que é enviado.|Nada todavía. Cambia un ajuste para ver qué se envía.
+Read device status|Ler o mouse|Leer el ratón
+Unable to read the mouse.|Não foi possível ler o mouse.|No se pudo leer el ratón.
+DPI stage count|quantidade de níveis de DPI|número de etapas de DPI
+DPI stage color|cor do nível de DPI|color de la etapa de DPI
+DPI stage|Nível de DPI|Etapa de DPI
+DPI stage value|valor do nível de DPI|valor de la etapa de DPI
+release follows trigger|soltura segue o acionamento|la liberación sigue al accionamiento
+rapid trigger off|rapid trigger desligado|rapid trigger desactivado
+Choose the magnetic or optical switch|Escolher o switch magnético ou óptico|Elegir el switch magnético u óptico
+Choosing the switch type…|Trocando o tipo de switch…|Cambiando el tipo de switch…
+Flash or discard the pending changes first|Aplique ou descarte as mudanças primeiro|Aplica o descarta los cambios primero
+Calibration cannot run while changes are waiting.|Não dá para calibrar com mudanças esperando.|No se puede calibrar con cambios pendientes.
+Calibration Successful|Calibração concluída|Calibración completada
+Calibration Failed|A calibração falhou|La calibración falló
+1 DPI slot|1 posição de DPI|1 posición de DPI
+Writing DPI slots to the profile…|Gravando os DPIs no perfil…|Escribiendo los DPI en el perfil…
+Running live from software. Stored profiles are unchanged.|O mouse está usando ajustes temporários do computador. Os perfis guardados nele não mudaram.|El ratón usa ajustes temporales del ordenador. Los perfiles guardados no han cambiado.
+Profile contents are read-only for now.|Por enquanto só dá para ver o conteúdo dos perfis.|Por ahora los perfiles son de solo lectura.
+Orientation|Orientação|Orientación
+Scroll wheel CW|Roda no sentido horário|Rueda en sentido horario
+Scroll wheel CCW|Roda no sentido anti-horário|Rueda en sentido antihorario
+Set|Definir|Establecer
+Setting|Definindo|Estableciendo
+Read Keychron layers|Ler as camadas Keychron|Leer las capas Keychron
+This writes to the mouse's flash memory — one write cycle per change.|Isto grava na memória do mouse, uma gravação por mudança.|Esto escribe en la memoria del ratón, una escritura por cambio.
+OpenMouse has not yet verified this write sequence on hardware; G HUB can restore the profiles if anything goes wrong.|Esta gravação ainda não foi confirmada em um mouse de verdade. Se algo der errado, o G HUB restaura os perfis.|Esta escritura aún no se ha confirmado en un ratón real. Si algo sale mal, G HUB puede restaurar los perfiles.
+keyboard shortcut|atalho de teclado|atajo de teclado
+media key|tecla de mídia|tecla multimedia
+Writing the profile name…|Gravando o nome do perfil…|Escribiendo el nombre del perfil…
+Your staged, unflashed changes will also be discarded.|As mudanças que você ainda não aplicou também serão descartadas.|Los cambios que aún no has aplicado también se descartarán.
+Delete every onboard profile and restore Logitech defaults?|Apagar todos os perfis do mouse e voltar ao padrão da Logitech?|¿Borrar todos los perfiles del ratón y volver a los valores de Logitech?
+This permanently erases all stored DPI stages, polling rates, lift-off distances, button assignments, G-Shift mappings, lighting, names, timeouts and every other byte in onboard profile memory. Fresh default profiles will be written back, with profile 1 as the only enabled profile. This cannot be undone in OpenMouse.|Isto apaga de vez os níveis de DPI, polling rate, LOD, funções dos botões, G-Shift, luzes, nomes e tempos guardados nos perfis do mouse. Perfis novos de fábrica são gravados, só com o perfil 1 ligado. Não dá para desfazer por aqui.|Esto borra de forma permanente las etapas de DPI, la tasa de sondeo, el LOD, las funciones de los botones, G-Shift, las luces, los nombres y los tiempos guardados en los perfiles. Se escriben perfiles de fábrica nuevos, solo con el perfil 1 activado. No se puede deshacer desde aquí.
+Reset every Logitech onboard profile to factory defaults|Voltar todos os perfis Logitech ao padrão de fábrica|Restablecer todos los perfiles Logitech de fábrica
+This mouse has no onboard profiles yet.|Este mouse ainda não tem perfis guardados.|Este ratón aún no tiene perfiles guardados.
+Set them up now? OpenMouse will write the Logitech factory profiles into the mouse's memory, with profile 1 active, without G HUB having to link it first.|Criar agora? O programa grava os perfis de fábrica da Logitech no mouse, com o perfil 1 ativo, sem precisar do G HUB.|¿Crearlos ahora? El programa escribe los perfiles de fábrica de Logitech en el ratón, con el perfil 1 activo, sin necesitar G HUB.
+This replays the sequence captured from G HUB's own reset. It has not been confirmed on a mouse G HUB has never linked.|É a mesma sequência que o G HUB usa para restaurar. Ela ainda não foi confirmada em um mouse que nunca passou pelo G HUB.|Es la misma secuencia que usa G HUB para restaurar. Aún no se ha confirmado en un ratón que nunca pasó por G HUB.
+Set up Logitech onboard profiles on a mouse with none|Criar os perfis Logitech no mouse|Crear los perfiles Logitech en el ratón
+Unable to set up the onboard profiles.|Não foi possível criar os perfis.|No se pudieron crear los perfiles.
+Bunny hop off|Bunny hop desligado|Bunny hop desactivado
+Turning bunny hop off…|Desligando o bunny hop…|Desactivando el bunny hop…
+Writing the report rate to the profile…|Gravando o polling rate no perfil…|Escribiendo la tasa de sondeo en el perfil…
+the polling rate|o polling rate|la tasa de sondeo
+the lift-off distance|o LOD|el LOD
+angle snapping|a correção de linha reta|la corrección de línea recta
+ripple control|o ripple control|el ripple control
+highest performance|o desempenho máximo|el rendimiento máximo
+performance mode|o modo de desempenho|el modo de rendimiento
+turbo mode|o modo turbo|el modo turbo
+button combinations|as combinações de botões|las combinaciones de botones
+ultra long range|o alcance longo|el alcance largo
+auto sleep|a suspensão automática|la suspensión automática
+the debounce time|o debounce|el debounce
+scroll direction|a direção da rolagem|la dirección de la rueda
+Setting low power mode…|Mudando o modo de economia…|Cambiando el modo de ahorro…
+low power mode|o modo de economia|el modo de ahorro
+angle tuning|o ângulo do sensor|el ángulo del sensor
+the lighting|a iluminação|la iluminación
+sensor mode|o modo do sensor|el modo del sensor
+lift-off distance|o LOD|el LOD
+Setting highest-performance duration…|Mudando a duração do desempenho máximo…|Cambiando la duración del rendimiento máximo…
+highest-performance duration|a duração do desempenho máximo|la duración del rendimiento máximo
+The DPI-lighting device is no longer connected.|O mouse foi desconectado.|El ratón se ha desconectado.
+Setting DPI indicator sleep…|Mudando o tempo da luz de DPI…|Cambiando el tiempo de la luz de DPI…
+DPI indicator sleep|o tempo da luz de DPI|el tiempo de la luz de DPI
+slamclick filter|o filtro de slamclick|el filtro de slamclick
+motion-jitter filter|o filtro de motion-jitter|el filtro de motion-jitter
+CPI stage count|a quantidade de níveis de DPI|el número de etapas de DPI
+custom polling divider|o divisor de polling rate|el divisor de sondeo
+glass mode|o modo vidro|el modo cristal
+the performance mode|o modo de desempenho|el modo de rendimiento
+button assignments|as funções dos botões|las funciones de los botones
+Button defaults are not available on this firmware.|Este firmware não informa o padrão dos botões.|Este firmware no informa de los botones predeterminados.
+Default button map|Botões padrão|Botones predeterminados
+Restore default button mapping|Voltar os botões ao padrão|Restablecer los botones
+Restoring default button mapping…|Voltando os botões ao padrão…|Restableciendo los botones…
+the active profile|o perfil ativo|el perfil activo
+wheel acceleration|a aceleração da roda|la aceleración de la rueda
+onboard profile|perfil interno|perfil integrado
+dongle LED mode|a luz do receptor|la luz del receptor
+tournament scroll mode|a rolagem de torneio|la rueda de torneo
+tournament scroll timeout|o tempo da rolagem de torneio|el tiempo de la rueda de torneo
+TMR analog|os botões magnéticos|los botones magnéticos
+click mode|modo de clique|modo de clic
+release point|ponto de soltura|punto de liberación
+rapid trigger|rapid trigger|rapid trigger
+Change Finalmouse click mode for both switches|Mudar o modo de clique dos dois botões|Cambiar el modo de clic de ambos botones
+Changing Finalmouse click mode…|Mudando o modo de clique…|Cambiando el modo de clic…
+Change Finalmouse release point for both switches|Mudar o ponto de soltura dos dois botões|Cambiar el punto de liberación de ambos botones
+Changing Finalmouse release point…|Mudando o ponto de soltura…|Cambiando el punto de liberación…
+Change Finalmouse actuation for both switches|Mudar o acionamento dos dois botões|Cambiar el accionamiento de ambos botones
+Changing Finalmouse actuation…|Mudando o acionamento…|Cambiando el accionamiento…
+Change Finalmouse rapid trigger for both switches|Mudar o rapid trigger dos dois botões|Cambiar el rapid trigger de ambos botones
+Changing Finalmouse rapid trigger…|Mudando o rapid trigger…|Cambiando el rapid trigger…
+Change Finalmouse active profile|Trocar o perfil ativo|Cambiar el perfil activo
+Changing Finalmouse active profile…|Trocando o perfil ativo…|Cambiando el perfil activo…
+active profile|o perfil ativo|el perfil activo
+profile state|o estado do perfil|el estado del perfil
+profile name|o nome do perfil|el nombre del perfil
+Change receiver LED mode|Mudar a luz do receptor|Cambiar la luz del receptor
+Changing receiver LED mode…|Mudando a luz do receptor…|Cambiando la luz del receptor…
+receiver LED mode|a luz do receptor|la luz del receptor
+Change rapid fire|Mudar o disparo rápido|Cambiar el disparo rápido
+Changing rapid fire…|Mudando o disparo rápido…|Cambiando el disparo rápido…
+rapid fire|o disparo rápido|el disparo rápido
+left priority|prioridade do esquerdo|prioridad izquierda
+right priority|prioridade do direito|prioridad derecha
+Change Lightning Trigger mode|Mudar o Lightning Trigger|Cambiar el Lightning Trigger
+Changing Lightning Trigger mode…|Mudando o Lightning Trigger…|Cambiando el Lightning Trigger…
+button latency|a latência dos botões|la latencia de los botones
+Change wheel anti-mistouch settings|Mudar a proteção da roda|Cambiar la protección de la rueda
+Changing wheel anti-mistouch settings…|Mudando a proteção da roda…|Cambiando la protección de la rueda…
+wheel anti-mistouch|a proteção da roda|la protección de la rueda
+Press and hold both buttons fully|Aperte os dois botões até o fim e segure|Pulsa ambos botones hasta el fondo y mantenlos
+Release both buttons|Solte os dois botões|Suelta ambos botones
+DPI Shift|DPI enquanto segura|DPI mientras mantienes
+Next DPI|Próximo DPI|DPI siguiente
+Cycle profiles|Trocar perfil|Cambiar perfil
+Previous profile|Perfil anterior|Perfil anterior
+Next profile|Próximo perfil|Perfil siguiente
+Default DPI|DPI padrão|DPI predeterminado
+Previous DPI|DPI anterior|DPI anterior
+unnamed (v6 + bunny hopping)|sem nome (v6 + bunny hop)|sin nombre (v6 + bunny hop)
+Combined|Combinado|Combinado
+Lightstrip|Faixa de luz|Tira de luz
+Lightspeed receiver|Receptor Lightspeed|Receptor Lightspeed
+N/A|Não tem|No tiene
+Profile format|Formato do perfil|Formato del perfil
+Model ID|Código do modelo|Código del modelo
+Unit ID|Código do aparelho|Código del aparato
+Transport IDs|Códigos de conexão|Códigos de conexión
+Advertised polling|Polling rate informado|Tasa de sondeo anunciada
+DPI axes|Eixos de DPI|Ejes de DPI
+BUTTONS|BOTÕES|BOTONES
+Scroll wheel Counter Clockwise|Roda no sentido anti-horário|Rueda en sentido antihorario
+Scroll wheel Clockwise|Roda no sentido horário|Rueda en sentido horario
+STORED ON THE MOUSE|GUARDADO NO MOUSE|GUARDADO EN EL RATÓN
+Click a profile to edit it. Use the circle to switch the mouse to it.|Clique em um perfil para editar. Use o círculo para o mouse passar a usar ele.|Haz clic en un perfil para editarlo. Usa el círculo para que el ratón lo use.
+no DPI stages|sem níveis de DPI|sin etapas de DPI
+checksum mismatch|soma de verificação não confere|la suma de verificación no coincide
+Wheel click|Clique da roda|Clic de la rueda
+Primary click buttons cannot be remapped to prevent losing control of the mouse.|Os cliques principais ficam travados para você não perder o controle do mouse.|Los clics principales quedan bloqueados para que no pierdas el control del ratón.
+Changes are stored in this onboard profile. Existing custom macros are preserved byte-for-byte.|As mudanças ficam neste perfil do mouse. As macros que já existem são mantidas.|Los cambios quedan en este perfil del ratón. Las macros existentes se conservan.
+A modifier-only shortcut cannot be part of a sequence. Record again to replace it.|Ctrl, Shift, Alt ou Win sozinhos não entram em uma sequência. Grave de novo.|Ctrl, Shift, Alt o Win solos no entran en una secuencia. Graba de nuevo.
+magnetic or optical switch|switch magnético ou óptico|switch magnético u óptico
+Optical|Óptico|Óptico
+Magnetic|Magnético|Magnético
+actuation point|ponto de acionamento|punto de accionamiento
+Release Point|Ponto de soltura|Punto de liberación
+Follows the actuation point|Segue o ponto de acionamento|Sigue el punto de accionamiento
+separate release point|ponto de soltura separado|punto de liberación separado
+rapid trigger on or off|ligar ou desligar o rapid trigger|activar o desactivar el rapid trigger
+Rapid trigger is factory calibrated. Changing it may cause double or dropped inputs.|O rapid trigger vem calibrado de fábrica. Mudar pode causar clique duplo ou clique perdido.|El rapid trigger viene calibrado de fábrica. Cambiarlo puede causar clics dobles o perdidos.
+Calibrate the magnetic switches with the mouse on its cable.|Calibre os switches magnéticos com o mouse no cabo.|Calibra los switches magnéticos con el ratón en el cable.
+Button Calibration|Calibração dos botões|Calibración de los botones
+The magnetic switches need calibrating.|Os switches magnéticos precisam de calibração.|Los switches magnéticos necesitan calibración.
+Only calibrate when your buttons have problems. Keep the mouse on its cable and still while it runs.|Calibre só se os botões estiverem com problema. Deixe o mouse no cabo e parado.|Calibra solo si los botones fallan. Deja el ratón en el cable y quieto.
+Start Calibration|Começar calibração|Iniciar calibración
+Dismiss|Fechar|Cerrar
+Magnetic button settings|Ajustes dos botões magnéticos|Ajustes de los botones magnéticos
+Magnetic button mode|Modo dos botões magnéticos|Modo de los botones magnéticos
+Casual|Casual|Casual
+SENSOR|SENSOR|SENSOR
+HITS Tuning|Ajuste HITS|Ajuste HITS
+Delete preset|Apagar predefinição|Borrar ajuste guardado
+Delete “|Apagar “|Borrar “
+”? It is removed from this browser and cannot be brought back, unless you copied its code.|”? Ela some deste PC e não volta, a não ser que você tenha copiado o código.|”? Se borra de este PC y no se recupera, salvo que hayas copiado su código.
+Too early. Wait for blue.|Cedo demais. Espere ficar azul.|Demasiado pronto. Espera al azul.
+Click here to start|Clique aqui para começar|Haz clic aquí para empezar
+Wait for blue…|Espere ficar azul…|Espera al azul…
+Click now!|Clique agora!|¡Haz clic ahora!
+HITS speed test|Teste de velocidade HITS|Prueba de velocidad HITS
+A normal mouse switch fires at one fixed point, about step 5 on the HITS scale. When the field turns blue, click as fast as you can. Each press is timed against that step, so you see how much sooner your actuation fires. Change the actuation and run it again to compare.|Um switch comum dispara em um ponto fixo, perto do passo 5 da escala HITS. Quando ficar azul, clique o mais rápido que puder. Cada clique é comparado com esse passo, para você ver quanto antes o seu dispara. Mude o acionamento e repita para comparar.|Un switch normal dispara en un punto fijo, cerca del paso 5 de la escala HITS. Cuando se ponga azul, haz clic lo más rápido que puedas. Cada clic se compara con ese paso, para ver cuánto antes dispara el tuyo. Cambia el accionamiento y repite para comparar.
+Lower actuation|Diminuir acionamento|Bajar accionamiento
+Raise actuation|Aumentar acionamento|Subir accionamiento
+Turn on Instant flash to change the actuation here.|Ligue "Gravar na hora" para mudar o acionamento aqui.|Activa "Grabar al instante" para cambiar el accionamiento aquí.
+Time saved|Tempo ganho|Tiempo ganado
+Try a lower actuation to save time.|Tente um acionamento menor para ganhar tempo.|Prueba un accionamiento menor para ganar tiempo.
+Your HITS setting|O seu ajuste HITS|Tu ajuste HITS
+Conventional switch|Switch comum|Switch normal
+Time to reach each step|Tempo até cada passo|Tiempo hasta cada paso
+Click again to start over.|Clique de novo para recomeçar.|Haz clic de nuevo para reiniciar.
+Save preset|Salvar predefinição|Guardar ajuste
+Preset name|Nome da predefinição|Nombre del ajuste
+Left:|Esquerdo:|Izquierdo:
+. Right:|. Direito:|. Derecho:
+A preset with this name exists and will be replaced.|Já existe uma com esse nome. Ela será trocada.|Ya existe uno con ese nombre. Se reemplazará.
+That preset has values this mouse cannot do.|Essa predefinição tem valores que este mouse não aceita.|Ese ajuste tiene valores que este ratón no admite.
+Could not save that preset.|Não foi possível salvar.|No se pudo guardar.
+HITS presets|Predefinições HITS|Ajustes HITS guardados
+Presets…|Predefinições…|Ajustes guardados…
+Pro players (G HUB)|Jogadores profissionais (G HUB)|Jugadores profesionales (G HUB)
+Yours|Suas|Tuyos
+Test|Testar|Probar
+left copied to right|esquerdo copiado para o direito|izquierdo copiado al derecho
+right copied to left|direito copiado para o esquerdo|derecho copiado al izquierdo
+Left to right|Esquerdo para o direito|De izquierdo a derecho
+Right to left|Direito para o esquerdo|De derecho a izquierdo
+left and right swapped|esquerdo e direito trocados|izquierdo y derecho intercambiados
+Swap|Trocar|Intercambiar
+HITS tuning mode|Modo de ajuste HITS|Modo de ajuste HITS
+Primary click|Clique principal|Clic principal
+Secondary click|Clique secundário|Clic secundario
+Cycle DPI|Trocar DPI|Cambiar DPI
+Editing|Edição|Edición
+Paste|Colar|Pegar
+Copy|Copiar|Copiar
+Cut|Recortar|Cortar
+Undo|Desfazer|Deshacer
+Redo|Refazer|Rehacer
+New|Novo|Nuevo
+New tab|Nova aba|Nueva pestaña
+Close tab|Fechar aba|Cerrar pestaña
+Next tab|Próxima aba|Pestaña siguiente
+Previous tab|Aba anterior|Pestaña anterior
+Zoom in|Aumentar zoom|Acercar
+Zoom out|Diminuir zoom|Alejar
+Zoom reset|Zoom normal|Zoom normal
+Reload|Recarregar|Recargar
+Page back|Página anterior|Página anterior
+Page forward|Próxima página|Página siguiente
+Task manager|Gerenciador de Tarefas|Administrador de tareas
+Close window|Fechar janela|Cerrar ventana
+Show desktop|Mostrar área de trabalho|Mostrar escritorio
+Screenshot|Captura de tela|Captura de pantalla
+Lock screen|Bloquear a tela|Bloquear la pantalla
+Print screen|Print screen|Impr pant
+HITS tuning for both buttons|Ajuste HITS dos dois botões|Ajuste HITS de ambos botones
+Bunny Hop off|Bunny hop desligado|Bunny hop desactivado
+HITS tuning (this mouse has none)|Ajuste HITS (este mouse não tem)|Ajuste HITS (este ratón no tiene)
+Bunny Hop (not available here)|Bunny hop (não disponível aqui)|Bunny hop (no disponible aquí)
+button assignments (profile is read-only)|funções dos botões (perfil só de leitura)|funciones de los botones (perfil de solo lectura)
+DPI stages (this mouse has a different number of stages)|níveis de DPI (este mouse tem outra quantidade)|etapas de DPI (este ratón tiene otra cantidad)
+That is not a valid setup code.|Este código não é válido.|Este código no es válido.
+Setup|Configuração|Configuración
+Share setup|Compartilhar configuração|Compartir configuración
+Your setup code|O código da sua configuração|El código de tu configuración
+Holds:|Contém:|Contiene:
+nothing yet|nada ainda|nada todavía
+Code copied.|Código copiado.|Código copiado.
+Copy failed. Select the code and copy it.|Não foi possível copiar. Selecione o código e copie.|No se pudo copiar. Selecciona el código y cópialo.
+Copy code|Copiar código|Copiar código
+Apply a code|Usar um código|Usar un código
+This code sets:|Este código muda:|Este código cambia:
+Apply setup|Aplicar configuração|Aplicar configuración
+Pick a button on the mouse, then a command.|Escolha um botão do mouse e depois um comando.|Elige un botón del ratón y luego un comando.
+Primary and secondary click are locked so you cannot lose control of the mouse.|Os cliques principal e secundário ficam travados para você não perder o controle do mouse.|Los clics principal y secundario quedan bloqueados para que no pierdas el control del ratón.
+Commands|Comandos|Comandos
+Search commands|Buscar comandos|Buscar comandos
+Press a key or shortcut... (Esc cancels)|Aperte uma tecla ou atalho... (Esc cancela)|Pulsa una tecla o atajo... (Esc cancela)
+Record a key or shortcut|Gravar uma tecla ou atalho|Grabar una tecla o atajo
+Reset button|Voltar ao padrão|Restablecer botón
+No command matches.|Nenhum comando encontrado.|Ningún comando coincide.
+SCROLLING|ROLAGEM|RUEDA
+MagSpeed wheel|Roda MagSpeed|Rueda MagSpeed
+ONBOARD|MEMÓRIA DO MOUSE|MEMORIA DEL RATÓN
+Configuration bank|Banco de configuração|Banco de configuración
+Active configuration bank|Banco ativo|Banco activo
+Switching changes the active firmware-managed bank and requires readback from the mouse.|Trocar muda o banco usado pelo mouse. O programa confere a resposta dele.|Cambiar modifica el banco que usa el ratón. El programa comprueba su respuesta.
+Unavailable|Indisponível|No disponible
+WIRELESS|SEM FIO|INALÁMBRICO
+Mouse online|Mouse conectado|Ratón conectado
+Mouse offline|Mouse desconectado|Ratón desconectado
+RF identifier|Código do rádio|Código de radio
+Pairing state|Pareamento|Emparejamiento
+Unplug the mouse cable and select 2.4 GHz mode. After starting, hold left click, wheel click, and right click until the indicator flashes, then release.|Tire o cabo do mouse e escolha o modo 2,4 GHz. Depois de começar, segure os cliques esquerdo, da roda e direito até a luz piscar e solte.|Quita el cable del ratón y elige el modo 2,4 GHz. Tras empezar, mantén los clics izquierdo, de la rueda y derecho hasta que la luz parpadee y suelta.
+Ready, start pairing|Pronto, começar o pareamento|Listo, iniciar el emparejamiento
+Pairing controls are unavailable on this receiver model.|Este receptor não deixa parear por aqui.|Este receptor no permite emparejar desde aquí.
+Basic Mode|Modo básico|Modo básico
+ATK Shard Competitive Firmware|Firmware competitivo ATK Shard|Firmware competitivo ATK Shard
+ATK Shard Competitive Firmware MAX|Firmware competitivo ATK Shard MAX|Firmware competitivo ATK Shard MAX
+PERFORMANCE|DESEMPENHO|RENDIMIENTO
+Sensor Sampling Rate|Taxa de leitura do sensor|Tasa de lectura del sensor
+In this mode, the mouse sensor is in high performance state, high scanning frequency, more responsive control.|O sensor lê mais vezes por segundo e responde melhor. Gasta mais bateria.|El sensor lee más veces por segundo y responde mejor. Gasta más batería.
+ATK Shard competitive firmware: balanced scan rate for match play.|Firmware competitivo: taxa de leitura equilibrada para partidas.|Firmware competitivo: tasa de lectura equilibrada para partidas.
+Basic sensor mode for daily work and maximum battery life.|Modo básico, para o dia a dia e mais bateria.|Modo básico, para el día a día y más batería.
+PARAMETER|PARÂMETRO|PARÁMETRO
+Dongle LED effect|Efeito da luz do receptor|Efecto de la luz del receptor
+Effect on the 8K receiver; write-only, confirmed on the LED.|Efeito no receptor 8K. O mouse não informa o valor atual, confira pela luz.|Efecto en el receptor 8K. El ratón no informa del valor actual, compruébalo en la luz.
+CLICK|CLIQUE|CLIC
+POWER|ENERGIA|ENERGÍA
+to|para|a
+Ripple control|Ripple control|Ripple control
+Precise horizontal movement regardless of mouse grip style. Rotation writes touch calibration and stay locked pending a USB capture — calibrate in ATK HUB for now.|Deixa o movimento horizontal reto para o seu jeito de segurar. Girar mexe na calibração do sensor e fica travado aqui. Por enquanto, calibre pelo ATK HUB.|Endereza el movimiento horizontal según tu agarre. Girar toca la calibración del sensor y aquí queda bloqueado. Por ahora, calibra en ATK HUB.
+Burst|Rajada|Ráfaga
+POLLING|POLLING RATE|TASA DE SONDEO
+Modifier|Tecla de combinação|Tecla de combinación
+Left Ctrl|Ctrl esquerdo|Ctrl izquierdo
+Left Shift|Shift esquerdo|Shift izquierdo
+Left Alt|Alt esquerdo|Alt izquierdo
+Left GUI|Windows esquerdo|Windows izquierdo
+Right Ctrl|Ctrl direito|Ctrl derecho
+Right Shift|Shift direito|Shift derecho
+Right Alt|Alt direito|Alt derecho
+Right GUI|Windows direito|Windows derecho
+Macro input capture|Gravação da macro|Grabación de la macro
+Fast|Rápido|Rápido
+Next|Próximo|Siguiente
+Wheel reset|Restaurar roda|Restablecer rueda
+Reset to default|Voltar ao padrão|Restablecer
+Click a profile to switch the mouse to it.|Clique em um perfil para o mouse passar a usar ele.|Haz clic en un perfil para que el ratón lo use.
+stored on the mouse|guardado no mouse|guardado en el ratón
+scroll up|rolar para cima|rueda arriba
+scroll down|rolar para baixo|rueda abajo
+UNDERSIDE|PARTE DE BAIXO|PARTE INFERIOR
+Mouse settings|Ajustes do mouse|Ajustes del ratón
+Macro settings|Ajustes de macro|Ajustes de macro
+Lighting settings|Ajustes de luz|Ajustes de luz
+MX Master settings|Ajustes do MX Master|Ajustes del MX Master
+Device settings|Ajustes do mouse|Ajustes del ratón
+Selected|Escolhido|Elegido
+Select|Escolher|Elegir
+Platform|Plataforma|Plataforma
+Path|Caminho|Ruta
+Sector|Setor|Sector
+no device connected — supported-devices crosscheck skipped|nenhum mouse conectado|ningún ratón conectado
+not listed on the supported-devices page|ainda não está na lista de modelos do OpenMouse|aún no está en la lista de modelos de OpenMouse
+already listed as Supported on the supported-devices page — no update needed.|já está confirmado na lista de modelos do OpenMouse|ya está confirmado en la lista de modelos de OpenMouse
+Control interface|Canal de controle|Canal de control
+Device identity|Identidade do mouse|Identidad del ratón
+Driver identification|Reconhecimento do modelo|Reconocimiento del modelo
+DPI read-back|Leitura do DPI|Lectura del DPI
+Polling rate read-back|Leitura do polling rate|Lectura de la tasa de sondeo
+Battery read-back|Leitura da bateria|Lectura de la batería
+Firmware read-back|Leitura do firmware|Lectura del firmware
+Lift-off read-back|Leitura do LOD|Lectura del LOD
+Wireless link (receiver)|Conexão sem fio (receptor)|Conexión inalámbrica (receptor)
+Flash / EEPROM read-back|Leitura da memória do mouse|Lectura de la memoria del ratón
+Device connected|Mouse conectado|Ratón conectado
+No supported mouse is connected.|Nenhum mouse compatível conectado.|No hay ningún ratón compatible conectado.
+Connected through WebHID|Conectado|Conectado
+Connected through OpenMouse Bridge|Conectado pelo acesso do programa|Conectado mediante el acceso del programa
+status read succeeded through the driver's control collection|a leitura funcionou|la lectura funcionó
+No status read — the control interface did not answer.|O mouse não respondeu à leitura.|El ratón no respondió a la lectura.
+The device did not answer the identity query.|O mouse não respondeu quem é.|El ratón no respondió a la identificación.
+No driver produced a status read.|Não foi possível ler o mouse.|No se pudo leer el ratón.
+The sensor DPI was not read from the device.|O DPI não foi lido do mouse.|No se leyó el DPI del ratón.
+Reported DPI is out of range.|O DPI informado está fora do limite.|El DPI informado está fuera de rango.
+The polling rate was not read from the device.|O polling rate não foi lido do mouse.|No se leyó la tasa de sondeo del ratón.
+Not reported by this device.|Este mouse não informa.|Este ratón no lo informa.
+DPI stages read-back|Leitura dos níveis de DPI|Lectura de las etapas de DPI
+A DPI stage is out of range.|Um nível de DPI está fora do limite.|Una etapa de DPI está fuera de rango.
+receiver is mid-pairing — not a settled wireless connection.|o receptor está pareando, a conexão ainda não firmou.|el receptor está emparejando, la conexión aún no es estable.
+the receiver reports the mouse offline — the wireless connection is not working.|o receptor diz que o mouse está desconectado.|el receptor indica que el ratón está desconectado.
+dpi stages|níveis de DPI|etapas de DPI
+no fields|nenhum campo|ningún campo
+a decoded flash field is missing or out of range.|um valor lido da memória falta ou está fora do limite.|un valor leído de la memoria falta o está fuera de rango.
+Flash write round-trip|Gravar, conferir e voltar|Escribir, comprobar y volver
+no writable settings on this device.|este mouse não tem ajuste que dê para gravar.|este ratón no tiene ajustes que se puedan escribir.
+Polling rate sampling|Medição do polling rate|Medición de la tasa de sondeo
+Not enough movement captured (needed ≥ 40 samples) — inconclusive.|O mouse mexeu pouco (precisa de 40 leituras ou mais). Sem conclusão.|El ratón se movió poco (se necesitan 40 lecturas o más). Sin conclusión.
+wireless connection without receiver online/RF telemetry — the receiver link was not confirmed.|o receptor não informa a conexão, então ela não foi confirmada.|el receptor no informa de la conexión, así que no se confirmó.
+receiver is inside a pairing session — not a settled wireless connection.|o receptor está pareando, a conexão ainda não firmou.|el receptor está emparejando, la conexión aún no es estable.
+the receiver reports the mouse offline.|o receptor diz que o mouse está desconectado.|el receptor indica que el ratón está desconectado.
+this brand reports battery on the wireless link — none was read.|esta marca informa a bateria sem fio, mas nada foi lido.|esta marca informa de la batería sin cable, pero no se leyó nada.
+the model was not identified from a device reply — a fallback codec may be in use.|o mouse não disse o modelo. O programa pode estar usando um perfil genérico.|el ratón no indicó el modelo. El programa puede estar usando un perfil genérico.
+no live device status — cannot round-trip a write.|sem leitura do mouse, não dá para testar a gravação.|sin lectura del ratón no se puede probar la escritura.
+you have staged, unapplied changes — apply or revert them first.|você tem mudanças esperando. Aplique ou descarte antes.|tienes cambios pendientes. Aplícalos o descártalos antes.
+no DPI value is reported on this device.|este mouse não informa o DPI.|este ratón no informa del DPI.
+Poll rate|Polling rate|Tasa de sondeo
+no polling rate is reported on this device.|este mouse não informa o polling rate.|este ratón no informa de la tasa de sondeo.
+no lift-off distance is reported on this device.|este mouse não informa o LOD.|este ratón no informa del LOD.
+no alternate lift-off distance is available.|não há outro LOD para testar.|no hay otro LOD para probar.
+The suite crashed — restart the test|O teste parou no meio. Comece de novo|La prueba se detuvo. Empieza de nuevo
+OK|OK|OK
+FAIL|FALHOU|FALLÓ
+SKIP|PULADO|OMITIDO
+Pick a command for {0}.|Escolha um comando para {0}.|Elige un comando para {0}.
+Select {0}|Escolher {0}|Elegir {0}
+Modifier mask {0}|Teclas de combinação {0}|Teclas de combinación {0}
+Keyboard code {0}|Código de teclado {0}|Código de teclado {0}
+Mouse code {0}|Código de mouse {0}|Código de ratón {0}
+After +{0} ms|Depois de +{0} ms|Tras +{0} ms
+Macro {0} step {1} type|Macro {0}, passo {1}, tipo|Macro {0}, paso {1}, tipo
+Macro {0} step {1} action|Macro {0}, passo {1}, ação|Macro {0}, paso {1}, acción
+Key down {0}|Apertar {0}|Pulsar {0}
+Key up {0}|Soltar {0}|Soltar {0}
+{0} down|Apertar {0}|Pulsar {0}
+{0} up|Soltar {0}|Soltar {0}
+Wheel {0}|Roda {0}|Rueda {0}
+Move {0} {1}|Mover {0} {1}|Mover {0} {1}
+Status {0} · {1}s remaining|Situação {0} · faltam {1} s|Estado {0} · quedan {1} s
+Status {0}|Situação {0}|Estado {0}
+{0} effects|Efeitos: {0}|Efectos: {0}
+Control 0x{0}|Botão 0x{0}|Botón 0x{0}
+Switch to profile {0}|Usar o perfil {0}|Usar el perfil {0}
+{0} hex value|{0}, cor em hexadecimal|{0}, color en hexadecimal
+interfaces {0}|interfaces {0}|interfaces {0}
+Unknown mapping: 0x{0}|Função desconhecida: 0x{0}|Función desconocida: 0x{0}
+Unknown mapping: {0}|Função desconhecida: {0}|Función desconocida: {0}
+{0} press depth|{0}, profundidade do clique|{0}, profundidad del clic
+{0} profile|Perfil {0}|Perfil {0}
+Open {0}|Abrir {0}|Abrir {0}
+Profile {0}|Perfil {0}|Perfil {0}
+Rename profile {0}|Renomear o perfil {0}|Renombrar el perfil {0}
+Button {0}|Botão {0}|Botón {0}
+{0} cannot be stored by this mouse.|Este mouse não consegue guardar {0}.|Este ratón no puede guardar {0}.
+rapid trigger {0}|rapid trigger {0}|rapid trigger {0}
+actuation {0}, {1}, haptics {2}|acionamento {0}, {1}, vibração {2}|accionamiento {0}, {1}, vibración {2}
+Applied. Left out: {0}.|Aplicado. Ficou de fora: {0}.|Aplicado. Quedó fuera: {0}.
+Loaded {0}.|{0} carregado.|{0} cargado.
+Saved "{0}".|"{0}" salvo.|"{0}" guardado.
+Deleted "{0}".|"{0}" apagado.|"{0}" borrado.
+{0}, unavailable on this device|{0}, indisponível neste mouse|{0}, no disponible en este ratón
+{0}: decrease|{0}: diminuir|{0}: bajar
+{0}: increase|{0}: aumentar|{0}: subir
+{0} Hz - about {1} h per charge|{0} Hz, cerca de {1} h por carga|{0} Hz, unas {1} h por carga
+About {0} h per full charge at {1} Hz|Cerca de {0} h por carga completa em {1} Hz|Unas {0} h por carga completa a {1} Hz
+~{0} min|~{0} min|~{0} min
+~{0} hr|~{0} h|~{0} h
+~{0} days|~{0} dias|~{0} días
+{0} devices|{0} aparelhos|{0} dispositivos
+This mouse does not support changing {0} yet.|Ainda não dá para mudar {0} neste mouse.|Aún no se puede cambiar {0} en este ratón.
+{0} created locally. Apply it when you are ready.|{0} criado neste PC. Aplique quando quiser.|{0} creado en este PC. Aplícalo cuando quieras.
+This profile belongs to {0}, not {1}.|Este perfil é do {0}, não do {1}.|Este perfil es del {0}, no del {1}.
+Import requires exactly {0} valid profile slots.|O arquivo precisa ter {0} perfis válidos.|El archivo debe tener {0} perfiles válidos.
+{0} profiles imported.|{0} perfis importados.|{0} perfiles importados.
+{0} local profiles are ready to apply.|{0} perfis prontos para aplicar.|{0} perfiles listos para aplicar.
+Applying {0}: {1}…|Aplicando {0}: {1}…|Aplicando {0}: {1}…
+Applying {0}: DPI stage {1}…|Aplicando {0}: nível de DPI {1}…|Aplicando {0}: etapa de DPI {1}…
+Applying {0}: active DPI stage…|Aplicando {0}: nível de DPI ativo…|Aplicando {0}: etapa de DPI activa…
+Applying {0}: scroll direction…|Aplicando {0}: direção da rolagem…|Aplicando {0}: dirección de la rueda…
+Macro {0}|Macro {0}|Macro {0}
+Save M2-NEX macro {0}|Salvar a macro {0}|Guardar la macro {0}
+Saving M2-NEX macro {0}…|Salvando a macro {0}…|Guardando la macro {0}…
+Sensor scanning {0}|Leitura do sensor {0}|Lectura del sensor {0}
+Set sensor scanning to {0}|Mudar a leitura do sensor para {0}|Cambiar la lectura del sensor a {0}
+Setting sensor scanning to {0}…|Mudando a leitura do sensor para {0}…|Cambiando la lectura del sensor a {0}…
+DPI acceleration {0}|Aceleração de DPI: {0}|Aceleración de DPI: {0}
+{0} DPI acceleration|{0} a aceleração de DPI|{0} la aceleración de DPI
+{0} DPI acceleration…|{0} a aceleração de DPI…|{0} la aceleración de DPI…
+DPI acceleration curve {0}|Curva de aceleração {0}|Curva de aceleración {0}
+Set DPI acceleration curve to {0}|Mudar a curva de aceleração para {0}|Cambiar la curva de aceleración a {0}
+Setting DPI acceleration curve to {0}…|Mudando a curva de aceleração para {0}…|Cambiando la curva de aceleración a {0}…
+Motion-speed reporting {0}|Velocidade do movimento: {0}|Velocidad del movimiento: {0}
+{0} motion-speed reporting|{0} o aviso de velocidade|{0} el aviso de velocidad
+{0} motion-speed reporting…|{0} o aviso de velocidade…|{0} el aviso de velocidad…
+Save WALLHACK macro {0}|Salvar a macro {0}|Guardar la macro {0}
+Saving WALLHACK macro {0}…|Salvando a macro {0}…|Guardando la macro {0}…
+Clear macro {0}|Apagar a macro {0}|Borrar la macro {0}
+Clear WALLHACK macro {0}|Apagar a macro {0}|Borrar la macro {0}
+Clearing WALLHACK macro {0}…|Apagando a macro {0}…|Borrando la macro {0}…
+Haptics {0}|Vibração {0}|Vibración {0}
+Set haptic strength to {0} ({1})|Mudar a vibração para {0} ({1})|Cambiar la vibración a {0} ({1})
+Setting haptic strength to {0}…|Mudando a vibração para {0}…|Cambiando la vibración a {0}…
+Turn haptic feedback {0}|Vibração: {0}|Vibración: {0}
+Turning haptic feedback {0}…|Vibração: {0}…|Vibración: {0}…
+Haptic battery saving {0}|Economia da vibração: {0}|Ahorro de la vibración: {0}
+Turn haptic battery saving {0}|Economia da vibração: {0}|Ahorro de la vibración: {0}
+Turning haptic battery saving {0}…|Economia da vibração: {0}…|Ahorro de la vibración: {0}…
+Set the wheel to {0}|Mudar a roda para {0}|Cambiar la rueda a {0}
+Setting the wheel to {0}…|Mudando a roda para {0}…|Cambiando la rueda a {0}…
+Set the SmartShift threshold to {0}|Mudar o limite do SmartShift para {0}|Cambiar el umbral de SmartShift a {0}
+Setting the SmartShift threshold to {0}…|Mudando o limite do SmartShift para {0}…|Cambiando el umbral de SmartShift a {0}…
+High-resolution scrolling {0}|Rolagem de alta resolução: {0}|Rueda de alta resolución: {0}
+Turn high-resolution scrolling {0}|Rolagem de alta resolução: {0}|Rueda de alta resolución: {0}
+Turning high-resolution scrolling {0}…|Rolagem de alta resolução: {0}…|Rueda de alta resolución: {0}…
+{0} the scroll direction|{0} a rolagem|{0} la rueda
+{0} the scroll direction…|{0} a rolagem…|{0} la rueda…
+{0} the thumb-wheel direction|{0} a roda lateral|{0} la rueda lateral
+{0} the thumb wheel…|{0} a roda lateral…|{0} la rueda lateral…
+Name "{0}"|Nome "{0}"|Nombre "{0}"
+Rename the mouse to "{0}"|Mudar o nome do mouse para "{0}"|Cambiar el nombre del ratón a "{0}"
+Renaming the mouse to "{0}"…|Mudando o nome para "{0}"…|Cambiando el nombre a "{0}"…
+Switch to computer {0} requested. Press the button underneath the mouse to bring it back.|O mouse passou para o computador {0}. Aperte o botão embaixo dele para voltar.|El ratón pasó al ordenador {0}. Pulsa el botón de abajo para volver.
+Remap {0} (0x{1}) to {2}|Trocar {0} (0x{1}) por {2}|Cambiar {0} (0x{1}) por {2}
+Remapping {0} to {1}…|Trocando {0} por {1}…|Cambiando {0} por {1}…
+Select ATK R1 configuration bank {0}|Usar o banco de configuração {0}|Usar el banco de configuración {0}
+Sensor mode {0}|Modo do sensor {0}|Modo del sensor {0}
+Set ATK sensor mode to {0}|Mudar o modo do sensor para {0}|Cambiar el modo del sensor a {0}
+Anti-mistouch {0} ms|Proteção contra toque acidental {0} ms|Protección contra toques accidentales {0} ms
+Set ATK anti-mistouch to {0} ms|Mudar a proteção contra toque para {0} ms|Cambiar la protección contra toques a {0} ms
+Dongle light {0}|Luz do receptor {0}|Luz del receptor {0}
+Set ATK dongle light to {0}|Mudar a luz do receptor para {0}|Cambiar la luz del receptor a {0}
+{0} ({1} of {2})|{0} ({1} de {2})|{0} ({1} de {2})
+Run the guarded write probe for profile format {0}|Testar a gravação do formato {0}|Probar la escritura del formato {0}
+FAILED {0}|FALHOU {0}|FALLÓ {0}
+{0} mouse|Mouse {0}|Ratón {0}
+{0} · Available|{0} · Disponível|{0} · Disponible
+Selected device is not a supported control interface ({0})|Este canal do mouse não aceita ajustes ({0})|Este canal del ratón no admite ajustes ({0})
+[probed {0} Razer collection(s), none answered]|[{0} canais Razer testados, nenhum respondeu]|[{0} canales Razer probados, ninguno respondió]
+Set DPI to {0}|Mudar o DPI para {0}|Cambiar el DPI a {0}
+Setting {0} DPI…|Mudando para {0} DPI…|Cambiando a {0} DPI…
+{0} DPI stages|{0} níveis de DPI|{0} etapas de DPI
+{0} DPI stage|{0} nível de DPI|{0} etapa de DPI
+Set DPI stage count to {0}|Mudar para {0} níveis de DPI|Cambiar a {0} etapas de DPI
+Setting {0} DPI stages…|Mudando para {0} níveis de DPI…|Cambiando a {0} etapas de DPI…
+Stage {0} color|Cor do nível {0}|Color de la etapa {0}
+Set DPI stage {0} color to {1}|Mudar a cor do nível {0} para {1}|Cambiar el color de la etapa {0} a {1}
+Setting DPI stage {0} color…|Mudando a cor do nível {0}…|Cambiando el color de la etapa {0}…
+DPI stage {0}|Nível de DPI {0}|Etapa de DPI {0}
+Set active DPI stage to {0}|Usar o nível de DPI {0}|Usar la etapa de DPI {0}
+Selecting DPI stage {0}…|Passando para o nível {0}…|Pasando a la etapa {0}…
+Stage {0} · {1} DPI|Nível {0} · {1} DPI|Etapa {0} · {1} DPI
+Set DPI stage {0} to {1}|Mudar o nível {0} para {1}|Cambiar la etapa {0} a {1}
+Setting stage {0} to {1} DPI…|Mudando o nível {0} para {1} DPI…|Cambiando la etapa {0} a {1} DPI…
+Set DPI axes to X {0} / Y {1}|Mudar o DPI para X {0} / Y {1}|Cambiar el DPI a X {0} / Y {1}
+Setting X {0} · Y {1} DPI…|Mudando para X {0} · Y {1} DPI…|Cambiando a X {0} · Y {1} DPI…
+{0} HITS tuning|Ajuste HITS: {0}|Ajuste HITS: {0}
+Set {0} hall-effect button tuning|Ajustar o botão magnético: {0}|Ajustar el botón magnético: {0}
+Setting {0} hall-effect button tuning…|Ajustando o botão magnético: {0}…|Ajustando el botón magnético: {0}…
+Set the {0}|Definir {0}|Establecer {0}
+Setting the {0}…|Definindo {0}…|Estableciendo {0}…
+trigger point {0}|ponto de acionamento {0}|punto de accionamiento {0}
+release point {0}|ponto de soltura {0}|punto de liberación {0}
+rapid trigger {0}{1}|rapid trigger {0}{1}|rapid trigger {0}{1}
+Switch: left {0}, right {1}|Switch: esquerdo {0}, direito {1}|Switch: izquierdo {0}, derecho {1}
+{0} DPI slots|{0} posições de DPI|{0} posiciones de DPI
+Write {0} DPI slot(s) to the active profile|Gravar {0} DPIs no perfil ativo|Escribir {0} DPI en el perfil activo
+{0} has {1} change you have not flashed:|{0} tem {1} mudança sem aplicar:|{0} tiene {1} cambio sin aplicar:
+{0} has {1} changes you have not flashed:|{0} tem {1} mudanças sem aplicar:|{0} tiene {1} cambios sin aplicar:
+Opening {0} discards it. Continue?|Abrir {0} descarta essa mudança. Continuar?|Abrir {0} descarta ese cambio. ¿Continuar?
+Opening {0} discards them. Continue?|Abrir {0} descarta essas mudanças. Continuar?|Abrir {0} descarta esos cambios. ¿Continuar?
+Profile format {0} has not been verified on hardware — shown for reference only, and locked. Send a capture so it can be confirmed.|O formato de perfil {0} ainda não foi confirmado em um mouse de verdade. Aparece só para consulta, travado.|El formato de perfil {0} aún no se ha confirmado en un ratón real. Se muestra solo como referencia, bloqueado.
+Running from {0}. Profile contents are read-only for now.|Usando {0}. Por enquanto só dá para ver o conteúdo dos perfis.|Usando {0}. Por ahora los perfiles son de solo lectura.
+slot {0}|posição {0}|posición {0}
+Set onboard mode to {0}|Mudar o modo do mouse para {0}|Cambiar el modo del ratón a {0}
+Select onboard profile {0}|Usar o perfil interno {0}|Usar el perfil integrado {0}
+Select Keychron layer {0}|Usar a camada {0}|Usar la capa {0}
+Button {0} assignment staged.|Botão {0} na fila. Falta aplicar.|Botón {0} en espera. Falta aplicar.
+Button {0} {1}-step macro|Botão {0}: macro de {1} passos|Botón {0}: macro de {1} pasos
+Map {0} button {1} to {2}|{0}: usar {2} no botão {1}|{0}: usar {2} en el botón {1}
+Assigning button {0} to {1}…|Botão {0}: gravando {1}…|Botón {0}: escribiendo {1}…
+Map {0} button {1} to a {2}-step onboard macro|{0}: macro de {2} passos no botão {1}|{0}: macro de {2} pasos en el botón {1}
+Saving {0}-step macro to button {1}…|Salvando macro de {0} passos no botão {1}…|Guardando macro de {0} pasos en el botón {1}…
+Button {0} macro staged.|Macro do botão {0} na fila. Falta aplicar.|Macro del botón {0} en espera. Falta aplicar.
+Profile name (up to {0} characters)|Nome do perfil (até {0} letras)|Nombre del perfil (hasta {0} letras)
+Rename to "{0}"|Mudar o nome para "{0}"|Cambiar el nombre a "{0}"
+Rename profile {0} to "{1}"|Mudar o nome do perfil {0} para "{1}"|Cambiar el nombre del perfil {0} a "{1}"
+Bunny hop {0} ms|Bunny hop {0} ms|Bunny hop {0} ms
+Set bunny hop to {0} ms|Mudar o bunny hop para {0} ms|Cambiar el bunny hop a {0} ms
+Setting bunny hop to {0} ms…|Mudando o bunny hop para {0} ms…|Cambiando el bunny hop a {0} ms…
+Set profile {0} report rate to {1} Hz|Mudar o polling rate do perfil {0} para {1} Hz|Cambiar la tasa de sondeo del perfil {0} a {1} Hz
+Set polling rate to {0} Hz|Mudar o polling rate para {0} Hz|Cambiar la tasa de sondeo a {0} Hz
+Setting {0} Hz…|Mudando para {0} Hz…|Cambiando a {0} Hz…
+{0} lift-off|LOD {0}|LOD {0}
+Set lift-off distance to {0}|Mudar o LOD para {0}|Cambiar el LOD a {0}
+Setting {0} lift-off distance…|Mudando o LOD para {0}…|Cambiando el LOD a {0}…
+Lift-off {0} / landing {1}|LOD {0} / pouso {1}|LOD {0} / aterrizaje {1}
+Set lift-off to {0} and landing to {1}|Mudar o LOD para {0} e o pouso para {1}|Cambiar el LOD a {0} y el aterrizaje a {1}
+Setting lift-off {0} and landing {1}…|Mudando o LOD para {0} e o pouso para {1}…|Cambiando el LOD a {0} y el aterrizaje a {1}…
+Gaming surface {0}|Superfície {0}|Superficie {0}
+Set gaming surface to {0}|Mudar a superfície para {0}|Cambiar la superficie a {0}
+Setting gaming surface to {0}…|Mudando a superfície para {0}…|Cambiando la superficie a {0}…
+Set LightForce switches to {0}|Mudar os switches LightForce para {0}|Cambiar los switches LightForce a {0}
+Setting LightForce switches to {0}…|Mudando os switches LightForce para {0}…|Cambiando los switches LightForce a {0}…
+Receiver LED {0}|Luz do receptor {0}|Luz del receptor {0}
+{0} receiver LED|{0} a luz do receptor|{0} la luz del receptor
+{0} the receiver LED…|{0} a luz do receptor…|{0} la luz del receptor…
+{0} ms debounce|Debounce de {0} ms|Debounce de {0} ms
+Set debounce to {0} ms|Mudar o debounce para {0} ms|Cambiar el debounce a {0} ms
+Set auto sleep to {0} seconds|Suspender depois de {0} segundos|Suspender tras {0} segundos
+Setting {0}…|Mudando para {0}…|Cambiando a {0}…
+Scroll direction {0}|Direção da rolagem: {0}|Dirección de la rueda: {0}
+Set scroll direction to {0}|Mudar a rolagem para {0}|Cambiar la rueda a {0}
+Setting scroll direction to {0}…|Mudando a rolagem para {0}…|Cambiando la rueda a {0}…
+Low power below {0}%|Economia abaixo de {0}%|Ahorro por debajo del {0} %
+Set low power mode to {0}%|Economizar abaixo de {0}%|Ahorrar por debajo del {0} %
+Change {0} mapping|Mudar a função de {0}|Cambiar la función de {0}
+Changing {0} mapping…|Mudando a função de {0}…|Cambiando la función de {0}…
+Change {0}|Mudar {0}|Cambiar {0}
+Changing {0}…|Mudando {0}…|Cambiando {0}…
+Angle tune {0}°|Ângulo do sensor {0}°|Ángulo del sensor {0}°
+Set the sensor angle to {0}°|Mudar o ângulo do sensor para {0}°|Cambiar el ángulo del sensor a {0}°
+Setting the sensor angle to {0}°…|Mudando o ângulo do sensor para {0}°…|Cambiando el ángulo del sensor a {0}°…
+{0} lighting {1}|Luz {0}: {1}|Luz {0}: {1}
+Set {0} lighting to {1}|Mudar a luz {0} para {1}|Cambiar la luz {0} a {1}
+Setting {0} lighting…|Mudando a luz {0}…|Cambiando la luz {0}…
+Set {0} to {1}|Mudar {0} para {1}|Cambiar {0} a {1}
+Set sensor mode to {0}|Mudar o modo do sensor para {0}|Cambiar el modo del sensor a {0}
+Setting sensor mode to {0}…|Mudando o modo do sensor para {0}…|Cambiando el modo del sensor a {0}…
+Lift-off {0} mm|LOD {0} mm|LOD {0} mm
+Set lift-off to {0} mm|Mudar o LOD para {0} mm|Cambiar el LOD a {0} mm
+Setting lift-off to {0} mm…|Mudando o LOD para {0} mm…|Cambiando el LOD a {0} mm…
+Set highest-performance duration to {0}|Desempenho máximo por {0}|Rendimiento máximo durante {0}
+DPI light {0} {1}|Luz de DPI: {0} {1}|Luz de DPI: {0} {1}
+Set DPI light {0} to {1}|Mudar a luz de DPI: {0} para {1}|Cambiar la luz de DPI: {0} a {1}
+Setting DPI light {0}…|Mudando a luz de DPI: {0}…|Cambiando la luz de DPI: {0}…
+DPI indicator sleep {0}|Luz de DPI apaga em {0}|La luz de DPI se apaga en {0}
+Set DPI indicator sleep to {0}|Apagar a luz de DPI em {0}|Apagar la luz de DPI en {0}
+Set {0} button GX mode to {1}|Mudar o modo GX do botão {0} para {1}|Cambiar el modo GX del botón {0} a {1}
+Setting the {0} button to {1}…|Mudando o botão {0} para {1}…|Cambiando el botón {0} a {1}…
+{0} CPI stages|{0} níveis de DPI|{0} etapas de DPI
+{0} CPI stage|{0} nível de DPI|{0} etapa de DPI
+CPI stage {0} → {1}|Nível {0} → {1}|Etapa {0} → {1}
+CPI stage {0}|Nível de DPI {0}|Etapa de DPI {0}
+Polling divider {0}|Divisor de polling rate {0}|Divisor de sondeo {0}
+Glass mode {0}|Modo vidro: {0}|Modo cristal: {0}
+{0} multiclick {1}|Filtro de clique duplo ({0}): {1}|Filtro de doble clic ({0}): {1}
+{0} multiclick filter|Filtro de clique duplo ({0})|Filtro de doble clic ({0})
+{0} mapping|Função de {0}|Función de {0}
+Wheel acceleration {0}|Aceleração da roda {0}|Aceleración de la rueda {0}
+Angle tuning {0}°|Ângulo do sensor {0}°|Ángulo del sensor {0}°
+Change Finalmouse {0}|Mudar {0}|Cambiar {0}
+Changing Finalmouse {0}…|Mudando {0}…|Cambiando {0}…
+Finalmouse {0} click {1}|Clique {0}: {1}|Clic {0}: {1}
+Change Finalmouse {0} click mode|Mudar o modo de clique: {0}|Cambiar el modo de clic: {0}
+Changing Finalmouse {0} click mode…|Mudando o modo de clique: {0}…|Cambiando el modo de clic: {0}…
+Finalmouse {0} release {1}|Soltura {0}: {1}|Liberación {0}: {1}
+Change Finalmouse {0} release point|Mudar o ponto de soltura: {0}|Cambiar el punto de liberación: {0}
+Changing Finalmouse {0} release point…|Mudando o ponto de soltura: {0}…|Cambiando el punto de liberación: {0}…
+Finalmouse {0} actuation {1} mm|Acionamento {0}: {1} mm|Accionamiento {0}: {1} mm
+Change Finalmouse {0} actuation|Mudar o acionamento: {0}|Cambiar el accionamiento: {0}
+Changing Finalmouse {0} actuation…|Mudando o acionamento: {0}…|Cambiando el accionamiento: {0}…
+Finalmouse {0} rapid trigger {1} µm|Rapid trigger {0}: {1} µm|Rapid trigger {0}: {1} µm
+Change Finalmouse {0} rapid trigger|Mudar o rapid trigger: {0}|Cambiar el rapid trigger: {0}
+Changing Finalmouse {0} rapid trigger…|Mudando o rapid trigger: {0}…|Cambiando el rapid trigger: {0}…
+Finalmouse both clicks {0}|Os dois cliques: {0}|Ambos clics: {0}
+Finalmouse both clicks release {0}|Soltura dos dois cliques: {0}|Liberación de ambos clics: {0}
+Finalmouse both clicks actuation {0} mm|Acionamento dos dois cliques: {0} mm|Accionamiento de ambos clics: {0} mm
+Finalmouse both clicks rapid trigger {0} µm|Rapid trigger dos dois cliques: {0} µm|Rapid trigger de ambos clics: {0} µm
+Finalmouse profile {0}|Perfil {0}|Perfil {0}
+Finalmouse profile {0} {1}|Perfil {0}: {1}|Perfil {0}: {1}
+Change Finalmouse profile {0} state|Mudar o estado do perfil {0}|Cambiar el estado del perfil {0}
+Changing Finalmouse profile {0}…|Mudando o perfil {0}…|Cambiando el perfil {0}…
+Finalmouse profile {0} renamed|Perfil {0} com nome novo|Perfil {0} renombrado
+Rename Finalmouse profile {0}|Renomear o perfil {0}|Renombrar el perfil {0}
+Renaming Finalmouse profile {0}…|Renomeando o perfil {0}…|Renombrando el perfil {0}…
+Rapid fire {0}x @ {1} ms|Disparo rápido {0}x a cada {1} ms|Disparo rápido {0}x cada {1} ms
+{0} button latency {1} ms|Latência do botão {0}: {1} ms|Latencia del botón {0}: {1} ms
+Set {0} button latency|Mudar a latência do botão {0}|Cambiar la latencia del botón {0}
+Setting {0} button latency…|Mudando a latência do botão {0}…|Cambiando la latencia del botón {0}…
+Wheel guard {0}|Proteção da roda: {0}|Protección de la rueda: {0}
+Manifest endpoint returned HTTP {0}.|A lista de versões respondeu com erro {0}.|La lista de versiones respondió con el error {0}.
+Unsupported polling rate: {0} Hz.|Este mouse não aceita {0} Hz.|Este ratón no admite {0} Hz.
+{0} receiver telemetry|{0}: dados do receptor|{0}: datos del receptor
+mouse online on RF {0}|mouse conectado no rádio {0}|ratón conectado en la radio {0}
+{0} wireless battery|{0}: bateria sem fio|{0}: batería inalámbrica
+{0} device identity|{0}: identidade do mouse|{0}: identidad del ratón
+model identified from the device reply ({0}, FW {1})|modelo informado pelo próprio mouse ({0}, firmware {1})|modelo indicado por el propio ratón ({0}, firmware {1})
+{0} Hz is not in the supported set ({1} Hz).|{0} Hz não está entre os valores aceitos ({1} Hz).|{0} Hz no está entre los valores admitidos ({1} Hz).
+Unreasonable value: {0}%.|Valor sem sentido: {0}%.|Valor sin sentido: {0} %.
+driver read the wireless connection over the RF link{0}|a conexão sem fio foi lida{0}|se leyó la conexión inalámbrica{0}
+· signal {0}%|· sinal {0}%|· señal {0} %
+mouse online on the receiver{0}{1}|mouse conectado ao receptor{0}{1}|ratón conectado al receptor{0}{1}
+decoded fields are in range ({0})|valores dentro do limite ({0})|valores dentro del rango ({0})
+{0} skipped|{0} pulados|{0} omitidos
+avg {0} Hz · peak {1} Hz · stability {2}% · {3} samples|média {0} Hz · pico {1} Hz · estabilidade {2}% · {3} leituras|media {0} Hz · pico {1} Hz · estabilidad {2} % · {3} lecturas
+avg {0} Hz vs reported {1} Hz — dropout or rate mismatch detected, so the sample is not counted as a failure.|média de {0} Hz e o mouse informa {1} Hz. Pode ter sido queda ou movimento lento, então não conta como falha.|media de {0} Hz y el ratón informa {1} Hz. Pudo ser una caída o un movimiento lento, así que no cuenta como fallo.
+Media key {0}|Tecla de mídia {0}|Tecla multimedia {0}
+{0} both do {1}.|{0} fazem a mesma coisa: {1}.|{0} hacen lo mismo: {1}.
+Bunny Hop {0} ms|Bunny hop {0} ms|Bunny hop {0} ms
+{0} button assignments|{0} funções de botão|{0} funciones de botón
+DPI stages {0}|Níveis de DPI {0}|Etapas de DPI {0}
+listed as {0} on the supported-devices page — this passing verification supports moving it to Supported.|na lista do OpenMouse como {0}. Este teste passou e serve de confirmação.|en la lista de OpenMouse como {0}. Esta prueba pasó y sirve de confirmación.
+listed as {0} on the supported-devices page — this run did not pass, keep the status as-is.|na lista do OpenMouse como {0}. Este teste não passou.|en la lista de OpenMouse como {0}. Esta prueba no pasó.
+Built-in|Do mouse|Del ratón
+Applied.|Aplicado.|Aplicado.
+250 µs (.25 ms)|250 µs (0,25 ms)|250 µs (0,25 ms)
+left|esquerdo|izquierdo
+right|direito|derecho
+middle|meio|central
+both|os dois|ambos
+Boost|Boost|Boost
+Sensor|Sensor|Sensor
+Profile cycle|Trocar perfil|Cambiar perfil
+Gaming|Jogo|Juego
+Double Click|Clique duplo|Doble clic
+Middle Click|Clique do meio|Clic central
+Left Click|Clique esquerdo|Clic izquierdo
+Right Click|Clique direito|Clic derecho
+DPI Loop|Trocar DPI|Cambiar DPI
+Scroll Left|Rolar para a esquerda|Desplazar a la izquierda
+Scroll Right|Rolar para a direita|Desplazar a la derecha
+Scroll Up|Rolar para cima|Rueda arriba
+Scroll Down|Rolar para baixo|Rueda abajo
+DPI +|DPI +|DPI +
+DPI -|DPI -|DPI -
+Desktop|Área de trabalho|Escritorio
+Comp|Competitivo|Competitivo
+Competitive|Competitivo|Competitivo
+High Speed|Alta velocidade|Alta velocidad
+Onboard|No mouse|En el ratón
+Primary|Principal|Principal
+Secondary|Secundário|Secundario
+Mouse {0}|Mouse {0}|Ratón {0}
+Receiver {0}|Receptor {0}|Receptor {0}
+Dongle RF {0}|Receptor (rádio) {0}|Receptor (radio) {0}
+Dongle USB {0}|Receptor (USB) {0}|Receptor (USB) {0}
+Game {0}|Jogo {0}|Juego {0}
+{0} seconds|{0} segundos|{0} segundos
+{0} second|{0} segundo|{0} segundo
+{0} minutes|{0} minutos|{0} minutos
+{0} minute|{0} minuto|{0} minuto
+{0} hours|{0} horas|{0} horas
+{0} hr|{0} h|{0} h
+{0} min|{0} min|{0} min
+USB · 8K protocol|USB · protocolo 8K|USB · protocolo 8K
+This mouse does not expose a HID++ polling-rate control.|Este mouse não deixa mudar o polling rate.|Este ratón no permite cambiar la tasa de sondeo.
+Nape Pro exposes polling through Keychron's misc HID commands when the firmware allows it.|O Nape Pro só deixa mudar o polling rate em alguns firmwares.|El Nape Pro solo permite cambiar la tasa de sondeo con algunos firmwares.
+NinjaForce exposes 1,000–8,000 Hz on this protocol.|Este mouse vai de 1.000 a 8.000 Hz.|Este ratón va de 1.000 a 8.000 Hz.
+Connect a mouse to collect diagnostics.|Conecte um mouse.|Conecta un ratón.
+Background refresh|Atualização em segundo plano|Actualización en segundo plano
+This profile file is not valid JSON.|Este arquivo de perfil está com defeito.|Este archivo de perfil está dañado.
+true|sim|sí
+false|não|no
+Polling Rate|Polling rate|Tasa de sondeo
+Optical Engine|Sensor óptico|Sensor óptico
+Slam-Click|Slamclick|Slamclick
+Mouse Button 4|Botão 4|Botón 4
+Mouse Button 5|Botão 5|Botón 5
+Cycle Up Sensitivity Stages|Próximo nível de DPI|Siguiente etapa de DPI
+Custom frame|Quadro próprio|Fotograma propio
+HyperSpeed receiver|Receptor HyperSpeed|Receptor HyperSpeed
+DPI stage {0}/{1}|Nível de DPI {0}/{1}|Etapa de DPI {0}/{1}
+NinjaForce protocol|Protocolo NinjaForce|Protocolo NinjaForce
+The XS-1 polling readout is not hardware-verified. Polling changes are unavailable; check the rate in Pulsar's software.|A leitura do polling rate do XS-1 ainda não foi confirmada, por isso não dá para mudar aqui. Confira no programa da Pulsar.|La lectura de la tasa de sondeo del XS-1 aún no está confirmada, así que no se puede cambiar aquí. Compruébala en el programa de Pulsar.
+The XS-1 interface did not return a recognized polling rate. Polling changes are unavailable; check the rate in Pulsar's software.|O XS-1 não informou um polling rate conhecido, por isso não dá para mudar aqui. Confira no programa da Pulsar.|El XS-1 no informó de una tasa de sondeo conocida, así que no se puede cambiar aquí. Compruébala en el programa de Pulsar.
+XS-1 feature-report interface|Canal de ajustes do XS-1|Canal de ajustes del XS-1
+GX Speed|GX Speed|GX Speed
+GX Safe|GX Safe|GX Safe
+Full-speed is limited to 1,000 Hz; High-speed supports 1,000–8,000 Hz.|Em Full-speed o limite é 1.000 Hz. Em High-speed vai de 1.000 a 8.000 Hz.|En Full-speed el límite es 1.000 Hz. En High-speed va de 1.000 a 8.000 Hz.
+Sensitivity Button|Botão de sensibilidade|Botón de sensibilidad
+Double left click|Clique esquerdo duplo|Doble clic izquierdo
+Scroll mode|Modo de rolagem|Modo de desplazamiento
+Gesture mode|Modo de gestos|Modo de gestos
+Polling cycle|Trocar polling rate|Cambiar tasa de sondeo
+Polling up|Aumentar polling rate|Subir tasa de sondeo
+Polling down|Diminuir polling rate|Bajar tasa de sondeo
+Cycle orientation|Trocar orientação|Cambiar orientación
+RECEIVER|RECEPTOR|RECEPTOR
+LIGHTING|ILUMINAÇÃO|ILUMINACIÓN
+Matt|Fosco|Mate
+Emerald|Esmeralda|Esmeralda
+Violet|Violeta|Violeta
+Ice|Gelo|Hielo
+Ember|Brasa|Brasa
+Mono|Uma cor|Un color
+Light|Claro|Claro
+On|Ligado|Activado
+Off|Desligado|Desactivado
+on|ligado|activado
+off|desligado|desactivado
+Enable|Ativar|Activar
+Disable|Desativar|Desactivar
+Enabled|Ativado|Activado
+Disabled|Desativado|Desactivado
+Low|Baixo|Bajo
+Medium|Médio|Medio
+High|Alto|Alto
+Normal|Normal|Normal
+forward|normal|normal
+reverse|invertida|invertida
+Wheel Up|Roda para cima|Rueda arriba
+Wheel Down|Roda para baixo|Rueda abajo
+Wheel up|Roda para cima|Rueda arriba
+Wheel down|Roda para baixo|Rueda abajo
+Toggle performance mode|Trocar o modo de desempenho|Cambiar el modo de rendimiento
+Host button|Botão do computador|Botón del ordenador
+Save|Salvar|Guardar
+Media|Mídia|Multimedia
+Keys|Teclas|Teclas
+Mode|Modo|Modo
+Active profile|Perfil ativo|Perfil activo
+Not reported|Não informado|No informado
+None|Nenhum|Ninguno
+Default|Padrão|Predeterminado
+enabled|ligado|activado
+disabled|desligado|desactivado
+DPI up|Aumentar DPI|Subir DPI
+DPI Up|Aumentar DPI|Subir DPI
+DPI down|Diminuir DPI|Bajar DPI
+DPI Down|Diminuir DPI|Bajar DPI
+DPI Cycle|Trocar DPI|Cambiar DPI
+DPI cycle|Trocar DPI|Cambiar DPI
+DPI loop|Trocar DPI|Cambiar DPI
+CPI Loop|Trocar DPI|Cambiar DPI
+CPI Cycle|Trocar DPI|Cambiar DPI
+DPI switch|Trocar DPI|Cambiar DPI
+Turn DPI|Trocar DPI|Cambiar DPI
+Rise DPI|Aumentar DPI|Subir DPI
+Lower DPI|Diminuir DPI|Bajar DPI
+DPI sniper|DPI baixo enquanto segura|DPI bajo mientras mantienes
+Fixed CPI|DPI fixo|DPI fijo
+DPI Loop reverse|Trocar DPI ao contrário|Cambiar DPI al revés
+DPI Up Wrap|Aumentar DPI, voltando ao primeiro|Subir DPI, volviendo al primero
+DPI Down Wrap|Diminuir DPI, voltando ao último|Bajar DPI, volviendo al último
+DPI Stage Count|Quantidade de níveis de DPI|Número de etapas de DPI
+DPI Lock {0}|DPI travado em {0}|DPI fijado en {0}
+DPI Clutch ({0})|DPI enquanto segura ({0})|DPI mientras mantienes ({0})
+DPI Stage {0}|Nível de DPI {0}|Etapa de DPI {0}
+left actuation|acionamento do esquerdo|accionamiento izquierdo
+right actuation|acionamento do direito|accionamiento derecho
+both actuation|acionamento dos dois|accionamiento de ambos
+left rapid trigger|rapid trigger do esquerdo|rapid trigger izquierdo
+right rapid trigger|rapid trigger do direito|rapid trigger derecho
+both rapid trigger|rapid trigger dos dois|rapid trigger de ambos
+left haptics|vibração do esquerdo|vibración del izquierdo
+right haptics|vibração do direito|vibración del derecho
+both haptics|vibração dos dois|vibración de ambos
+{0} supports up to 1,000 Hz (125 / 250 / 500 / 1000).|O {0} vai até 1.000 Hz (125, 250, 500 ou 1000).|El {0} llega hasta 1.000 Hz (125, 250, 500 o 1000).
+Media Player|Tocador de música|Reproductor
+Media player|Tocador de música|Reproductor
+Next Track|Próxima faixa|Pista siguiente
+Next track|Próxima faixa|Pista siguiente
+Previous Track|Faixa anterior|Pista anterior
+Previous track|Faixa anterior|Pista anterior
+Prev track|Faixa anterior|Pista anterior
+Volume Up|Aumentar volume|Subir volumen
+Volume Down|Diminuir volume|Bajar volumen
+Volume +|Aumentar volume|Subir volumen
+Volume -|Diminuir volume|Bajar volumen
+Volume −|Diminuir volume|Bajar volumen
+Volume up|Aumentar volume|Subir volumen
+Volume down|Diminuir volume|Bajar volumen
+Mute|Mudo|Silencio
+Play/Pause|Tocar ou pausar|Reproducir o pausar
+Play / Pause|Tocar ou pausar|Reproducir o pausar
+Play / pause|Tocar ou pausar|Reproducir o pausar
+Play or pause|Tocar ou pausar|Reproducir o pausar
+Stop|Parar|Parar
+Browser Home|Página inicial do navegador|Página de inicio del navegador
+Homepage|Página inicial|Página de inicio
+Web backward|Página anterior|Página anterior
+Web forward|Próxima página|Página siguiente
+Web favorites|Favoritos|Favoritos
+Web refresh|Atualizar página|Actualizar página
+Web search|Pesquisar na internet|Buscar en internet
+Web stop|Parar de carregar|Detener la carga
+Brightness Up|Aumentar brilho|Subir brillo
+Brightness Down|Diminuir brilho|Bajar brillo
+Screen brightness +|Aumentar brilho da tela|Subir brillo de la pantalla
+Screen brightness -|Diminuir brilho da tela|Bajar brillo de la pantalla
+Calculator|Calculadora|Calculadora
+Mail|E-mail|Correo
+My Computer|Meu Computador|Mi PC
+File Explorer|Explorador de Arquivos|Explorador de archivos
+Explorer (Win+E)|Explorador de Arquivos (Win+E)|Explorador de archivos (Win+E)
+Task Manager (Ctrl+Shift+Esc)|Gerenciador de Tarefas (Ctrl+Shift+Esc)|Administrador de tareas (Ctrl+Shift+Esc)
+Show Desktop (Win+D)|Mostrar área de trabalho (Win+D)|Mostrar escritorio (Win+D)
+Show desktop (Win+D)|Mostrar área de trabalho (Win+D)|Mostrar escritorio (Win+D)
+Desktop (Win+D)|Área de trabalho (Win+D)|Escritorio (Win+D)
+Lock PC (Win+L)|Bloquear o PC (Win+L)|Bloquear el PC (Win+L)
+Copy (Ctrl+C)|Copiar (Ctrl+C)|Copiar (Ctrl+C)
+Cut (Ctrl+X)|Recortar (Ctrl+X)|Cortar (Ctrl+X)
+Paste (Ctrl+V)|Colar (Ctrl+V)|Pegar (Ctrl+V)
+Undo (Ctrl+Z)|Desfazer (Ctrl+Z)|Deshacer (Ctrl+Z)
+Save (Ctrl+S)|Salvar (Ctrl+S)|Guardar (Ctrl+S)
+Close window (Alt+F4)|Fechar janela (Alt+F4)|Cerrar ventana (Alt+F4)
+Screenshot (Win+Shift+S)|Captura de tela (Win+Shift+S)|Captura de pantalla (Win+Shift+S)
+Zoom In (Ctrl+=)|Aumentar zoom (Ctrl+=)|Acercar (Ctrl+=)
+Zoom Out (Ctrl+-)|Diminuir zoom (Ctrl+-)|Alejar (Ctrl+-)
+Keyboard shortcut|Atalho de teclado|Atajo de teclado
+Multimedia|Multimídia|Multimedia
+Multimedia / Key combination|Multimídia ou combinação de teclas|Multimedia o combinación de teclas
+Left|Esquerdo|Izquierdo
+Right|Direito|Derecho
+Middle|Meio|Central
+Back|Voltar|Atrás
+Backward|Voltar|Atrás
+Forward|Avançar|Adelante
+Up|Para cima|Arriba
+Down|Para baixo|Abajo
+Back button|Botão voltar|Botón atrás
+Forward button|Botão avançar|Botón adelante
+Move back|Voltar|Atrás
+Move forward|Avançar|Adelante
+Left button|Botão esquerdo|Botón izquierdo
+Right button|Botão direito|Botón derecho
+Middle button|Botão do meio|Botón central
+Bottom button|Botão de baixo|Botón inferior
+Side buttons|Botões laterais|Botones laterales
+Side Button {0}|Botão lateral {0}|Botón lateral {0}
+Top Button {0}|Botão de cima {0}|Botón superior {0}
+Fire button|Botão de tiro|Botón de disparo
+Fire (6)|Tiro (6)|Disparo (6)
+Left (1)|Esquerdo (1)|Izquierdo (1)
+Right (2)|Direito (2)|Derecho (2)
+Forward (4)|Avançar (4)|Adelante (4)
+Back (5)|Voltar (5)|Atrás (5)
+Forward (Mouse 5)|Avançar (botão 5)|Adelante (botón 5)
+Back (Mouse 4)|Voltar (botão 4)|Atrás (botón 4)
+DPI down ({0})|Diminuir DPI ({0})|Bajar DPI ({0})
+DPI up ({0})|Aumentar DPI ({0})|Subir DPI ({0})
+Polling rate ({0})|Polling rate ({0})|Tasa de sondeo ({0})
+Left click|Clique esquerdo|Clic izquierdo
+Right click|Clique direito|Clic derecho
+Middle click|Clique do meio|Clic central
+Left-click|Clique esquerdo|Clic izquierdo
+Right-click|Clique direito|Clic derecho
+Middle-click|Clique do meio|Clic central
+Double click|Clique duplo|Doble clic
+Triple click|Clique triplo|Triple clic
+Second left click|Segundo clique esquerdo|Segundo clic izquierdo
+Left and right click|Cliques esquerdo e direito|Clic izquierdo y derecho
+Context menu / Right click|Menu ou clique direito|Menú o clic derecho
+Tilt left|Inclinar a roda para a esquerda|Inclinar la rueda a la izquierda
+Tilt right|Inclinar a roda para a direita|Inclinar la rueda a la derecha
+Horizontal scroll left|Rolar para a esquerda|Desplazar a la izquierda
+Horizontal scroll right|Rolar para a direita|Desplazar a la derecha
+Scroll Mode Button|Botão do modo da roda|Botón del modo de la rueda
+Scroll Mode Switch|Trocar o modo da roda|Cambiar el modo de la rueda
+Scroll wheel|Roda|Rueda
+Logo|Logo|Logo
+Polling Loop|Trocar polling rate|Cambiar tasa de sondeo
+Polling +|Aumentar polling rate|Subir tasa de sondeo
+Polling -|Diminuir polling rate|Bajar tasa de sondeo
+Report Rate +|Aumentar polling rate|Subir tasa de sondeo
+Cycle polling rate|Trocar polling rate|Cambiar tasa de sondeo
+Switch polling rate|Trocar polling rate|Cambiar tasa de sondeo
+Polling rate switch|Trocar polling rate|Cambiar tasa de sondeo
+Polling Rate Cycle|Trocar polling rate|Cambiar tasa de sondeo
+Polling Rate Switch|Trocar polling rate|Cambiar tasa de sondeo
+Switch lift-off height|Trocar o LOD|Cambiar el LOD
+Cycle Profile Up|Próximo perfil|Perfil siguiente
+Cycle Profile Down|Perfil anterior|Perfil anterior
+Lighting mode cycle|Trocar o modo da luz|Cambiar el modo de luz
+Lighting effect cycle|Trocar o efeito da luz|Cambiar el efecto de luz
+Lighting switch|Ligar ou desligar a luz|Encender o apagar la luz
+Silent mode|Modo silencioso|Modo silencioso
+Left Arrow|Seta para a esquerda|Flecha izquierda
+Right Arrow|Seta para a direita|Flecha derecha
+Up Arrow|Seta para cima|Flecha arriba
+Down Arrow|Seta para baixo|Flecha abajo
+Left Windows|Windows esquerdo|Windows izquierdo
+Right Windows|Windows direito|Windows derecho
+Space|Espaço|Espacio
+Keyboard: {0}|Teclado: {0}|Teclado: {0}
+Key {0}|Tecla {0}|Tecla {0}
+Custom frame LED {0}|Cor do LED {0}|Color del LED {0}
+Up to 8,000 Hz wireless; 1,000 Hz over the cable.|Até 8.000 Hz sem fio e 1.000 Hz no cabo.|Hasta 8.000 Hz inalámbrico y 1.000 Hz por cable.
+The Rival 3 Wireless Gen 2 cannot report its current DPI or polling rate; values shown are the last written by this app, or assumed defaults.|Este mouse não informa o DPI nem o polling rate. Aparecem os últimos que o programa gravou, ou o padrão de fábrica.|Este ratón no informa del DPI ni de la tasa de sondeo. Aparecen los últimos que grabó el programa, o los de fábrica.
+OpenMouse reads and can change this {0}'s DPI and polling rate from its onboard memory; other settings are not decoded. The battery and awake check need OpenMouse Bridge.|Neste mouse dá para mudar o DPI e o polling rate. Os outros ajustes e a bateria ainda não.|En este ratón se pueden cambiar el DPI y la tasa de sondeo. Los demás ajustes y la batería, todavía no.
+Stored in this mouse's onboard profile — OpenMouse writes it there.|Fica guardado no perfil do mouse.|Queda guardado en el perfil del ratón.
+This mouse stores its polling rate in the onboard profile, so OpenMouse reads it without changing it.|O polling rate deste mouse fica no perfil dele. Aqui dá para ver, mas não mudar.|La tasa de sondeo de este ratón está en su perfil. Aquí se puede ver, pero no cambiar.
+Native control through OpenMouse Bridge. The displayed rate is the last value applied here; this firmware does not expose a readable current-rate command.|Este firmware não informa o polling rate atual. Aparece o último valor aplicado aqui.|Este firmware no informa de la tasa de sondeo actual. Aparece el último valor aplicado aquí.
+{0} confirmed latest in the Gear Link web driver on {1}. Update in Armoury Crate or Gear Link; OpenMouse cannot flash firmware.|A versão {0} era a mais nova em {1}. Para atualizar, use o Armoury Crate ou o Gear Link.|La versión {0} era la más nueva el {1}. Para actualizar, usa Armoury Crate o Gear Link.
+Active while holding any button assigned to Hypershift on the Standard layer.|Vale enquanto você segura o botão de Hypershift da camada Standard.|Funciona mientras mantienes el botón de Hypershift de la capa Standard.
+Abnormal button travel. Fully press and release, then recalibrate.|O curso do botão veio estranho. Aperte e solte até o fim e calibre de novo.|El recorrido del botón salió raro. Pulsa y suelta hasta el fondo y calibra de nuevo.
+Another magnetic switch calibration is in progress. Try again later.|Já há uma calibração em andamento. Tente daqui a pouco.|Ya hay una calibración en curso. Inténtalo más tarde.
+Calibration canceled. Previous settings restored.|Calibração cancelada. Os ajustes de antes voltaram.|Calibración cancelada. Se restauraron los ajustes anteriores.
+Calibration timed out. Fully press and release as prompted, then recalibrate.|O tempo acabou. Aperte e solte até o fim quando for pedido e calibre de novo.|Se acabó el tiempo. Pulsa y suelta hasta el fondo cuando se pida y calibra de nuevo.
+Failed to save calibration. Previous settings restored. Please recalibrate.|A calibração não foi salva. Os ajustes de antes voltaram. Calibre de novo.|No se guardó la calibración. Se restauraron los ajustes anteriores. Calibra de nuevo.
+Magnetic switch signal unavailable. Check the battery and connection, then recalibrate.|Sem sinal dos switches magnéticos. Confira a bateria e a conexão e calibre de novo.|Sin señal de los switches magnéticos. Revisa la batería y la conexión y calibra de nuevo.
+USB connection changed during calibration. Keep the connection unchanged, then recalibrate.|A conexão USB mudou durante a calibração. Não mexa nela e calibre de novo.|La conexión USB cambió durante la calibración. No la toques y calibra de nuevo.
+Unstable calibration data. Keep the mouse still and operate the buttons smoothly, then recalibrate.|A leitura ficou instável. Deixe o mouse parado, aperte com calma e calibre de novo.|La lectura fue inestable. Deja el ratón quieto, pulsa con calma y calibra de nuevo.
+Release the left button|Solte o botão esquerdo|Suelta el botón izquierdo
+Release the right button|Solte o botão direito|Suelta el botón derecho
+Release the left and right buttons completely|Solte os botões esquerdo e direito por completo|Suelta por completo los botones izquierdo y derecho
+Press and hold fully|Aperte até o fim e segure|Pulsa hasta el fondo y mantén
+Press and hold the left button fully|Aperte o botão esquerdo até o fim e segure|Pulsa el botón izquierdo hasta el fondo y mantén
+Press and hold the right button fully|Aperte o botão direito até o fim e segure|Pulsa el botón derecho hasta el fondo y mantén
+Verifying and saving...|Conferindo e salvando...|Comprobando y guardando...
+Starting…|Começando…|Empezando…
+Press the DPI button|Aperte o botão de DPI|Pulsa el botón de DPI
+Press the DPI button and wheel button together|Aperte o botão de DPI e a roda juntos|Pulsa el botón de DPI y la rueda juntos
+Press the Pair button|Aperte o botão de parear|Pulsa el botón de emparejar
+Press Pair and Back together|Aperte parear e voltar juntos|Pulsa emparejar y atrás juntos
+Press Pair and Forward together|Aperte parear e avançar juntos|Pulsa emparejar y adelante juntos
+Connect to a computer and hold these 4 buttons for 3 seconds: Left + Right + Wheel + DPI|Conecte ao computador e segure estes 4 botões por 3 segundos: esquerdo, direito, roda e DPI|Conecta al ordenador y mantén estos 4 botones 3 segundos: izquierdo, derecho, rueda y DPI
+Enter: hold the DPI button for 3 s Exit: press the DPI button briefly|Entrar: segure o botão de DPI por 3 s. Sair: toque nele|Entrar: mantén el botón de DPI 3 s. Salir: púlsalo brevemente
+Note: settings can't be changed through Gear Link in BLE mode.|Em Bluetooth, os ajustes deste mouse não podem ser mudados.|En Bluetooth no se pueden cambiar los ajustes de este ratón.
+Written to the active bank with readback and automatic rollback if the mouse rejects the assignment.|Grava no banco ativo e confere. Se o mouse recusar, a função de antes volta.|Se escribe en el banco activo y se comprueba. Si el ratón lo rechaza, vuelve la función anterior.
+This is the only layer key on this layer; replacing it removes the way to reach other layers from here.|Esta é a única tecla de camada aqui. Se trocar, não dá mais para ir às outras camadas por ela.|Es la única tecla de capa aquí. Si la cambias, ya no podrás ir a otras capas desde aquí.
+This mouse keeps its settings in onboard memory and will not hand control to software.|Este mouse usa só a própria memória e não passa o controle para o computador.|Este ratón usa solo su propia memoria y no cede el control al ordenador.
+Settings will not be saved|Os ajustes não serão guardados|Los ajustes no se guardarán
+This browser blocked storage, so the change applies until reload.|Não deu para guardar neste PC. A mudança vale até você sair desta aba.|No se pudo guardar en este PC. El cambio vale hasta que salgas de esta pestaña.
+Angle snapping {0}|Correção de linha reta: {0}|Corrección de línea recta: {0}
+Motion Sync {0}|Motion Sync: {0}|Motion Sync: {0}
+Motion sync {0}|Motion Sync: {0}|Motion Sync: {0}
+Ripple control {0}|Ripple control: {0}|Ripple control: {0}
+Slamclick filter {0}|Filtro de slamclick: {0}|Filtro de slamclick: {0}
+Motion-jitter filter {0}|Filtro de motion-jitter: {0}|Filtro de motion-jitter: {0}
+Force max sensor FPS {0}|Sensor no FPS máximo: {0}|Sensor en FPS máximo: {0}
+LED on lift-off {0}|LED ao levantar: {0}|LED al levantar: {0}
+Left-handed mode {0}|Modo canhoto: {0}|Modo zurdo: {0}
+Sensor angle tuning {0}|Ângulo do sensor {0}|Ángulo del sensor {0}
+CPI downshift {0}|Redução de DPI: {0}|Reducción de DPI: {0}
+CPI downshift tuning|Redução de DPI|Reducción de DPI
+Smoothing {0}|Suavização: {0}|Suavizado: {0}
+Smoothing tuning|Suavização|Suavizado
+Medium Timer Only|só o temporizador médio|solo el temporizador medio
+Light Timer Only|só o temporizador leve|solo el temporizador ligero
+Force Off|sempre desligado|siempre desactivado
+Ripple Control Off|Ripple control desligado|Ripple control desactivado
+Ripple Control On|Ripple control ligado|Ripple control activado
+{0} GX {1}|{0}: GX {1}|{0}: GX {1}
+{0} GX GX {1}|{0}: GX {1}|{0}: GX {1}
+{0} → {1}|{0} → {1}|{0} → {1}
+Lift-off {0}|LOD {0}|LOD {0}
+LOD {0} ({1} mm)|LOD {0} ({1} mm)|LOD {0} ({1} mm)
+LightForce switch mode|Modo dos switches LightForce|Modo de los switches LightForce
+LightForce {0}|LightForce: {0}|LightForce: {0}
+Lighting sync {0}|Luz sincronizada: {0}|Luz sincronizada: {0}
+Lightning Trigger mode|Modo do Lightning Trigger|Modo del Lightning Trigger
+Lightning Trigger {0}|Lightning Trigger: {0}|Lightning Trigger: {0}
+HyperScroll {0}|HyperScroll: {0}|HyperScroll: {0}
+Smart-Reel {0}|Smart-Reel: {0}|Smart-Reel: {0}
+Smart-Reel sensitivity {0}|Sensibilidade do Smart-Reel {0}|Sensibilidad del Smart-Reel {0}
+Turning Smart-Reel {0}…|Smart-Reel: {0}…|Smart-Reel: {0}…
+Turning angle snapping {0}…|Correção de linha reta: {0}…|Corrección de línea recta: {0}…
+Turning scroll acceleration {0}…|Aceleração da rolagem: {0}…|Aceleración de la rueda: {0}…
+Scroll acceleration {0}|Aceleração da rolagem: {0}|Aceleración de la rueda: {0}
+Scroll acceleration level|Nível da aceleração da rolagem|Nivel de aceleración de la rueda
+Scroll acceleration level {0}|Aceleração da rolagem nível {0}|Aceleración de la rueda nivel {0}
+Pointer speed {0}%|Velocidade do ponteiro {0}%|Velocidad del puntero {0} %
+Force threshold {0}|Limite de força {0}|Umbral de fuerza {0}
+Turn off light when moving {0}|Apagar a luz ao mexer: {0}|Apagar la luz al mover: {0}
+Dynamic DPI {0}|DPI dinâmico: {0}|DPI dinámico: {0}
+Sensor position ({0}, {1})|Posição do sensor ({0}, {1})|Posición del sensor ({0}, {1})
+Sensor sampling mode|Modo de leitura do sensor|Modo de lectura del sensor
+gaming surface mode|modo de mousepad gamer|modo de alfombrilla gaming
+Default screen {0}|Tela padrão {0}|Pantalla predeterminada {0}
+Dongle screen {0}|Tela do receptor: {0}|Pantalla del receptor: {0}
+Dongle double-tap {0}|Toque duplo no receptor: {0}|Doble toque en el receptor: {0}
+Updating dongle screen…|Mudando a tela do receptor…|Cambiando la pantalla del receptor…
+Updating dongle default screen…|Mudando a tela padrão do receptor…|Cambiando la pantalla predeterminada del receptor…
+Updating dongle double-tap…|Mudando o toque duplo do receptor…|Cambiando el doble toque del receptor…
+Upload dongle screen images|Enviar imagens para a tela do receptor|Subir imágenes a la pantalla del receptor
+Delete dongle screen images|Apagar as imagens do receptor|Borrar las imágenes del receptor
+Finalmouse {0} Intent Trigger {1}|Disparo por intenção ({0}): {1}|Disparo por intención ({0}): {1}
+Finalmouse indicator colour rgb({0}, {1}, {2})|Cor do indicador: rgb({0}, {1}, {2})|Color del indicador: rgb({0}, {1}, {2})
+Finalmouse {0}|{0}|{0}
+Rapid Fire {0}ms x{1}|Disparo rápido {0} ms x{1}|Disparo rápido {0} ms x{1}
+{0} Turbo ({1} ms)|{0} repetido ({1} ms)|{0} repetido ({1} ms)
+Power settings|Ajustes de energia|Ajustes de energía
+Factory reset|Voltar ao padrão de fábrica|Restablecer de fábrica
+Clear {0} macro|Apagar a macro de {0}|Borrar la macro de {0}
+Clearing {0} macro…|Apagando a macro de {0}…|Borrando la macro de {0}…
+Clearing macro slot {0}…|Apagando a macro da posição {0}…|Borrando la macro de la posición {0}…
+Saving {0} macro…|Salvando a macro de {0}…|Guardando la macro de {0}…
+Saving the {0} macro…|Salvando a macro de {0}…|Guardando la macro de {0}…
+{0} macro: {1} steps|Macro de {0}: {1} passos|Macro de {0}: {1} pasos
+{0} macro|Macro de {0}|Macro de {0}
+{0} macro saved|Macro de {0} salva|Macro de {0} guardada
+{0} → macro {1}|{0} → macro {1}|{0} → macro {1}
+{0} done|{0}: pronto|{0}: listo
+Bind {0} to macro {1}|Pôr a macro {1} em {0}|Poner la macro {1} en {0}
+Binding {0} to macro {1}…|Pondo a macro {1} em {0}…|Poniendo la macro {1} en {0}…
+Macro binding failed|A macro não foi para o botão|La macro no se asignó al botón
+Macro clear failed|A macro não foi apagada|La macro no se borró
+Macro save failed|A macro não foi salva|La macro no se guardó
+Unable to bind the macro.|Não foi possível pôr a macro no botão.|No se pudo asignar la macro al botón.
+Unable to clear the macro slot.|Não foi possível apagar a macro.|No se pudo borrar la macro.
+Unable to save the macro.|Não foi possível salvar a macro.|No se pudo guardar la macro.
+Unable to update the button assignment.|Não foi possível mudar a função do botão.|No se pudo cambiar la función del botón.
+Saving the side button assignments…|Salvando os botões laterais…|Guardando los botones laterales…
+Resetting active profile…|Restaurando o perfil ativo…|Restableciendo el perfil activo…
+Unknown ({0})|Desconhecido ({0})|Desconocido ({0})
+Unrecognised action ({0})|Ação desconhecida ({0})|Acción desconocida ({0})
+Vendor action ({0})|Ação da marca ({0})|Acción de la marca ({0})
+Unknown / macro|Desconhecido ou macro|Desconocido o macro
+Unknown|Desconhecido|Desconocido
+{0} firmware unavailable|{0}: firmware não informado|{0}: firmware no informado
+Firmware unavailable|Firmware não informado|Firmware no informado
+{0} is not a mouse — it speaks Logitech's protocol but has no sensor to configure. Pick your mouse, or its receiver, instead.|{0} não é um mouse. Escolha o seu mouse ou o receptor dele.|{0} no es un ratón. Elige tu ratón o su receptor.
+Close Logi Options+ if the browser cannot open the device.|Se não abrir, feche o Logi Options+.|Si no se abre, cierra Logi Options+.
+Wired USB - {0}|USB com fio - {0}|USB con cable - {0}
+2.4 GHz receiver|Receptor 2,4 GHz|Receptor 2,4 GHz
+2.4 GHz|2,4 GHz|2,4 GHz
+wrote {0} → read back → restored {1}|gravou {0}, conferiu e voltou para {1}|escribió {0}, comprobó y volvió a {1}
+wrote {0} -> read back -> restored {1}|gravou {0}, conferiu e voltou para {1}|escribió {0}, comprobó y volvió a {1}
+polling|polling rate|tasa de sondeo
+dpi|DPI|DPI
+lod|LOD|LOD
+Wired {0}|{0} no cabo|{0} por cable
+Wireless {0}|{0} sem fio|{0} inalámbrico
+{0} wired|{0} no cabo|{0} por cable
+{0} wireless|{0} sem fio|{0} inalámbrico
+Set the {0} polling rate to {1} Hz|Mudar o polling rate ({0}) para {1} Hz|Cambiar la tasa de sondeo ({0}) a {1} Hz
+Wired|Com fio|Con cable
+Wireless|Sem fio|Inalámbrico
+wired|no cabo|por cable
+wireless|sem fio|inalámbrico
+Failed to open the device.|Não foi possível abrir o mouse. Feche o programa da marca e tente de novo.|No se pudo abrir el ratón. Cierra el programa de la marca e inténtalo de nuevo.
+Failed to write the feature report.|O mouse não recebeu o comando. Mexa nele, ou tire e ponha o cabo, e tente de novo.|El ratón no recibió el comando. Muévelo, o quita y pon el cable, e inténtalo de nuevo.
+Failed to receive the feature report.|O mouse não respondeu. Mexa nele e tente de novo.|El ratón no respondió. Muévelo e inténtalo de nuevo.
+Failed to write the report.|O mouse não recebeu o comando. Mexa nele e tente de novo.|El ratón no recibió el comando. Muévelo e inténtalo de nuevo.
+The device was disconnected.|O mouse foi desconectado.|El ratón se ha desconectado.
+The mouse did not answer. Move it or click a button, then try again.|O mouse não respondeu. Mexa nele ou clique e tente de novo.|El ratón no respondió. Muévelo o haz clic e inténtalo de nuevo.
+The mouse did not answer. Move it, close Logi Options+, then try again.|O mouse não respondeu. Mexa nele, feche o Logi Options+ e tente de novo.|El ratón no respondió. Muévelo, cierra Logi Options+ e inténtalo de nuevo.
+The mouse did not answer on any HID++ device index.|O mouse não respondeu. Mexa nele e tente de novo.|El ratón no respondió. Muévelo e inténtalo de nuevo.
+The mouse rejected that setting ({0}).|O mouse recusou esse ajuste ({0}).|El ratón rechazó ese ajuste ({0}).
+The mouse kept {0} instead of {1}.|O mouse ficou em {0} em vez de {1}.|El ratón se quedó en {0} en lugar de {1}.
+The mouse did not confirm {0}.|O mouse não confirmou a mudança. Clique em Ler de novo para ver o que ficou nele.|El ratón no confirmó el cambio. Haz clic en Leer de nuevo para ver qué quedó en él.
+The EGG mouse did not acknowledge the configuration write.|O mouse não confirmou a gravação. Clique em Ler de novo para ver o que ficou nele.|El ratón no confirmó la escritura. Haz clic en Leer de nuevo para ver qué quedó en él.
+The EGG mouse did not return a valid configuration ({0}).|O mouse não devolveu os ajustes. Tire e ponha o cabo e tente de novo.|El ratón no devolvió los ajustes. Quita y pon el cable e inténtalo de nuevo.
+Polling rate is controlled by firmware while Glass Mode is active.|Com o Modo vidro ligado, quem escolhe o polling rate é o mouse.|Con el Modo cristal activado, el ratón elige la tasa de sondeo.
+{0} cannot use Motion Sync at 8,000 Hz.|O {0} não usa Motion Sync em 8.000 Hz.|El {0} no usa Motion Sync a 8.000 Hz.
+Button update failed|O botão não mudou|El botón no cambió
+Hardware action failed|O mouse recusou a ação|El ratón rechazó la acción
+lift-off|LOD|LOD
+battery|bateria|batería
+firmware|firmware|firmware
+buttons|botões|botones
+motion sync|Motion Sync|Motion Sync
+Hardware test|Teste do mouse|Prueba del ratón
+Shortcut guide|Guia de atalhos|Guía de atajos
+Toggle optical / magnetic|Trocar óptico e magnético|Cambiar óptico y magnético
+Switch|Switch|Switch
+Switch type|Tipo de switch|Tipo de switch
+Profile name|Nome do perfil|Nombre del perfil
+Delete every onboard profile and restore Logitech defaults? This permanently erases all stored DPI stages, polling rates, lift-off distances, button assignments, G-Shift mappings, lighting, names, timeouts and every other byte in onboard profile memory. Fresh default profiles will be written back, with profile 1 as the only enabled profile. This cannot be undone in OpenMouse.|Apagar todos os perfis do mouse e voltar ao padrão da Logitech?\n\nIsto apaga de vez os níveis de DPI, polling rate, LOD, funções dos botões, G-Shift, luzes, nomes e tempos guardados nos perfis do mouse. Perfis novos de fábrica são gravados, só com o perfil 1 ligado. Não dá para desfazer por aqui.|¿Borrar todos los perfiles del ratón y volver a los valores de Logitech?\n\nEsto borra de forma permanente las etapas de DPI, la tasa de sondeo, el LOD, las funciones de los botones, G-Shift, las luces, los nombres y los tiempos guardados en los perfiles. Se escriben perfiles de fábrica nuevos, solo con el perfil 1 activado. No se puede deshacer desde aquí.
+Delete every onboard profile and restore Logitech defaults? This permanently erases all stored DPI stages, polling rates, lift-off distances, button assignments, G-Shift mappings, lighting, names, timeouts and every other byte in onboard profile memory. Fresh default profiles will be written back, with profile 1 as the only enabled profile. This cannot be undone in OpenMouse. Your staged, unflashed changes will also be discarded.|Apagar todos os perfis do mouse e voltar ao padrão da Logitech?\n\nIsto apaga de vez os níveis de DPI, polling rate, LOD, funções dos botões, G-Shift, luzes, nomes e tempos guardados nos perfis do mouse. Perfis novos de fábrica são gravados, só com o perfil 1 ligado. Não dá para desfazer por aqui.\n\nAs mudanças que você ainda não aplicou também serão descartadas.|¿Borrar todos los perfiles del ratón y volver a los valores de Logitech?\n\nEsto borra de forma permanente las etapas de DPI, la tasa de sondeo, el LOD, las funciones de los botones, G-Shift, las luces, los nombres y los tiempos guardados en los perfiles. Se escriben perfiles de fábrica nuevos, solo con el perfil 1 activado. No se puede deshacer desde aquí.\n\nLos cambios que aún no has aplicado también se descartarán.
+This mouse has no onboard profiles yet. Set them up now? OpenMouse will write the Logitech factory profiles into the mouse's memory, with profile 1 active, without G HUB having to link it first. This replays the sequence captured from G HUB's own reset. It has not been confirmed on a mouse G HUB has never linked.|Este mouse ainda não tem perfis guardados.\n\nCriar agora? O programa grava os perfis de fábrica da Logitech no mouse, com o perfil 1 ativo, sem precisar do G HUB.\n\nÉ a mesma sequência que o G HUB usa para restaurar. Ela ainda não foi confirmada em um mouse que nunca passou pelo G HUB.|Este ratón aún no tiene perfiles guardados.\n\n¿Crearlos ahora? El programa escribe los perfiles de fábrica de Logitech en el ratón, con el perfil 1 activo, sin necesitar G HUB.\n\nEs la misma secuencia que usa G HUB para restaurar. Aún no se ha confirmado en un ratón que nunca pasó por G HUB.
+Enable profile {sector}? This writes to the mouse's flash memory — one write cycle per change. OpenMouse has not yet verified this write sequence on hardware; G HUB can restore the profiles if anything goes wrong.|Ativar o perfil {sector}?\n\nIsto grava na memória do mouse. Esta gravação ainda não foi confirmada em um mouse de verdade. Se algo der errado, o G HUB restaura os perfis.|¿Activar el perfil {sector}?\n\nEsto escribe en la memoria del ratón. Esta escritura aún no se ha confirmado en un ratón real. Si algo sale mal, G HUB puede restaurar los perfiles.
+Disable profile {sector}? This writes to the mouse's flash memory — one write cycle per change. OpenMouse has not yet verified this write sequence on hardware; G HUB can restore the profiles if anything goes wrong.|Desativar o perfil {sector}?\n\nIsto grava na memória do mouse. Esta gravação ainda não foi confirmada em um mouse de verdade. Se algo der errado, o G HUB restaura os perfis.|¿Desactivar el perfil {sector}?\n\nEsto escribe en la memoria del ratón. Esta escritura aún no se ha confirmado en un ratón real. Si algo sale mal, G HUB puede restaurar los perfiles.
+{from} has {n} change{s} you have not flashed: {changes} Opening {to} discards {pronoun}. Continue?|{from}: mudanças sem aplicar ({n})\n\n{changes}\n\nAbrir {to} descarta isso. Continuar?|{from}: cambios sin aplicar ({n})\n\n{changes}\n\nAbrir {to} los descarta. ¿Continuar?
+active|ativo|activo
+editing|editando|editando
+active · editing|ativo · editando|activo · editando

@@ -5,12 +5,16 @@
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
-    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js test/versao.test.js test/backup.test.js test/hags.test.js test/fps.test.js test/achados.test.js test/sensi.test.js test/mouse.test.js"
+    "test": "node --test test/engine.test.js test/novidades.test.js test/abas.test.js test/ajustes.test.js test/novas.test.js test/miras.test.js test/versao.test.js test/backup.test.js test/hags.test.js test/fps.test.js test/achados.test.js test/sensi.test.js test/hidnativo.test.js"
   },
   "devDependencies": {
+    "@openmouse/keyboard-protocol": "1.25.0",
+    "@openmouse/protocol": "0.92.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "lucide-react": "1.43.0",
+    "preact": "10.29.8"
   },
   "build": {
     "productName": "Luquinhas Boost",

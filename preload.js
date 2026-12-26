@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('api', {
   cs2Install: ids => r.invoke('cs2:install', ids),
   copy: t => r.invoke('copy', t),
   update: () => r.invoke('update'),
-  open: u => r.invoke('open', u),
+  open: u => r.invoke('open', u), mouseAbrir: u => r.invoke('mouse:abrir', u),
   elevate: k => r.invoke('elevate', k),
   theme: o => r.invoke('theme', o),
   health: () => r.invoke('health'),

@@ -1,0 +1,12 @@
+// acesso nativo aos mouses da Razer (hidnativo.js) e programas das marcas abertos
+const test = require('node:test'), A = require('node:assert/strict');
+
+test('acesso nativo: só Razer, só o que apareceu na busca, só relatório de configuração', async () => {
+  const H = {}, Mod = require('module'), old = Mod._load; Mod._load = function (n, ...a) { return n === 'electron' ? { ipcMain: { handle: (c, f) => { H[c] = (...x) => f(null, ...x); } } } : old.call(this, n, ...a); };
+  const opened = [], closed = [], HID = { devices: () => [{ vendorId: 0x1532, productId: 0x84, path: 'A', usagePage: 1, usage: 2, product: 'Razer DeathAdder V2', manufacturer: 'Razer' }, { vendorId: 0x1532, productId: 0x84, path: 'K', usagePage: 1, usage: 6 }, { vendorId: 0x046d, productId: 1, path: 'B', usagePage: 1, usage: 2, product: 'G502', manufacturer: 'Logitech' }], HIDAsync: { open: async p => { opened.push(p); return { sendFeatureReport: async b => b.length, getFeatureReport: async (r, n) => Buffer.alloc(n, 7), close: async () => { closed.push(p); } }; } } };
+  let api; try { delete require.cache[require.resolve('../hidnativo')]; api = require('../hidnativo')({ log() {}, HID }); } finally { Mod._load = old; }
+  A.equal((await H['hid:open']('h1')).ok, false); const l = await H['hid:list'](); A.deepEqual(l.razer.map(x => [x.page, x.usage]), [[1, 2]]); A.equal(l.mice.length, 2); A.ok(!JSON.stringify(l).includes('"A"'));
+  const id = l.razer[0].id; A.equal((await H['hid:set'](id, 0, [1])).ok, false); A.equal((await H['hid:open'](id)).ok, true); A.equal((await H['hid:open']('B')).ok, false); A.deepEqual(opened, ['A']);
+  A.equal((await H['hid:set'](id, 0, Array(90).fill(0))).ok, true); A.equal((await H['hid:set'](id, 0, [300])).ok, false); A.equal((await H['hid:set'](id, 0, Array(400).fill(0))).ok, false); A.equal((await H['hid:get'](id, 0)).data.length, 90); await api.closeAll(); A.deepEqual(closed, ['A']);
+});
+test('programas das marcas abertos', () => { const Mod = require('module'), old = Mod._load; Mod._load = function (n, ...a) { return n === 'electron' ? { ipcMain: {} } : old.call(this, n, ...a); }; try { const { progs } = require('../hidnativo'); A.deepEqual(progs('"lghub_agent.exe","1"\r\n"lghub.exe","2"\r\n"cs2.exe","3"\r\n"RazerAppEngine.exe","4"'), [{ name: 'Logitech G HUB', brand: 'Logitech' }, { name: 'Razer Synapse', brand: 'Razer' }]); A.deepEqual(progs(''), []); } finally { Mod._load = old; } });

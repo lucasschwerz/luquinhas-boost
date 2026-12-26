@@ -1,0 +1,52 @@
+Mouse|Mouse|Ratón
+DPI, polling rate, sensor, botões e luzes, sem o programa da marca|DPI, polling rate, sensor, buttons and lights, without the brand's software|DPI, tasa de sondeo, sensor, botones y luces, sin el programa de la marca
+Mouses compatíveis|Compatible mice|Ratones compatibles
+{0} modelos|{0} models|{0} modelos
+Buscar marca ou modelo...|Search brand or model...|Buscar marca o modelo...
+{0} já foram confirmados em um mouse de verdade. Os outros aparecem como experimentais.|{0} have been confirmed on a real mouse. The others show as experimental.|{0} ya se confirmaron en un ratón real. Los demás aparecen como experimentales.
+Nenhum modelo com "{0}".|No model matches "{0}".|Ningún modelo con "{0}".
+Preferências|Preferences|Preferencias
+Mostrar ajustes experimentais|Show experimental settings|Mostrar ajustes experimentales
+Opções que variam com o firmware, como o divisor de polling rate dos mouses da Endgame Gear.|Options that vary with the firmware, such as the polling rate divider on Endgame Gear mice.|Opciones que varían según el firmware, como el divisor de sondeo de los ratones Endgame Gear.
+Gravar na hora|Write instantly|Grabar al instante
+Cada mudança vai direto para o mouse, sem passar pelo botão Aplicar.|Each change goes straight to the mouse, without the Apply button.|Cada cambio va directo al ratón, sin pasar por el botón Aplicar.
+Bom saber|Good to know|Conviene saber
+Feche o programa da marca|Close the brand's software|Cierra el programa de la marca
+G HUB, Synapse e outros podem gravar por cima assim que abrem. Use um ou outro, não os dois.|G HUB, Synapse and others may write over your settings as soon as they open. Use one or the other, not both.|G HUB, Synapse y otros pueden escribir encima en cuanto se abren. Usa uno u otro, no los dos.
+Mudou o DPI? A mira muda junto|Changed the DPI? Your aim changes too|¿Cambiaste el DPI? La mira también cambia
+Para manter a mesma mira, ajuste a sensibilidade de cada jogo.|To keep the same aim, adjust the sensitivity in each game.|Para mantener la misma mira, ajusta la sensibilidad de cada juego.
+Abrir Sensibilidade|Open Sensitivity|Abrir Sensibilidad
+Feito com o OpenMouse|Built with OpenMouse|Hecho con OpenMouse
+Os ajustes e a conversa com o mouse são do projeto livre OpenMouse, com licença AGPL-3.0. Este programa também é aberto. As fotos vêm do servidor deles e são das marcas.|The settings and the communication with the mouse come from the open source project OpenMouse, under the AGPL-3.0 license. This app is open source too. The pictures come from their server and belong to the brands.|Los ajustes y la comunicación con el ratón son del proyecto libre OpenMouse, con licencia AGPL-3.0. Este programa también es abierto. Las fotos vienen de su servidor y pertenecen a las marcas.
+Ver o projeto|View the project|Ver el proyecto
+Procurando o seu mouse...|Looking for your mouse...|Buscando tu ratón...
+Com fio, com receptor USB ou por Bluetooth. Mexa nele para não dormir.|Wired, with a USB receiver or over Bluetooth. Move it so it stays awake.|Con cable, con receptor USB o por Bluetooth. Muévelo para que no se duerma.
+ESCOLHA O MOUSE|CHOOSE THE MOUSE|ELIGE EL RATÓN
+Aberto agora|Open now|Abierto ahora
+Clique para abrir|Click to open|Haz clic para abrir
+Este mouse ainda não dá para ajustar por aqui|This mouse can't be adjusted here yet|Este ratón aún no se puede ajustar desde aquí
+Nenhum mouse compatível encontrado|No compatible mouse found|No se encontró ningún ratón compatible
+Encontrado: {0}. A biblioteca não conhece este modelo, então o programa não tenta mudar nada nele. Use o programa da marca.|Found: {0}. The library doesn't know this model, so the app won't try to change anything on it. Use the brand's software.|Encontrado: {0}. La biblioteca no conoce este modelo, así que el programa no intenta cambiar nada en él. Usa el programa de la marca.
+Confira se o cabo ou o receptor está bem encaixado e se o mouse está ligado. Mouse simples, sem programa da marca, não tem o que ajustar.|Check that the cable or receiver is firmly plugged in and the mouse is on. Basic mice with no brand software have nothing to adjust.|Comprueba que el cable o el receptor esté bien conectado y que el ratón esté encendido. Un ratón básico, sin programa de la marca, no tiene nada que ajustar.
+Procurar de novo|Search again|Buscar de nuevo
+O {0} está aberto. Ele pode atrapalhar a leitura ou trocar os valores de volta. Feche antes de mudar algo aqui.|{0} is open. It can disturb the reading or change the values back. Close it before changing anything here.|{0} está abierto. Puede interferir en la lectura o volver a cambiar los valores. Ciérralo antes de cambiar algo aquí.
+O receptor respondeu, mas o mouse não. Mexa nele ou ligue a chave embaixo: a leitura continua sozinha.|The receiver answered, but the mouse didn't. Move it or turn on the switch underneath: the reading continues by itself.|El receptor respondió, pero el ratón no. Muévelo o enciende el interruptor de abajo: la lectura continúa sola.
+O programa reconheceu o mouse, mas ainda não consegue mudar nada nele.|The app recognized the mouse, but it can't change anything on it yet.|El programa reconoció el ratón, pero aún no puede cambiar nada en él.
+Este mouse aceita mudanças, mas não informa os valores que usa. Os que aparecem aqui são o padrão de fábrica ou os últimos enviados.|This mouse accepts changes, but doesn't report the values it uses. The ones shown here are the factory defaults or the last ones sent.|Este ratón acepta cambios, pero no informa de los valores que usa. Los que aparecen aquí son los de fábrica o los últimos enviados.
+Mude o que quiser. Nada vai para o mouse até você clicar em Aplicar.|Change whatever you like. Nothing goes to the mouse until you click Apply.|Cambia lo que quieras. Nada va al ratón hasta que hagas clic en Aplicar.
+Cada mudança é gravada no mouse na hora.|Each change is written to the mouse instantly.|Cada cambio se graba en el ratón al instante.
+Com fio|Wired|Con cable
+Sem fio|Wireless|Inalámbrico
+Bateria {0}%|Battery {0}%|Batería {0} %
+Modelo confirmado|Confirmed model|Modelo confirmado
+Experimental|Experimental|Experimental
+Ler de novo|Read again|Leer de nuevo
+Voltar ao original|Back to original|Volver al original
+Prepara os valores que o mouse tinha na primeira leitura. Só grava quando você aplicar.|Prepares the values the mouse had on the first read. It only writes them when you apply.|Prepara los valores que tenía el ratón en la primera lectura. Solo los graba cuando apliques.
+Trocar de mouse|Switch mouse|Cambiar de ratón
+Ninguém confirmou ainda este modelo com esta biblioteca. A chance de erro é maior. Se algo ficar estranho, use "Voltar ao original" ou restaure pelo programa da marca.|Nobody has confirmed this model with this library yet, so errors are more likely. If something looks wrong, use "Back to original" or restore it with the brand's software.|Nadie ha confirmado aún este modelo con esta biblioteca, así que es más probable un error. Si algo queda raro, usa "Volver al original" o restáuralo con el programa de la marca.
+Testes|Tests|Pruebas
+O DPI vai mudar, e a mira muda junto. Depois, ajuste a sensibilidade dos seus jogos.|The DPI will change, and your aim changes with it. Adjust your in-game sensitivity afterwards.|El DPI va a cambiar, y la mira cambia con él. Después, ajusta la sensibilidad de tus juegos.
+Continuar|Continue|Continuar
+Cancelar|Cancel|Cancelar
+Este mouse tem {0} níveis, e o DPI novo vai para todos. Para valores diferentes, use Níveis de DPI por eixo, mais abaixo.|This mouse has {0} stages, and the new DPI goes to all of them. For different values, use Per-axis DPI stages, further down.|Este ratón tiene {0} etapas, y el DPI nuevo va a todas. Para valores distintos, usa Etapas de DPI por eje, más abajo.

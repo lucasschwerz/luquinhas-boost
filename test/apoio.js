@@ -1,0 +1,4 @@
+// apoio.js - junta, da biblioteca do OpenMouse, só as contas que os mouses de mentira usam para montar a memória deles. Fica fora do programa.
+const path = require('path'), R = path.join(__dirname, '..');
+exports.lib = () => require('esbuild').buildSync({ stdin: { contents: `import * as p from '@openmouse/protocol/drivers/logitech/onboard-profiles'; import { LAMZU_ATLANTIS_FLASH, lamzuAtlantisSealField } from './node_modules/@openmouse/protocol/dist/lamzu/atlantis.js'; import { pulsarVgnEncodeDpi } from './node_modules/@openmouse/protocol/dist/pulsar/index.js';
+window.LBLIB = { capabilitiesForFormat: p.capabilitiesForFormat, teste: { applyCrc: p.applyCrc, encodeDpiStages: p.encodeDpiStages, encodeReportRate: p.encodeReportRate, sela: lamzuAtlantisSealField, FLASH: LAMZU_ATLANTIS_FLASH, dpi: pulsarVgnEncodeDpi } };`, resolveDir: R }, bundle: true, write: false, format: 'iife' }).outputFiles[0].text;

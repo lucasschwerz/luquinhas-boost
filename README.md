@@ -9,7 +9,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.
 - **Sensibilidade:** converte a sensibilidade do mouse entre 76 jogos, com DPI diferente se precisar, e mostra quantos centímetros a mão anda para dar uma volta.
-- **Mouse:** lê o mouse e muda DPI, polling rate, LOD, Motion Sync e outros ajustes sem o programa da marca, em modelos com fio e sem fio. Mostra só o que o seu modelo aceita, pede confirmação, confere o que ficou gravado e guarda os valores originais para voltar. Usa a biblioteca do [OpenMouse](https://github.com/OpenMouse-Project/openmouse); modelos que ninguém confirmou ainda aparecem como experimentais.
+- **Mouse:** todos os ajustes do [OpenMouse](https://github.com/OpenMouse-Project/openmouse) dentro do programa, sem o programa da marca: DPI, polling rate, LOD, filtros, sensor, botões, luzes, macros e perfis, conforme o que o seu modelo aceita. Funciona com fio e sem fio. Nada vai para o mouse até você aplicar, e dá para voltar ao original. Modelos que ninguém confirmou ainda aparecem como experimentais.
 - **Ajustes:** 56 ajustes do Windows com selo Seguro, Cuidado ou Arriscado, estrela nos recomendados e presets prontos ou seus. O botão de informação mostra o que você ganha e o que perde. Os mais delicados ficam bloqueados até você pedir.
 - **Hardware:** placa de vídeo (inclusive o perfil global da NVIDIA), processador, memória, mouse e teclado, discos e timer.
 - **BIOS:** análise, verificador da FACEIT, da Gamers Club e do Vanguard, os erros VAN explicados e passo a passo para a sua placa. O programa não altera a BIOS.
@@ -35,7 +35,7 @@ O **Vigia de ajustes** confere se o Windows desfez algo que você ligou e mostra
 - O código é aberto: os ajustes do Windows estão no `main.js` e no `extras.js` (nomes e presets no `catalogo.js`), os riscos de cada um no `risk.js` e o desfazer no `engine.js` e `undo.js`.
 - Antes de mudar um ajuste, ele guarda o **valor original** do seu PC. Também tenta criar um **ponto de restauração**; se o Windows não deixar, ele avisa e pergunta se você quer continuar.
 - Ajustes **Arriscados** (antivírus, OneDrive, Isolamento de Núcleo e ticking dinâmico) nunca entram em presets nem nos recomendados. Eles só ativam um por vez. Enquanto uma proteção estiver desligada pelo programa, um aviso fica no topo.
-- A aba Mouse só fala com o mouse enquanto está aberta na tela. Ela não lê cliques, movimento nem teclado, e não atualiza o firmware.
+- A aba Mouse só fala com o mouse enquanto está aberta na tela. Ela não lê movimento nem teclado (só o que você aperta ao gravar uma macro ou um atalho) e não atualiza o firmware. Ela usa a internet para duas coisas: a foto do seu modelo, no servidor do OpenMouse (`img.openmouse.app`), e a lista de versões de firmware (`cdn.jsdelivr.net`).
 - É gratuito, sem chave, login ou venda.
 - Não há telemetria: erros ficam em um arquivo no seu PC, e só saem dele se você salvar o relatório e mandar para alguém.
 - Conexões com a internet: GitHub (versão nova, atualização e lista de miras), NVIDIA (versão do driver), sites dos fabricantes, Google e DuckDuckGo (só para buscar os ícones dos apps), Epic Games (capa dos jogos dela) e, quando você pede, winget, Windows Update e o teste de conexão (Steam, Epic, Amazon, Cloudflare e Google). Seus arquivos e configurações não são enviados.
@@ -64,7 +64,7 @@ Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/no
 
 O programa é livre, com a licença [GNU AGPL-3.0](LICENSE). Você pode usar, copiar e modificar. Se distribuir uma versão modificada, ela precisa continuar com o código aberto e com esta mesma licença.
 
-A aba Mouse usa a biblioteca [`@openmouse/protocol`](https://github.com/OpenMouse-Project/mouse-protocol), do projeto OpenMouse (AGPL-3.0). O código dela, sem mudanças, e o que o programa usa dele estão em [`terceiros/openmouse`](terceiros/openmouse). O acesso aos mouses da Razer usa o [`node-hid`](https://github.com/node-hid/node-hid) (MIT / BSD). As marcas citadas são dos seus donos, e o programa não tem ligação com elas.
+A aba Mouse é a interface do projeto [OpenMouse](https://github.com/OpenMouse-Project/openmouse) (AGPL-3.0), com o visual e os textos deste programa, e usa a biblioteca [`@openmouse/protocol`](https://github.com/OpenMouse-Project/mouse-protocol) (AGPL-3.0). O código deles e o que foi mudado estão em [`terceiros/openmouse`](terceiros/openmouse). O acesso aos mouses da Razer usa o [`node-hid`](https://github.com/node-hid/node-hid) (MIT / BSD). As marcas citadas e as fotos dos mouses são dos seus donos, e o programa não tem ligação com elas.
 
 ## Aviso
 

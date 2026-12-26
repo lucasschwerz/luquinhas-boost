@@ -535,6 +535,8 @@ ipcMain.handle('bloat:remove', async (_e, ids) => {
   }
   return res;
 });
+// link pedido pela aba Mouse (página da marca, OpenMouse): só https, e a janela já perguntou antes
+ipcMain.handle('mouse:abrir', (_e, u) => { u = String(u); if (u === 'ms-settings:mousetouchpad') return shell.openExternal(u); try { if (u.length < 2000 && new URL(u).protocol === 'https:') return shell.openExternal(u); } catch { /* endereço quebrado */ } });
 ipcMain.handle('link', () => DISCORD && shell.openExternal(DISCORD));
 
 let win = null, mod = null, novos = null, novos3 = null, novos4 = null, novos6 = null, hidn = null;
