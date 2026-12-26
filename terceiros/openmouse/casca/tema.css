@@ -62,3 +62,5 @@ input[type=checkbox]{accent-color:var(--ac)}input[type=number]{-moz-appearance:t
 .button-remap-row>.om-btn:only-child{grid-column:1/-1;justify-self:start}.card-slot:not(:has(>.card-glyph))>.setting-card>.setting-heading{padding-inline-start:0!important}
 .lb-pergunta{width:min(480px,calc(100vw - 48px));padding:22px 24px!important;border-radius:16px}.lb-pergunta h2{margin:0;font-size:17px;font-weight:600;line-height:1.4;white-space:pre-line}.lb-pergunta p{margin:10px 0 0;color:var(--mu);font-size:13.5px;line-height:1.55;white-space:pre-line}.lb-pergunta input{width:100%;height:40px;margin-top:14px;box-sizing:border-box;font-size:14px!important}.lb-pergunta div{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 .lb:has(.lb-barra>small) .toast-stack{bottom:176px}
+.lb-foto:not(.desenho) img{position:absolute;left:50%;top:50%;max-width:290px;max-height:248px;translate:-50% -50%}
+.lb .apply-bar-summary{flex:1 1 0;width:0}
