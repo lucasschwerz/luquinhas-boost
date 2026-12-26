@@ -26,6 +26,7 @@ function clean(d, { tweaks, launch }) {
   // guias marcados e comparações do Antes e depois
   const id = k => /^[a-z0-9]{1,12}$/.test(k), gd = {}; for (const [k, v] of Object.entries(obj(d.guides))) if (id(k)) { const o = {}; for (const [i, x] of Object.entries(obj(v)).slice(0, 60)) if (id(i) && x) o[i] = 1; if (Object.keys(o).length) gd[k] = o; }
   if (Object.keys(gd).length) r.guides = gd;
+  const sn = obj(d.sn), nu = (x, n) => typeof x === 'string' && /^\d{1,5}(\.\d{1,5})?$/.test(x) ? x.slice(0, n) : ''; if (id(sn.g) && nu(sn.s, 8)) r.sn = { g: sn.g, s: nu(sn.s, 8), dpi: nu(sn.dpi, 5) || '800', dpi2: nu(sn.dpi2, 5) };
   const c = obj(d.cmp), run = l => arr(l).map(x => ({ avg: pct(obj(x).avg), low: pct(obj(x).low) })).filter(x => x.avg !== null).slice(0, 10), dif = x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) < 1e4 ? x : null;
   const hist = arr(c.hist).map(h => ({ w: txt(obj(h).w, 60), g: id(obj(h).g) ? h.g : '', t: Number.isFinite(obj(h).t) ? h.t : 0, v: ['up', 'down', 'mix', 'same'].includes(obj(h).v) ? h.v : 'same', d: dif(obj(h).d), l: dif(obj(h).l) })).filter(h => h.d !== null).slice(0, 30);
   if (hist.length || arr(c.b).length || arr(c.a).length) r.cmp = { g: id(c.g) ? c.g : 'cs2', b: run(c.b), a: run(c.a), w: txt(c.w, 60), hist };
